@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroSecure · Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary:       #3b82f6;
+            --primary-dark:  #2563eb;
+            --primary-light: #eff6ff;
+            --success:       #10b981;
+            --success-light: #ecfdf5;
+            --warning:       #f59e0b;
+            --warning-light: #fffbeb;
+            --danger:        #ef4444;
+            --danger-light:  #fef2f2;
+            --purple:        #8b5cf6;
+            --purple-light:  #f5f3ff;
+            --cyan:          #06b6d4;
+            --dark:          #0f172a;
+            --dark2:         #1e293b;
+            --gray-800:      #334155;
+            --gray-600:      #475569;
+            --gray-400:      #94a3b8;
+            --gray-200:      #e2e8f0;
+            --gray-100:      #f1f5f9;
+            --bg:            #f8fafc;
+            --white:         #ffffff;
+            --sidebar-w:     260px;
+            --radius:        12px;
+            --radius-lg:     18px;
+            --shadow-sm:     0 1px 3px rgba(0,0,0,.08);
+            --shadow:        0 4px 12px rgba(0,0,0,.08);
+            --shadow-lg:     0 8px 24px rgba(0,0,0,.10);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--dark2);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* ==============================
+           SIDEBAR
+        ============================== */
+        .sidebar {
+            width: var(--sidebar-w);
+            background: var(--dark);
+            height: 100vh;
+            position: fixed;
+            left: 0; top: 0;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            overflow-y: auto;
+            transition: transform .3s ease;
+        }
+
+        .sidebar-logo {
+            padding: 1.5rem 1.25rem 1.25rem;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+        }
+
+        .logo-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; color: white;
+            flex-shrink: 0;
+        }
+
+        .logo-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -.3px;
+        }
+
+        .logo-sub {
+            font-size: .7rem;
+            color: var(--gray-400);
+            font-weight: 400;
+            margin-top: 1px;
+        }
+
+        .nav-section {
+            padding: 1.25rem 1rem;
+            flex: 1;
+        }
+
+        .nav-label {
+            font-size: .65rem;
+            font-weight: 600;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 .5rem;
+            margin-bottom: .5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .65rem .75rem;
+            border-radius: 9px;
+            color: var(--gray-400);
+            text-decoration: none;
+            font-size: .875rem;
+            font-weight: 500;
+            transition: all .2s;
+            margin-bottom: 2px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,.07);
+            color: var(--white);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(59,130,246,.35);
+        }
+
+        .nav-item i {
+            width: 18px;
+            font-size: .95rem;
+            flex-shrink: 0;
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            background: var(--danger);
+            color: white;
+            font-size: .65rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 20px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding: 1rem;
+            border-top: 1px solid rgba(255,255,255,.07);
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .65rem .75rem;
+            border-radius: 9px;
+            color: var(--gray-400);
+            text-decoration: none;
+            font-size: .875rem;
+            font-weight: 500;
+            transition: all .2s;
+            width: 100%;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239,68,68,.15);
+            color: var(--danger);
+        }
+
+        /* ==============================
+           MAIN
+        ============================== */
+        .main {
+            margin-left: var(--sidebar-w);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ==============================
+           TOPBAR
+        ============================== */
+        .topbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            padding: .9rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar-left h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--dark2);
+        }
+
+        .topbar-left p {
+            font-size: .78rem;
+            color: var(--gray-400);
+            margin-top: 1px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+        }
+
+        .icon-btn {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--gray-200);
+            background: var(--white);
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--gray-600);
+            transition: all .2s;
+            font-size: .9rem;
+        }
+
+        .icon-btn:hover { background: var(--gray-100); }
+
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            background: var(--gray-100);
+            border-radius: 20px;
+            padding: .35rem .75rem .35rem .35rem;
+        }
+
+        .user-avatar {
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            display: flex; align-items: center; justify-content: center;
+            font-size: .75rem; color: white; font-weight: 700;
+        }
+
+        .user-email {
+            font-size: .78rem;
+            font-weight: 500;
+            color: var(--gray-800);
+            max-width: 160px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* ==============================
+           CONTENT AREA
+        ============================== */
+        .content {
+            padding: 1.75rem 2rem;
+            flex: 1;
+        }
+
+        /* Section transitions */
+        .section { display: none; animation: fadeUp .4s ease; }
+        .section.active { display: block; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==============================
+           KPI CARDS
+        ============================== */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .kpi-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            transition: transform .2s, box-shadow .2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .kpi-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 3px;
+        }
+
+        .kpi-card.blue::after   { background: var(--primary); }
+        .kpi-card.green::after  { background: var(--success); }
+        .kpi-card.orange::after { background: var(--warning); }
+        .kpi-card.red::after    { background: var(--danger); }
+        .kpi-card.purple::after { background: var(--purple); }
+        .kpi-card.cyan::after   { background: var(--cyan); }
+
+        .kpi-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: .85rem;
+        }
+
+        .kpi-label {
+            font-size: .78rem;
+            font-weight: 600;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .kpi-icon {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem;
+        }
+
+        .kpi-icon.blue   { background: var(--primary-light);  color: var(--primary); }
+        .kpi-icon.green  { background: var(--success-light);  color: var(--success); }
+        .kpi-icon.orange { background: var(--warning-light);  color: var(--warning); }
+        .kpi-icon.red    { background: var(--danger-light);   color: var(--danger); }
+        .kpi-icon.purple { background: var(--purple-light);   color: var(--purple); }
+        .kpi-icon.cyan   { background: #ecfeff;               color: var(--cyan); }
+
+        .kpi-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--dark2);
+            line-height: 1;
+            margin-bottom: .35rem;
+        }
+
+        .kpi-sub {
+            font-size: .75rem;
+            color: var(--gray-400);
+        }
+
+        .kpi-sub .pos { color: var(--success); }
+        .kpi-sub .neg { color: var(--danger); }
+
+        /* ==============================
+           CHART CARDS
+        ============================== */
+        .charts-row {
+            display: grid;
+            gap: 1.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .charts-row.cols-2 { grid-template-columns: 1fr 1fr; }
+        .charts-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+        .charts-row.cols-1 { grid-template-columns: 1fr; }
+
+        .chart-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 1.4rem 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+        }
+
+        .chart-header {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            margin-bottom: 1.1rem;
+            padding-bottom: .75rem;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .chart-header h3 {
+            font-size: .9rem;
+            font-weight: 700;
+            color: var(--dark2);
+        }
+
+        .chart-header i {
+            font-size: .85rem;
+        }
+
+        .chart-img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: var(--gray-400);
+            font-size: .85rem;
+        }
+
+        .no-data i { font-size: 2rem; margin-bottom: .5rem; display: block; }
+
+        /* ==============================
+           TABLE CARD
+        ============================== */
+        .table-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+            margin-bottom: 1.75rem;
+        }
+
+        .table-header {
+            padding: 1.1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--gray-100);
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .table-header h3 {
+            font-size: .95rem;
+            font-weight: 700;
+            color: var(--dark2);
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .search-input {
+            padding: .45rem .85rem;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: .82rem;
+            font-family: 'DM Sans', sans-serif;
+            outline: none;
+            color: var(--dark2);
+            transition: border .2s;
+            width: 220px;
+        }
+
+        .search-input:focus { border-color: var(--primary); }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .82rem;
+        }
+
+        thead th {
+            text-align: left;
+            padding: .75rem 1rem;
+            background: var(--gray-100);
+            color: var(--gray-600);
+            font-size: .72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: .8rem 1rem;
+            border-bottom: 1px solid var(--gray-100);
+            color: var(--gray-800);
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:hover td { background: var(--gray-100); }
+
+        .mono {
+            font-family: 'DM Mono', monospace;
+            font-size: .78rem;
+        }
+
+        /* ==============================
+           BADGES
+        ============================== */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: .28rem .65rem;
+            border-radius: 20px;
+            font-size: .72rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge-success  { background: var(--success-light);  color: #065f46; }
+        .badge-danger   { background: var(--danger-light);   color: #991b1b; }
+        .badge-warning  { background: var(--warning-light);  color: #92400e; }
+        .badge-info     { background: var(--primary-light);  color: #1e40af; }
+        .badge-purple   { background: var(--purple-light);   color: #5b21b6; }
+        .badge-gray     { background: var(--gray-100);       color: var(--gray-600); }
+
+        /* ==============================
+           BUTTONS
+        ============================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            padding: .45rem .9rem;
+            border-radius: 8px;
+            font-size: .8rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all .2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        .btn-danger:hover { background: #dc2626; transform: scale(.97); }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover { background: var(--primary-dark); }
+
+        /* ==============================
+           SECTION HEADERS
+        ============================== */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title .icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .section-title h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--dark2);
+        }
+
+        .section-title p {
+            font-size: .8rem;
+            color: var(--gray-400);
+            margin-top: 2px;
+        }
+
+        /* ==============================
+           SECURITY SPECIFIC
+        ============================== */
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .sec-stat {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius);
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: .9rem;
+        }
+
+        .sec-stat-icon {
+            width: 44px; height: 44px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .sec-stat-val { font-size: 1.6rem; font-weight: 700; color: var(--dark2); line-height: 1; }
+        .sec-stat-lbl { font-size: .73rem; color: var(--gray-400); margin-top: 2px; }
+
+        /* IDS rule active indicator */
+        .dot {
+            display: inline-block;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            margin-right: 4px;
+        }
+        .dot.active  { background: var(--success); }
+        .dot.inactive { background: var(--gray-400); }
+
+        /* ==============================
+           RESPONSIVE
+        ============================== */
+        @media (max-width: 1100px) {
+            .charts-row.cols-3 { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 900px) {
+            .charts-row.cols-2,
+            .charts-row.cols-3 { grid-template-columns: 1fr; }
+            .security-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .main { margin-left: 0; }
+            .content { padding: 1rem; }
+            .security-grid { grid-template-columns: 1fr; }
+            .kpi-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* ==============================
+           TOAST
+        ============================== */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem; right: 1.5rem;
+            background: var(--dark2);
+            color: white;
+            padding: .85rem 1.25rem;
+            border-radius: var(--radius);
+            font-size: .85rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            z-index: 9999;
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all .35s cubic-bezier(.4,0,.2,1);
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success { border-left: 4px solid var(--success); }
+        .toast.error   { border-left: 4px solid var(--danger); }
+    
+    </style>
+</head>
+<body>
+
+
+<!-- ============ SIDEBAR ============ -->
+<aside class="sidebar">
+    <div class="sidebar-logo">
+        <div class="logo-wrap">
+            <div class="logo-icon"><i class="fas fa-hospital"></i></div>
+            <div>
+                <div class="logo-name">NeuroSecure</div>
+                <div class="logo-sub">Admin Dashboard</div>
+            </div>
+        </div>
+    </div>
+
+   <nav class="nav-section">
+    <div class="nav-label">Navigation</div>
+
+    <button class="nav-item {% if section=='overview' %}active{% endif %}"
+            onclick="navigate('overview')">
+        <i class="fas fa-chart-pie"></i>
+        <span>Vue d'ensemble</span>
+    </button>
+
+    <button class="nav-item {% if section=='appointments' %}active{% endif %}"
+            onclick="navigate('appointments')">
+        <i class="fas fa-calendar-check"></i>
+        <span>Rendez-vous</span>
+    </button>
+
+    <button class="nav-item {% if section=='patients' %}active{% endif %}"
+            onclick="navigate('patients')">
+        <i class="fas fa-users"></i>
+        <span>Patients</span>
+    </button>
+
+    <button class="nav-item {% if section=='doctors' %}active{% endif %}"
+            onclick="navigate('doctors')">
+        <i class="fas fa-user-md"></i>
+        <span>Médecins</span>
+    </button>
+
+    <button class="nav-item {% if section=='records' %}active{% endif %}"
+            onclick="navigate('records')">
+        <i class="fas fa-file-medical"></i>
+        <span>Dossiers médicaux</span>
+    </button>
+
+    <button class="nav-item {% if section=='security' %}active{% endif %}"
+            onclick="navigate('security')">
+        <i class="fas fa-shield-alt"></i>
+        <span>Sécurité</span>
+        {% if section == 'security' and security and security.suspicious|length > 0 %}
+        <span class="nav-badge">{{ security.suspicious|length }}</span>
+        {% endif %}
+    </button>
+
+    <button class="nav-item {% if section == 'create_doctor' %}active{% endif %}"
+            onclick="window.location.href='{{ url_for('admin.create_doctor') }}'">
+        <i class="fas fa-user-md"></i>
+        <span>Créer Médecin</span>
+    </button>
+
+    <!-- 🔥 LIEN VERS LE FIREWALL SOC -->
+    <a href="/admin/firewall" class="nav-item">
+        <i class="fas fa-shield-virus"></i>
+        <span>Firewall SOC</span>
+    </a>
+
+    <!-- Lien vers logs sécurité -->
+    <button class="nav-item" onclick="window.location.href='{{ url_for('admin.security_logs') }}'">
+        <i class="fas fa-history"></i>
+        <span>Logs système</span>
+    </button>
+</nav>
+    <div class="sidebar-footer">
+        <a href="{{ url_for('auth.logout') }}" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Déconnexion</span>
+        </a>
+    </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<main class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <div class="topbar-left">
+            {% if section == 'overview' %}
+            <h1>Vue d'ensemble</h1>
+            <p>Tableau de bord général de l'hôpital</p>
+            {% elif section == 'appointments' %}
+            <h1>Rendez-vous</h1>
+            <p>Gestion et analyse des rendez-vous</p>
+            {% elif section == 'patients' %}
+            <h1>Patients</h1>
+            <p>Liste et statistiques des patients</p>
+            {% elif section == 'doctors' %}
+            <h1>Médecins</h1>
+            <p>Personnel médical et spécialités</p>
+            {% elif section == 'records' %}
+            <h1>Dossiers médicaux</h1>
+            <p>Historique des consultations et diagnostics</p>
+            {% elif section == 'security' %}
+            <h1>Sécurité</h1>
+            <p>Journaux système, alertes et règles IDS</p>
+            {% endif %}
+        </div>
+        <div class="topbar-right">
+            <button class="icon-btn" title="Actualiser" onclick="location.reload()">
+                <i class="fas fa-sync-alt"></i>
+            </button>
+            <div class="user-chip">
+                <div class="user-avatar">
+                    <i class="fas fa-user" style="font-size:.7rem;"></i>
+                </div>
+                <span class="user-email">{{ current_user.email }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ CONTENT ============ -->
+    <div class="content">
+
+        <!-- ==========================================
+             OVERVIEW SECTION
+        ========================================== -->
+        <div class="section {% if section=='overview' %}active{% endif %}" id="sec-overview">
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card blue">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Utilisateurs</span>
+                        <div class="kpi-icon blue"><i class="fas fa-users"></i></div>
+                    </div>
+                    <div class="kpi-value">{{ overview.total_users }}</div>
+                    <div class="kpi-sub">Total comptes enregistrés</div>
+                </div>
+                <div class="kpi-card green">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Patients</span>
+                        <div class="kpi-icon green"><i class="fas fa-procedures"></i></div>
+                    </div>
+                    <div class="kpi-value">{{ overview.total_patients }}</div>
+                    <div class="kpi-sub"><span class="pos">+{{ overview.new_patients_30d }}</span> nouveaux (30j)</div>
+                </div>
+                <div class="kpi-card purple">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Médecins</span>
+                        <div class="kpi-icon purple"><i class="fas fa-user-md"></i></div>
+                    </div>
+                    <div class="kpi-value">{{ overview.total_doctors }}</div>
+                    <div class="kpi-sub">Personnel médical actif</div>
+                </div>
+                <div class="kpi-card orange">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Rendez-vous</span>
+                        <div class="kpi-icon orange"><i class="fas fa-calendar-check"></i></div>
+                    </div>
+                    <div class="kpi-value">{{ overview.total_appointments }}</div>
+                    <div class="kpi-sub">{{ overview.today_appointments }} aujourd'hui</div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-row cols-1">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-chart-line" style="color:var(--primary)"></i>
+                        <h3>Rendez-vous par jour (30 derniers jours)</h3>
+                    </div>
+                    {% if overview.charts.appt_day %}
+                        <img class="chart-img" src="data:image/png;base64,{{ overview.charts.appt_day }}" alt="Rendez-vous par jour">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-chart-line"></i>Aucune donnée disponible</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="charts-row cols-2">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-chart-pie" style="color:var(--warning)"></i>
+                        <h3>Statut des rendez-vous</h3>
+                    </div>
+                    {% if overview.charts.appt_status %}
+                        <img class="chart-img" src="data:image/png;base64,{{ overview.charts.appt_status }}" alt="Statut rendez-vous">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-chart-pie"></i>Aucune donnée</div>
+                    {% endif %}
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-users-cog" style="color:var(--purple)"></i>
+                        <h3>Répartition des rôles</h3>
+                    </div>
+                    {% if overview.charts.user_roles %}
+                        <img class="chart-img" src="data:image/png;base64,{{ overview.charts.user_roles }}" alt="Rôles utilisateurs">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-chart-pie"></i>Aucune donnée</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             APPOINTMENTS SECTION
+        ========================================== -->
+        <div class="section {% if section=='appointments' %}active{% endif %}" id="sec-appointments">
+            {% if appointments %}
+
+            <div class="charts-row cols-1">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-chart-line" style="color:var(--primary)"></i>
+                        <h3>Évolution des rendez-vous (30 jours)</h3>
+                    </div>
+                    {% if appointments.charts.over_time %}
+                        <img class="chart-img" src="data:image/png;base64,{{ appointments.charts.over_time }}" alt="Évolution rendez-vous">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-chart-line"></i>Aucune donnée</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="charts-row cols-2">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-user-md" style="color:var(--success)"></i>
+                        <h3>Charge de travail par médecin</h3>
+                    </div>
+                    {% if appointments.charts.workload %}
+                        <img class="chart-img" src="data:image/png;base64,{{ appointments.charts.workload }}" alt="Charge médecins">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-chart-bar"></i>Aucune donnée</div>
+                    {% endif %}
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-chart-pie" style="color:var(--warning)"></i>
+                        <h3>Répartition des statuts</h3>
+                    </div>
+                    {% if appointments.charts.status %}
+                        <img class="chart-img" src="data:image/png;base64,{{ appointments.charts.status }}" alt="Statuts">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-chart-pie"></i>Aucune donnée</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-header">
+                    <h3><i class="fas fa-list"></i> Liste des rendez-vous</h3>
+                    <input class="search-input" type="text" placeholder="Filtrer..." oninput="filterTable(this,'appt-table')">
+                </div>
+                <div class="table-wrap">
+                    <table id="appt-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Patient</th>
+                                <th>Médecin</th>
+                                <th>Spécialité</th>
+                                <th>Date</th>
+                                <th>Raison</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for a in appointments.table %}
+                            <tr>
+                                <td class="mono">{{ a.appointment_id }}</td>
+                                <td>{{ a.patient_name }}</td>
+                                <td>{{ a.doctor_name }}</td>
+                                <td>{{ a.specialty }}</td>
+                                <td class="mono">{{ a.appointment_date.strftime('%Y-%m-%d %H:%M') if a.appointment_date else 'N/A' }}</td>
+                                <td>{{ a.reason or '—' }}</td>
+                                <td>
+                                    {% if a.status == 'completed' %}
+                                        <span class="badge badge-success"><i class="fas fa-check"></i> Effectué</span>
+                                    {% elif a.status == 'scheduled' %}
+                                        <span class="badge badge-info"><i class="fas fa-clock"></i> Planifié</span>
+                                    {% elif a.status == 'cancelled' %}
+                                        <span class="badge badge-danger"><i class="fas fa-times"></i> Annulé</span>
+                                    {% else %}
+                                        <span class="badge badge-warning"><i class="fas fa-user-slash"></i> No-show</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {% else %}
+            <div class="no-data" style="padding:4rem;background:var(--white);border-radius:var(--radius-lg);">
+                <i class="fas fa-calendar"></i>
+                Chargement des données… <a href="?section=appointments" style="color:var(--primary)">Cliquez ici</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- ==========================================
+             PATIENTS SECTION
+        ========================================== -->
+        <div class="section {% if section=='patients' %}active{% endif %}" id="sec-patients">
+            {% if patients %}
+
+            <div class="charts-row cols-3">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-birthday-cake" style="color:var(--purple)"></i>
+                        <h3>Distribution par âge</h3>
+                    </div>
+                    {% if patients.charts.age %}
+                        <img class="chart-img" src="data:image/png;base64,{{ patients.charts.age }}" alt="Âges">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-chart-pie"></i>Aucune donnée</div>
+                    {% endif %}
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-tint" style="color:var(--danger)"></i>
+                        <h3>Groupes sanguins</h3>
+                    </div>
+                    {% if patients.charts.blood %}
+                        <img class="chart-img" src="data:image/png;base64,{{ patients.charts.blood }}" alt="Groupes sanguins">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-chart-bar"></i>Aucune donnée</div>
+                    {% endif %}
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-chart-line" style="color:var(--success)"></i>
+                        <h3>Inscriptions (30 jours)</h3>
+                    </div>
+                    {% if patients.charts.trend %}
+                        <img class="chart-img" src="data:image/png;base64,{{ patients.charts.trend }}" alt="Tendance inscriptions">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-chart-line"></i>Aucune donnée</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-header">
+                    <h3><i class="fas fa-users"></i> Liste des patients</h3>
+                    <input class="search-input" type="text" placeholder="Filtrer..." oninput="filterTable(this,'pat-table')">
+                </div>
+                <div class="table-wrap">
+                    <table id="pat-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>Date de naissance</th>
+                                <th>Téléphone</th>
+                                <th>Groupe sanguin</th>
+                                <th>Email</th>
+                                <th>Inscription</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for p in patients.table %}
+                            <tr>
+                                <td class="mono">{{ p.patient_id }}</td>
+                                <td><strong>{{ p.last_name }}</strong></td>
+                                <td>{{ p.first_name }}</td>
+                                <td class="mono">{{ p.date_of_birth }}</td>
+                                <td>{{ p.phone }}</td>
+                                <td>
+                                    {% if p.blood_type %}
+                                        <span class="badge badge-danger">{{ p.blood_type }}</span>
+                                    {% else %}
+                                        <span class="badge badge-gray">N/A</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ p.email }}</td>
+                                <td class="mono">{{ p.created_at.strftime('%Y-%m-%d') if p.created_at else 'N/A' }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {% else %}
+            <div class="no-data" style="padding:4rem;background:var(--white);border-radius:var(--radius-lg);">
+                <i class="fas fa-users"></i>
+                Chargement des données… <a href="?section=patients" style="color:var(--primary)">Cliquez ici</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- ==========================================
+             DOCTORS SECTION
+        ========================================== -->
+        <div class="section {% if section=='doctors' %}active{% endif %}" id="sec-doctors">
+            {% if doctors %}
+
+            <div class="charts-row cols-2">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-stethoscope" style="color:var(--primary)"></i>
+                        <h3>Médecins par spécialité</h3>
+                    </div>
+                    {% if doctors.charts.specialty %}
+                        <img class="chart-img" src="data:image/png;base64,{{ doctors.charts.specialty }}" alt="Spécialités">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-chart-pie"></i>Aucune donnée</div>
+                    {% endif %}
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-calendar-check" style="color:var(--success)"></i>
+                        <h3>Rendez-vous par médecin</h3>
+                    </div>
+                    {% if doctors.charts.appt %}
+                        <img class="chart-img" src="data:image/png;base64,{{ doctors.charts.appt }}" alt="RDV par médecin">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-chart-bar"></i>Aucune donnée</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-header">
+                    <h3><i class="fas fa-user-md"></i> Liste des médecins</h3>
+                    <input class="search-input" type="text" placeholder="Filtrer..." oninput="filterTable(this,'doc-table')">
+                </div>
+                <div class="table-wrap">
+                    <table id="doc-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nom complet</th>
+                                <th>Spécialité</th>
+                                <th>N° Licence</th>
+                                <th>Téléphone</th>
+                                <th>Tarif</th>
+                                <th>Email</th>
+                                <th>RDV total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for d in doctors.table %}
+                            <tr>
+                                <td class="mono">{{ d.doctor_id }}</td>
+                                <td><strong>Dr. {{ d.first_name }} {{ d.last_name }}</strong></td>
+                                <td><span class="badge badge-info">{{ d.specialty }}</span></td>
+                                <td class="mono">{{ d.license_number }}</td>
+                                <td>{{ d.phone }}</td>
+                                <td><strong>{{ d.consultation_fee or 'N/A' }}</strong> MAD</td>
+                                <td>{{ d.email }}</td>
+                                <td><span class="badge badge-success">{{ d.appointment_count }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {% else %}
+            <div class="no-data" style="padding:4rem;background:var(--white);border-radius:var(--radius-lg);">
+                <i class="fas fa-user-md"></i>
+                Chargement des données… <a href="?section=doctors" style="color:var(--primary)">Cliquez ici</a>
+            </div>
+            {% endif %}
+        </div>
+        
+
+        <!-- ==========================================
+             MEDICAL RECORDS SECTION
+        ========================================== -->
+        <div class="section {% if section=='records' %}active{% endif %}" id="sec-records">
+            {% if records %}
+
+            <div class="charts-row cols-2">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-diagnoses" style="color:var(--warning)"></i>
+                        <h3>Diagnostics les plus fréquents</h3>
+                    </div>
+                    {% if records.charts.diagnoses %}
+                        <img class="chart-img" src="data:image/png;base64,{{ records.charts.diagnoses }}" alt="Diagnostics">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-chart-bar"></i>Aucune donnée</div>
+                    {% endif %}
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-user-md" style="color:var(--purple)"></i>
+                        <h3>Dossiers par médecin</h3>
+                    </div>
+                    {% if records.charts.per_doctor %}
+                        <img class="chart-img" src="data:image/png;base64,{{ records.charts.per_doctor }}" alt="Dossiers par médecin">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-chart-bar"></i>Aucune donnée</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-header">
+                    <h3><i class="fas fa-file-medical"></i> Dossiers médicaux</h3>
+                    <input class="search-input" type="text" placeholder="Filtrer..." oninput="filterTable(this,'rec-table')">
+                </div>
+                <div class="table-wrap">
+                    <table id="rec-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Patient</th>
+                                <th>Médecin</th>
+                                <th>Spécialité</th>
+                                <th>Diagnostic</th>
+                                <th>Prescription</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for r in records.table %}
+                            <tr>
+                                <td class="mono">{{ r.record_id }}</td>
+                                <td>{{ r.patient_name }}</td>
+                                <td>Dr. {{ r.doctor_name }}</td>
+                                <td><span class="badge badge-info">{{ r.specialty }}</span></td>
+                                <td>{{ r.diagnosis }}</td>
+                                <td>{{ r.prescription or '—' }}</td>
+                                <td class="mono">{{ r.record_date }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {% else %}
+            <div class="no-data" style="padding:4rem;background:var(--white);border-radius:var(--radius-lg);">
+                <i class="fas fa-file-medical"></i>
+                Chargement des données… <a href="?section=records" style="color:var(--primary)">Cliquez ici</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- ==========================================
+             SECURITY SECTION
+        ========================================== -->
+        <div class="section {% if section=='security' %}active{% endif %}" id="sec-security">
+            {% if security %}
+
+            <!-- Security Stats -->
+            <div class="security-grid">
+                <div class="sec-stat">
+                    <div class="sec-stat-icon" style="background:var(--success-light);color:var(--success)">
+                        <i class="fas fa-sign-in-alt"></i>
+                    </div>
+                    <div>
+                        <div class="sec-stat-val">{{ security.login_stats.success or 0 }}</div>
+                        <div class="sec-stat-lbl">Connexions réussies</div>
+                    </div>
+                </div>
+                <div class="sec-stat">
+                    <div class="sec-stat-icon" style="background:var(--danger-light);color:var(--danger)">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <div>
+                        <div class="sec-stat-val">{{ security.login_stats.failed or 0 }}</div>
+                        <div class="sec-stat-lbl">Tentatives échouées</div>
+                    </div>
+                </div>
+                <div class="sec-stat">
+                    <div class="sec-stat-icon" style="background:var(--warning-light);color:var(--warning)">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div>
+                        <div class="sec-stat-val">{{ security.suspicious|length }}</div>
+                        <div class="sec-stat-lbl">IPs suspectes</div>
+                    </div>
+                </div>
+                <div class="sec-stat">
+                    <div class="sec-stat-icon" style="background:var(--danger-light);color:var(--danger)">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <div>
+                        <div class="sec-stat-val">{{ security.blocked_ips|length }}</div>
+                        <div class="sec-stat-lbl">IPs bloquées</div>
+                    </div>
+                </div>
+                <div class="sec-stat">
+                    <div class="sec-stat-icon" style="background:var(--primary-light);color:var(--primary)">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div>
+                        <div class="sec-stat-val">{{ security.ids_rules|length }}</div>
+                        <div class="sec-stat-lbl">Règles IDS</div>
+                    </div>
+                </div>
+                <div class="sec-stat">
+                    <div class="sec-stat-icon" style="background:var(--purple-light);color:var(--purple)">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div>
+                        <div class="sec-stat-val">{{ security.alerts|length }}</div>
+                        <div class="sec-stat-lbl">Alertes de sécurité</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts: Logs -->
+            <div style="font-size:.8rem;font-weight:700;color:var(--gray-600);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem;">
+                <i class="fas fa-history"></i> &nbsp;Journaux système
+            </div>
+            <div class="charts-row cols-2" style="margin-bottom:1.75rem;">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-sign-in-alt" style="color:var(--primary)"></i>
+                        <h3>Connexions: succès vs échecs</h3>
+                    </div>
+                    {% if security.charts.login %}
+                        <img class="chart-img" src="data:image/png;base64,{{ security.charts.login }}" alt="Connexions">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-chart-bar"></i>Aucune donnée</div>
+                    {% endif %}
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-list" style="color:var(--warning)"></i>
+                        <h3>Actions les plus fréquentes</h3>
+                    </div>
+                    {% if security.charts.actions %}
+                        <img class="chart-img" src="data:image/png;base64,{{ security.charts.actions }}" alt="Actions">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-chart-bar"></i>Aucune donnée</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Logs Table -->
+            <div class="table-card" style="margin-bottom:1.75rem;">
+                <div class="table-header">
+                    <h3><i class="fas fa-history"></i> Journaux récents</h3>
+                    <input class="search-input" type="text" placeholder="Filtrer..." oninput="filterTable(this,'log-table')">
+                </div>
+                <div class="table-wrap">
+                    <table id="log-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Action</th>
+                                <th>Utilisateur</th>
+                                <th>IP</th>
+                                <th>Détails</th>
+                                <th>Horodatage</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in security.logs_table %}
+                            <tr>
+                                <td class="mono">{{ log.log_id }}</td>
+                                <td><strong>{{ log.action }}</strong></td>
+                                <td>{{ log.email or '—' }}</td>
+                                <td class="mono">{{ log.ip_address }}</td>
+                                <td>{{ log.details or '—' }}</td>
+                                <td class="mono">{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') if log.timestamp else 'N/A' }}</td>
+                                <td>
+                                    {% if 'SUCCESS' in log.action %}
+                                        <span class="badge badge-success"><i class="fas fa-check"></i> Succès</span>
+                                    {% elif 'FAILED' in log.action %}
+                                        <span class="badge badge-danger"><i class="fas fa-times"></i> Échec</span>
+                                    {% elif 'LOGOUT' in log.action %}
+                                        <span class="badge badge-gray"><i class="fas fa-sign-out-alt"></i> Logout</span>
+                                    {% else %}
+                                        <span class="badge badge-info"><i class="fas fa-info"></i> Info</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Security Alerts -->
+            <div style="font-size:.8rem;font-weight:700;color:var(--gray-600);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem;">
+                <i class="fas fa-bell"></i> &nbsp;Alertes de sécurité
+            </div>
+            <div class="charts-row cols-2" style="margin-bottom:1.75rem;">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-chart-pie" style="color:var(--danger)"></i>
+                        <h3>Alertes par sévérité</h3>
+                    </div>
+                    {% if security.charts.alert_severity %}
+                        <img class="chart-img" src="data:image/png;base64,{{ security.charts.alert_severity }}" alt="Sévérité alertes">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-bell-slash"></i>Aucune alerte enregistrée</div>
+                    {% endif %}
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-table" style="color:var(--danger)"></i>
+                        <h3>Détail des alertes</h3>
+                    </div>
+                    {% if security.alerts %}
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Sévérité</th>
+                                    <th>Nombre</th>
+                                    <th>Dernière vue</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for a in security.alerts %}
+                                <tr>
+                                    <td>{{ a.alert_type }}</td>
+                                    <td>
+                                        {% if a.severity == 'critical' %}
+                                            <span class="badge badge-danger">{{ a.severity }}</span>
+                                        {% elif a.severity == 'high' %}
+                                            <span class="badge badge-warning">{{ a.severity }}</span>
+                                        {% else %}
+                                            <span class="badge badge-info">{{ a.severity }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ a.cnt }}</td>
+                                    <td class="mono">{{ a.last_seen.strftime('%Y-%m-%d') if a.last_seen else 'N/A' }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-check-circle"></i>Aucune alerte enregistrée</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Blocked IPs -->
+            <div style="font-size:.8rem;font-weight:700;color:var(--gray-600);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem;">
+                <i class="fas fa-ban"></i> &nbsp;IPs bloquées &amp; suspectes
+            </div>
+            <div class="charts-row cols-2" style="margin-bottom:1.75rem;">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-ban" style="color:var(--danger)"></i>
+                        <h3>IPs bloquées</h3>
+                    </div>
+                    {% if security.blocked_ips %}
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>IP</th><th>Raison</th><th>Bloquée le</th><th>Expire</th></tr>
+                            </thead>
+                            <tbody>
+                                {% for b in security.blocked_ips %}
+                                <tr>
+                                    <td class="mono"><span class="badge badge-danger">{{ b.ip_address }}</span></td>
+                                    <td>{{ b.reason or '—' }}</td>
+                                    <td class="mono">{{ b.blocked_at.strftime('%Y-%m-%d') if b.blocked_at else 'N/A' }}</td>
+                                    <td class="mono">{{ b.expires_at.strftime('%Y-%m-%d') if b.expires_at else 'Permanent' }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-check-circle"></i>Aucune IP bloquée</div>
+                    {% endif %}
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-exclamation-triangle" style="color:var(--warning)"></i>
+                        <h3>IPs suspectes (&gt;3 échecs)</h3>
+                    </div>
+                    {% if security.suspicious %}
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>IP</th><th>Tentatives</th><th>Dernière</th><th>Action</th></tr>
+                            </thead>
+                            <tbody>
+                                {% for s in security.suspicious %}
+                                <tr>
+                                    <td class="mono">{{ s.ip_address }}</td>
+                                    <td><span class="badge badge-warning">{{ s.attempts }}</span></td>
+                                    <td class="mono">{{ s.last_attempt.strftime('%Y-%m-%d %H:%M') if s.last_attempt else 'N/A' }}</td>
+                                    <td>
+                                        <button class="btn btn-danger" onclick="blockIP('{{ s.ip_address }}')">
+                                            <i class="fas fa-ban"></i> Bloquer
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-check-circle"></i>Aucune IP suspecte</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- IDS Rules -->
+            <div style="font-size:.8rem;font-weight:700;color:var(--gray-600);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem;">
+                <i class="fas fa-shield-alt"></i> &nbsp;Règles IDS
+            </div>
+            <div class="charts-row cols-2" style="margin-bottom:1.75rem;">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-chart-pie" style="color:var(--primary)"></i>
+                        <h3>Types de règles IDS</h3>
+                    </div>
+                    {% if security.charts.ids_types %}
+                        <img class="chart-img" src="data:image/png;base64,{{ security.charts.ids_types }}" alt="Types IDS">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-chart-pie"></i>Aucune donnée</div>
+                    {% endif %}
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <i class="fas fa-toggle-on" style="color:var(--success)"></i>
+                        <h3>Statut des règles</h3>
+                    </div>
+                    {% if security.charts.ids_status %}
+                        <img class="chart-img" src="data:image/png;base64,{{ security.charts.ids_status }}" alt="Statut IDS">
+                    {% else %}
+                        <div class="no-data"><i class="fas fa-chart-pie"></i>Aucune donnée</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-header">
+                    <h3><i class="fas fa-shield-alt"></i> Règles IDS</h3>
+                    <input class="search-input" type="text" placeholder="Filtrer..." oninput="filterTable(this,'ids-table')">
+                </div>
+                <div class="table-wrap">
+                    <table id="ids-table">
+                        <thead>
+                            <tr>
+                                <th>Règle</th>
+                                <th>Type</th>
+                                <th>Sévérité</th>
+                                <th>Action</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for rule in security.ids_rules %}
+                            <tr>
+                                <td><strong>{{ rule.rule_name }}</strong></td>
+                                <td><span class="badge badge-info">{{ rule.rule_type }}</span></td>
+                                <td>
+                                    {% if rule.severity == 'critical' %}
+                                        <span class="badge badge-danger">{{ rule.severity }}</span>
+                                    {% elif rule.severity == 'high' %}
+                                        <span class="badge badge-warning">{{ rule.severity }}</span>
+                                    {% elif rule.severity == 'medium' %}
+                                        <span class="badge badge-purple">{{ rule.severity }}</span>
+                                    {% else %}
+                                        <span class="badge badge-gray">{{ rule.severity }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ rule.action }}</td>
+                                <td>
+                                    {% if rule.is_active %}
+                                        <span class="badge badge-success"><span class="dot active"></span>Active</span>
+                                    {% else %}
+                                        <span class="badge badge-gray"><span class="dot inactive"></span>Inactive</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {% else %}
+            <div class="no-data" style="padding:4rem;background:var(--white);border-radius:var(--radius-lg);">
+                <i class="fas fa-shield-alt"></i>
+                Chargement des données… <a href="?section=security" style="color:var(--primary)">Cliquez ici</a>
+            </div>
+            {% endif %}
+        </div>
+
+    </div><!-- /content -->
+</main>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+    // ============ NAVIGATION ============
+// ============ NAVIGATION ============
+// ============ NAVIGATION ============
+function navigate(section) {
+    window.location.href = '/admin/dashboard?section=' + section;
+}
+
+    // ============ TABLE FILTER ============
+    function filterTable(input, tableId) {
+        const filter = input.value.toLowerCase();
+        const rows = document.querySelectorAll('#' + tableId + ' tbody tr');
+        rows.forEach(row => {
+            const text = row.textContent.toLowerCase();
+            row.style.display = text.includes(filter) ? '' : 'none';
+        });
+    }
+
+    // ============ BLOCK IP ============
+    function blockIP(ip) {
+        if (!confirm('Bloquer l\'IP ' + ip + ' ?')) return;
+        fetch('/api/block-ip', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ip: ip})
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                showToast('✅ IP ' + ip + ' bloquée avec succès', 'success');
+                setTimeout(() => location.reload(), 1500);
+            } else {
+                showToast('❌ Erreur: ' + (data.error || 'Inconnue'), 'error');
+            }
+        })
+        .catch(() => showToast('❌ Erreur réseau', 'error'));
+    }
+
+    // ============ TOAST ============
+    function showToast(message, type = 'success') {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.className = 'toast show ' + type;
+        setTimeout(() => toast.className = 'toast', 3500);
+    }
+
+    // ============ REFRESH BTN ANIMATION ============
+    document.querySelector('.icon-btn').addEventListener('click', function() {
+        const icon = this.querySelector('i');
+        icon.style.transition = 'transform .6s ease';
+        icon.style.transform = 'rotate(360deg)';
+        setTimeout(() => { icon.style.transform = ''; }, 700);
+    });
+</script>
+</body>
+</html>

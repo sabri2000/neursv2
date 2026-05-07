@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>NeuroSecure | Inscription Sécurisée</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d47a1;
+            --primary-light: #e8f0fe;
+            --secondary: #00acc1;
+            --success: #2e7d32;
+            --warning: #f9a825;
+            --danger: #d32f2f;
+            --gray-50: #f8f9fa;
+            --gray-100: #f1f3f4;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-600: #5f6368;
+            --gray-700: #3c4043;
+            --gray-800: #202124;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.03);
+            --shadow-md: 0 4px 8px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 12px 24px -8px rgba(0,0,0,0.08);
+            --shadow-xl: 0 20px 40px -12px rgba(0,0,0,0.12);
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #e8f0fe 0%, #d4e2f5 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        /* pattern médical discret */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='rgba(26,115,232,0.03)' d='M50 5L61 20H39L50 5zM50 95L39 80H61L50 95zM5 50L20 39V61L5 50zM95 50L80 61V39L95 50z'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 40px;
+            pointer-events: none;
+        }
+
+        .register-wrapper {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            animation: fadeSlideUp 0.5s ease-out;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* split layout */
+        .split-layout {
+            display: flex;
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* left branding - version médicale épurée */
+        .brand-side {
+            flex: 1;
+            background: linear-gradient(135deg, #0d47a1 0%, #1a73e8 50%, #00acc1 100%);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+            position: relative;
+        }
+
+        .brand-side::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 20% 40%, rgba(255,255,255,0.1), transparent 70%);
+            pointer-events: none;
+        }
+
+        .brand-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .brand-side h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .brand-side p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            max-width: 85%;
+        }
+
+        .security-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* right form side */
+        .form-side {
+            flex: 1;
+            padding: 2.5rem;
+            background: var(--white);
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gray-800);
+        }
+
+        .form-header p {
+            color: var(--gray-600);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        /* form groups */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--gray-600);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            background: var(--white);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26,115,232,0.1);
+        }
+
+        /* password strength */
+        .strength-container {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .strength-bar {
+            flex: 1;
+            height: 4px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .strength-bar.weak { background: var(--danger); }
+        .strength-bar.medium { background: var(--warning); }
+        .strength-bar.strong { background: var(--success); }
+
+        /* doctor fields animation */
+        .doctor-section {
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, opacity 0.3s;
+            max-height: 0;
+            opacity: 0;
+        }
+
+        .doctor-section.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: none;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        /* button */
+        .btn-register {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-register:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* flash messages */
+        .flash-messages {
+            margin-bottom: 1.5rem;
+        }
+
+        .alert {
+            padding: 0.7rem 1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: slideIn 0.25s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-15px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .alert-success {
+            background: #e8f5e9;
+            color: var(--success);
+            border-left: 3px solid var(--success);
+        }
+        .alert-danger {
+            background: #ffebee;
+            color: var(--danger);
+            border-left: 3px solid var(--danger);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+        }
+
+        .login-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* responsive */
+        @media (max-width: 900px) {
+            .split-layout {
+                flex-direction: column;
+            }
+            .brand-side {
+                padding: 2rem;
+                text-align: center;
+                align-items: center;
+            }
+            .brand-side p {
+                max-width: 100%;
+            }
+            .form-side {
+                max-height: 70vh;
+            }
+            body {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="register-wrapper">
+    <div class="split-layout">
+        <!-- Left: Branding -->
+        <div class="brand-side">
+            <div class="brand-icon">
+                <i class="fas fa-brain"></i> <i class="fas fa-shield-alt" style="margin-left: 0.5rem;"></i>
+            </div>
+            <h1>NeuroSecure<br>Hospital</h1>
+            <p>Plateforme hospitalière nouvelle génération · Sécurité médicale certifiée · IA clinique intégrée</p>
+            <div class="security-badges">
+                <span class="badge"><i class="fas fa-lock"></i> HDS / ISO 27001</span>
+                <span class="badge"><i class="fas fa-shield-virus"></i> Chiffrement total</span>
+                <span class="badge"><i class="fas fa-robot"></i> Diagnostic augmenté</span>
+            </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="form-side">
+            <div class="form-header">
+                <h2>Créer un compte sécurisé</h2>
+                <p>Accédez à l'écosystème NeuroSecure</p>
+            </div>
+
+            <!-- Flash messages Jinja2 -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                <i class="fas {% if category == 'success' %}fa-check-circle{% else %}fa-exclamation-triangle{% endif %}"></i>
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" id="registerForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user-tag"></i> Type de compte</label>
+                    <select name="role" id="roleSelect" required>
+                        <option value="patient"> Patient</option>
+                        <option value="doctor"> Médecin</option>
+                        <option value="admin"> Administrateur</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label> Email professionnel</label>
+                    <input type="email" name="email" placeholder="prenom.nom@hopital.fr" required>
+                </div>
+
+                <div class="form-group">
+                    <label> Mot de passe</label>
+                    <input type="password" name="password" id="password" required>
+                    <div class="strength-container" id="strengthContainer">
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                    </div>
+                    <div style="font-size: 0.65rem; color: var(--gray-600); margin-top: 5px;">
+                        8+ caractères, 1 majuscule, 1 minuscule, 1 chiffre
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>✓ Confirmer le mot de passe</label>
+                    <input type="password" name="confirm_password" required>
+                </div>
+
+                <div class="form-group">
+                    <label> Prénom</label>
+                    <input type="text" name="first_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label> Nom</label>
+                    <input type="text" name="last_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label> Téléphone</label>
+                    <input type="tel" name="phone" placeholder="+33 6 12 34 56 78" required>
+                </div>
+
+                <div class="form-group">
+                    <label> Date de naissance</label>
+                    <input type="date" name="date_of_birth" required>
+                </div>
+
+                <!-- Champs médecins -->
+                <div id="doctorFields" class="doctor-section">
+                    <hr>
+                    <h3 style="color: var(--primary); margin-bottom: 1rem; font-size: 0.9rem;">
+                        <i class="fas fa-stethoscope"></i> Informations professionnelles
+                    </h3>
+                    <div class="form-group">
+                        <label>Spécialité</label>
+                        <input type="text" name="specialty" placeholder="Cardiologie, Neurologie, Radiologie...">
+                    </div>
+                    <div class="form-group">
+                        <label>Numéro de licence</label>
+                        <input type="text" name="license_number" placeholder="MED-XXXX-XXXX">
+                    </div>
+                    <div class="form-group">
+                        <label>Honoraires (€)</label>
+                        <input type="number" name="consultation_fee" step="10" value="60">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-register">
+                    <i class="fas fa-arrow-right-to-bracket"></i> S'inscrire
+                </button>
+            </form>
+
+            <div class="login-link">
+                Déjà un compte ? <a href="{{ url_for('auth.login') }}">Se connecter →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const roleSelect = document.getElementById('roleSelect');
+    const doctorDiv = document.getElementById('doctorFields');
+    const specialty = document.querySelector('input[name="specialty"]');
+    const license = document.querySelector('input[name="license_number"]');
+
+    function toggleDoctor() {
+        if (roleSelect.value === 'doctor') {
+            doctorDiv.classList.add('open');
+            if (specialty) specialty.required = true;
+            if (license) license.required = true;
+        } else {
+            doctorDiv.classList.remove('open');
+            if (specialty) specialty.required = false;
+            if (license) license.required = false;
+        }
+    }
+
+    roleSelect.addEventListener('change', toggleDoctor);
+    toggleDoctor();
+
+    // Password strength
+    const passwordInput = document.getElementById('password');
+    const bars = document.querySelectorAll('.strength-bar');
+
+    function checkStrength(val) {
+        let score = 0;
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val)) score++;
+        if (/[a-z]/.test(val)) score++;
+        if (/[0-9]/.test(val)) score++;
+        score = Math.min(score, 3);
+
+        bars.forEach((bar, i) => {
+            bar.classList.remove('weak', 'medium', 'strong');
+            if (i < score) {
+                if (score === 1) bar.classList.add('weak');
+                else if (score === 2) bar.classList.add('medium');
+                else if (score === 3) bar.classList.add('strong');
+            }
+        });
+    }
+
+    passwordInput.addEventListener('input', (e) => checkStrength(e.target.value));
+</script>
+</body>
+</html>

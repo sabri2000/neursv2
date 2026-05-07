@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>NeuroSecure · System Monitoring</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        /* ---------- RESET & VARIABLES (Enterprise Monitoring 2026) ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-page: #f9fafb;
+            --sidebar-bg: #0f172a;
+            --sidebar-hover: #1e293b;
+            --sidebar-active: #2563eb;
+            --card-white: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+            --text-sidebar: #e2e8f0;
+            --border-light: #e5e7eb;
+            --border-sidebar: #1e293b;
+            --accent-blue: #2563eb;
+            --accent-blue-dark: #1d4ed8;
+            --success-soft: #10b981;
+            --warning-soft: #f59e0b;
+            --critical-soft: #ef4444;
+            --success-bg: #ecfdf5;
+            --warning-bg: #fffbeb;
+            --critical-bg: #fef2f2;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            --transition-fast: all 0.2s ease;
+            --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-page);
+            color: var(--text-primary);
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* ---------- SIDEBAR (Fixed, Enterprise) ---------- */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 260px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border-sidebar);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-fast);
+            z-index: 100;
+        }
+
+        .sidebar.collapsed {
+            width: 80px;
+        }
+
+        .sidebar.collapsed .logo-text,
+        .sidebar.collapsed .nav-label {
+            display: none;
+        }
+
+        .sidebar-header {
+            padding: 1.75rem 1.5rem;
+            border-bottom: 1px solid var(--border-sidebar);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: white;
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        .logo-icon {
+            background: var(--accent-blue);
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            color: var(--text-sidebar);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: var(--transition-fast);
+        }
+
+        .nav-item:hover {
+            background: var(--sidebar-hover);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: var(--sidebar-active);
+            color: white;
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding: 1.5rem 1rem;
+            border-top: 1px solid var(--border-sidebar);
+        }
+
+        .collapse-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-sidebar);
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+        }
+
+        /* ---------- MAIN CONTENT ---------- */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            transition: var(--transition-fast);
+            min-height: 100vh;
+        }
+
+        .sidebar.collapsed ~ .main-content {
+            margin-left: 80px;
+        }
+
+        /* top bar */
+        .top-bar {
+            background: var(--card-white);
+            border-bottom: 1px solid var(--border-light);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .page-title h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .page-title p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .action-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .refresh-btn {
+            background: var(--card-white);
+            border: 1px solid var(--border-light);
+            border-radius: 40px;
+            padding: 0.5rem 1.25rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .refresh-btn:hover {
+            background: var(--bg-page);
+        }
+
+        .last-updated {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* dashboard container */
+        .dashboard-container {
+            padding: 2rem;
+        }
+
+        /* metrics grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: var(--card-white);
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-fast);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.2;
+            margin: 0.5rem 0;
+        }
+
+        .progress-container {
+            margin-top: 1rem;
+        }
+
+        .progress-bar-bg {
+            background: var(--bg-page);
+            border-radius: 30px;
+            height: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 30px;
+            transition: width 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .fill-normal { background: var(--success-soft); }
+        .fill-warning { background: var(--warning-soft); }
+        .fill-critical { background: var(--critical-soft); }
+
+        .metric-sub {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.2rem 0.75rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .status-normal {
+            background: var(--success-bg);
+            color: var(--success-soft);
+        }
+        .status-warning {
+            background: var(--warning-bg);
+            color: var(--warning-soft);
+        }
+        .status-critical {
+            background: var(--critical-bg);
+            color: var(--critical-soft);
+        }
+
+        /* two columns layout */
+        .grid-2cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card, .stats-card {
+            background: var(--card-white);
+            border-radius: 24px;
+            border: 1px solid var(--border-light);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .chart-card h3, .stats-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        canvas {
+            max-height: 280px;
+            width: 100%;
+        }
+
+        .stats-inline-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-badge {
+            background: var(--bg-page);
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        /* system info */
+        .system-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem;
+            background: var(--bg-page);
+            border-radius: 16px;
+        }
+
+        /* alerts table minimal */
+        .alerts-mini {
+            margin-top: 1rem;
+        }
+        .alert-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.8rem;
+        }
+
+        /* dark mode */
+        body.dark {
+            --bg-page: #0a0c10;
+            --card-white: #111827;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-light: #1f2937;
+            --accent-blue: #3b82f6;
+            --success-bg: #0f2e22;
+            --warning-bg: #2d2312;
+            --critical-bg: #2c1517;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--card-white);
+            border: 1px solid var(--border-light);
+            border-radius: 40px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 200;
+        }
+
+        @media (max-width: 1000px) {
+            .metrics-grid { grid-template-columns: repeat(2,1fr); }
+            .grid-2cols { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .main-content { margin-left: 0 !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">NS</div>
+                <span class="logo-text">NeuroSecure</span>
+            </div>
+        </div>
+        <div class="nav-menu">
+            <a href="{{ url_for('admin.dashboard') }}" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span class="nav-label">Dashboard</span>
+            </a>
+            <a href="{{ url_for('admin.users') }}" class="nav-item">
+                <span class="nav-icon">◎</span>
+                <span class="nav-label">Users</span>
+            </a>
+            <a href="{{ url_for('admin.security_logs') }}" class="nav-item">
+                <span class="nav-icon">⚙</span>
+                <span class="nav-label">Logs</span>
+            </a>
+            <a href="{{ url_for('admin.monitoring') }}" class="nav-item active">
+                <span class="nav-icon">◷</span>
+                <span class="nav-label">Monitoring</span>
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <button class="collapse-btn" id="collapseSidebarBtn">
+                <span class="nav-icon">◀</span>
+                <span class="nav-label">Collapse</span>
+            </button>
+            <a href="{{ url_for('auth.logout') }}" class="nav-item" style="margin-top: 0.5rem;">
+                <span class="nav-icon">⤿</span>
+                <span class="nav-label">Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <div class="page-title">
+                <h1>System Monitoring</h1>
+                <p>Real-time infrastructure & performance metrics</p>
+            </div>
+            <div class="action-group">
+                <span class="last-updated" id="lastUpdatedText">Last update: --</span>
+                <button class="refresh-btn" id="manualRefreshBtn">
+                    <span>↻</span> Refresh
+                </button>
+            </div>
+        </div>
+
+        <div class="dashboard-container">
+            <!-- Metrics Cards -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-header"><span class="metric-label">CPU</span><span class="status-badge" id="cpuStatusBadge">Normal</span></div>
+                    <div class="metric-value" id="cpuValue">{{ latest.cpu_percent|default(0) }}%</div>
+                    <div class="progress-container"><div class="progress-bar-bg"><div class="progress-fill" id="cpuFill" style="width: {{ latest.cpu_percent|default(0) }}%"></div></div></div>
+                    <div class="metric-sub">User / System load</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header"><span class="metric-label">RAM</span><span class="status-badge" id="ramStatusBadge">Normal</span></div>
+                    <div class="metric-value" id="ramValue">{{ latest.ram_percent|default(0) }}%</div>
+                    <div class="progress-container"><div class="progress-bar-bg"><div class="progress-fill" id="ramFill" style="width: {{ latest.ram_percent|default(0) }}%"></div></div></div>
+                    <div class="metric-sub">{{ (latest.ram_used_mb|default(0))|int }} MB / {{ (latest.ram_total_mb|default(0))|int }} MB</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header"><span class="metric-label">DISK</span><span class="status-badge" id="diskStatusBadge">Normal</span></div>
+                    <div class="metric-value" id="diskValue">{{ latest.disk_percent|default(0) }}%</div>
+                    <div class="progress-container"><div class="progress-bar-bg"><div class="progress-fill" id="diskFill" style="width: {{ latest.disk_percent|default(0) }}%"></div></div></div>
+                    <div class="metric-sub">{{ (latest.disk_used_gb|default(0))|int }} GB / {{ (latest.disk_total_gb|default(0))|int }} GB</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header"><span class="metric-label">SYSTEM STATUS</span><span class="status-badge" id="globalStatusBadge">{{ latest.status|default('normal')|upper }}</span></div>
+                    <div class="metric-value" id="statusMessage">{{ latest.alert_message|default('Operational') }}</div>
+                    <div class="metric-sub">Health check passed</div>
+                </div>
+            </div>
+
+            <!-- Charts + Stats section -->
+            <div class="grid-2cols">
+                <div class="chart-card">
+                    <h3>Resource trends (24h)</h3>
+                    <canvas id="metricsChart"></canvas>
+                </div>
+                <div class="stats-card">
+                    <h3>24h statistics</h3>
+                    <div class="stats-inline-grid">
+                        <div class="stat-badge"><div class="stat-number" id="avgCpu">{{ (stats.avg_cpu|default(0))|int }}%</div><div class="metric-sub">Avg CPU</div></div>
+                        <div class="stat-badge"><div class="stat-number" id="avgRam">{{ (stats.avg_ram|default(0))|int }}%</div><div class="metric-sub">Avg RAM</div></div>
+                        <div class="stat-badge"><div class="stat-number" id="maxCpu">{{ stats.max_cpu|default(0)|int }}%</div><div class="metric-sub">Peak CPU</div></div>
+                        <div class="stat-badge"><div class="stat-number" id="criticalCount">{{ stats.critical_alerts|default(0) }}</div><div class="metric-sub">Critical alerts</div></div>
+                    </div>
+                    <div class="alerts-mini" style="margin-top: 1rem;">
+                        <div class="alert-row"><span>⚠️ Recent warnings</span><span id="warningCount">{{ stats.warning_alerts|default(0) }}</span></div>
+                        <div class="alert-row"><span>✓ System uptime</span><span id="uptimeDisplay"></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System information table -->
+            <div class="chart-card" style="margin-top: 0.5rem;">
+                <h3>System information</h3>
+                <div class="system-info-grid">
+                    <div class="info-row"><span>Hostname</span><strong>{{ system_info.hostname }}</strong></div>
+                    <div class="info-row"><span>Operating System</span><strong>{{ system_info.os }} {{ system_info.os_version }}</strong></div>
+                    <div class="info-row"><span>Python version</span><strong>{{ system_info.python_version }}</strong></div>
+                    <div class="info-row"><span>CPU Cores</span><strong>{{ system_info.cpu_count }}</strong></div>
+                    <div class="info-row"><span>Last boot</span><strong id="bootTimeDetail">{{ system_info.uptime|default(0) }}s</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="theme-toggle" id="darkModeToggle">🌙</div>
+
+    <script>
+        (function() {
+            // ----- Sidebar Collapse -----
+            const sidebar = document.getElementById('sidebar');
+            const collapseBtn = document.getElementById('collapseSidebarBtn');
+            if (collapseBtn) {
+                collapseBtn.addEventListener('click', () => {
+                    sidebar.classList.toggle('collapsed');
+                    localStorage.setItem('monitoringSidebarCollapsed', sidebar.classList.contains('collapsed'));
+                });
+                if (localStorage.getItem('monitoringSidebarCollapsed') === 'true') sidebar.classList.add('collapsed');
+            }
+
+            // ----- Dark mode -----
+            const themeToggle = document.getElementById('darkModeToggle');
+            const body = document.body;
+            if (localStorage.getItem('monitoringTheme') === 'dark') {
+                body.classList.add('dark');
+                themeToggle.textContent = '☀️';
+            }
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark');
+                const isDark = body.classList.contains('dark');
+                localStorage.setItem('monitoringTheme', isDark ? 'dark' : 'light');
+                themeToggle.textContent = isDark ? '☀️' : '🌙';
+            });
+
+            // ----- Chart init (global) -----
+            let metricsChart = null;
+            function initChart(historyData) {
+                const ctx = document.getElementById('metricsChart').getContext('2d');
+                const labels = historyData.map(h => new Date(h.timestamp).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
+                const cpuVals = historyData.map(h => h.cpu_percent);
+                const ramVals = historyData.map(h => h.ram_percent);
+                const diskVals = historyData.map(h => h.disk_percent);
+                if (metricsChart) metricsChart.destroy();
+                metricsChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            { label: 'CPU', data: cpuVals, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.05)', tension: 0.3, fill: true, pointRadius: 0 },
+                            { label: 'RAM', data: ramVals, borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.05)', tension: 0.3, fill: true, pointRadius: 0 },
+                            { label: 'Disk', data: diskVals, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.05)', tension: 0.3, fill: true, pointRadius: 0 }
+                        ]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: true,
+                        plugins: { legend: { labels: { boxWidth: 10, font: { size: 10 } } } },
+                        scales: { y: { beginAtZero: true, max: 100, grid: { color: '#e5e7eb' } }, x: { ticks: { maxRotation: 45, autoSkip: true } } }
+                    }
+                });
+            }
+
+            function updateUI(metrics) {
+                // update numeric values
+                document.getElementById('cpuValue').innerHTML = metrics.cpu_percent + '%';
+                document.getElementById('ramValue').innerHTML = metrics.ram_percent + '%';
+                document.getElementById('diskValue').innerHTML = metrics.disk_percent + '%';
+                document.getElementById('cpuFill').style.width = metrics.cpu_percent + '%';
+                document.getElementById('ramFill').style.width = metrics.ram_percent + '%';
+                document.getElementById('diskFill').style.width = metrics.disk_percent + '%';
+                // status messages
+                const globalMsg = metrics.alert_message || (metrics.status === 'critical' ? 'Performance degradation' : 'All systems nominal');
+                document.getElementById('statusMessage').innerHTML = globalMsg;
+                document.getElementById('globalStatusBadge').innerHTML = metrics.status.toUpperCase();
+                document.getElementById('globalStatusBadge').className = 'status-badge status-' + metrics.status;
+                
+                // individual status badges colors
+                const getFillClass = (val, warn, crit) => val >= crit ? 'fill-critical' : (val >= warn ? 'fill-warning' : 'fill-normal');
+                const cpuFill = document.getElementById('cpuFill'); cpuFill.className = 'progress-fill ' + getFillClass(metrics.cpu_percent, 75, 90);
+                const ramFill = document.getElementById('ramFill'); ramFill.className = 'progress-fill ' + getFillClass(metrics.ram_percent, 70, 85);
+                const diskFill = document.getElementById('diskFill'); diskFill.className = 'progress-fill ' + getFillClass(metrics.disk_percent, 80, 90);
+                
+                const cpuBadge = document.getElementById('cpuStatusBadge');
+                cpuBadge.innerHTML = metrics.cpu_percent >= 90 ? 'Critical' : (metrics.cpu_percent >= 75 ? 'Warning' : 'Normal');
+                cpuBadge.className = 'status-badge ' + (metrics.cpu_percent >= 90 ? 'status-critical' : (metrics.cpu_percent >= 75 ? 'status-warning' : 'status-normal'));
+                const ramBadge = document.getElementById('ramStatusBadge');
+                ramBadge.innerHTML = metrics.ram_percent >= 85 ? 'Critical' : (metrics.ram_percent >= 70 ? 'Warning' : 'Normal');
+                ramBadge.className = 'status-badge ' + (metrics.ram_percent >= 85 ? 'status-critical' : (metrics.ram_percent >= 70 ? 'status-warning' : 'status-normal'));
+                const diskBadge = document.getElementById('diskStatusBadge');
+                diskBadge.innerHTML = metrics.disk_percent >= 90 ? 'Critical' : (metrics.disk_percent >= 80 ? 'Warning' : 'Normal');
+                diskBadge.className = 'status-badge ' + (metrics.disk_percent >= 90 ? 'status-critical' : (metrics.disk_percent >= 80 ? 'status-warning' : 'status-normal'));
+                
+                document.getElementById('lastUpdatedText').innerHTML = 'Last update: ' + new Date().toLocaleTimeString();
+            }
+
+            function updateStats(stats) {
+                document.getElementById('avgCpu').innerHTML = (stats.avg_cpu||0).toFixed(0) + '%';
+                document.getElementById('avgRam').innerHTML = (stats.avg_ram||0).toFixed(0) + '%';
+                document.getElementById('maxCpu').innerHTML = (stats.max_cpu||0).toFixed(0) + '%';
+                document.getElementById('criticalCount').innerHTML = stats.critical_alerts||0;
+                document.getElementById('warningCount').innerHTML = stats.warning_alerts||0;
+            }
+
+            function formatUptime(sec) {
+                let days = Math.floor(sec / 86400);
+                let hours = Math.floor((sec % 86400) / 3600);
+                let minutes = Math.floor((sec % 3600) / 60);
+                return `${days}d ${hours}h ${minutes}m`;
+            }
+
+            async function refreshData() {
+                try {
+                    const res = await fetch('{{ url_for("admin.refresh_monitoring") }}');
+                    const data = await res.json();
+                    if (data.success) {
+                        updateUI(data.metrics);
+                        await refreshHistory();
+                    }
+                } catch(e) { console.warn(e); }
+            }
+
+            async function refreshHistory() {
+                try {
+                    const res = await fetch('{{ url_for("admin.monitoring_history") }}?hours=24');
+                    const data = await res.json();
+                    if (data.metrics && data.metrics.length > 0) {
+                        if (metricsChart) {
+                            const labels = data.metrics.map(m => new Date(m.timestamp).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
+                            metricsChart.data.labels = labels;
+                            metricsChart.data.datasets[0].data = data.metrics.map(m => m.cpu_percent);
+                            metricsChart.data.datasets[1].data = data.metrics.map(m => m.ram_percent);
+                            metricsChart.data.datasets[2].data = data.metrics.map(m => m.disk_percent);
+                            metricsChart.update();
+                        } else {
+                            initChart(data.metrics);
+                        }
+                    }
+                    // update stats from history aggregation
+                    if (data.metrics && data.metrics.length) {
+                        const cpuArr = data.metrics.map(m => m.cpu_percent);
+                        const ramArr = data.metrics.map(m => m.ram_percent);
+                        const avgCpu = cpuArr.reduce((a,b)=>a+b,0)/cpuArr.length;
+                        const avgRam = ramArr.reduce((a,b)=>a+b,0)/ramArr.length;
+                        const maxCpu = Math.max(...cpuArr);
+                        document.getElementById('avgCpu').innerHTML = avgCpu.toFixed(0) + '%';
+                        document.getElementById('avgRam').innerHTML = avgRam.toFixed(0) + '%';
+                        document.getElementById('maxCpu').innerHTML = maxCpu.toFixed(0) + '%';
+                    }
+                } catch(e) { console.warn(e); }
+            }
+
+            // uptime display
+            const uptimeSec = {{ system_info.uptime|default(0) }};
+            document.getElementById('uptimeDisplay').innerHTML = formatUptime(uptimeSec);
+            document.getElementById('bootTimeDetail').innerHTML = formatUptime(uptimeSec) + ' ago';
+
+            // initial chart load
+            const initialHistory = {{ history|tojson }};
+            if (initialHistory && initialHistory.length) initChart(initialHistory);
+            else if (typeof history !== 'undefined') initChart([]);
+            
+            // auto refresh every 25s
+            setInterval(refreshData, 25000);
+            document.getElementById('manualRefreshBtn').addEventListener('click', () => refreshData());
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>NeuroSecure · Book Appointment</title>
+    <style>
+        /* ---------- RESET & VARIABLES (Healthcare booking 2026) ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-page: #f9fafb;
+            --card-white: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+            --border-light: #e5e7eb;
+            --accent-blue: #2563eb;
+            --accent-blue-dark: #1d4ed8;
+            --success-soft: #ecfdf5;
+            --success-text: #065f46;
+            --danger-soft: #fef2f2;
+            --danger-text: #b91c1c;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            --transition-fast: all 0.2s ease;
+            --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-page);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* ---------- NAVBAR (clean) ---------- */
+        .navbar {
+            background: var(--card-white);
+            border-bottom: 1px solid var(--border-light);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition-fast);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* container */
+        .container {
+            max-width: 880px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* main card */
+        .appointment-card {
+            background: var(--card-white);
+            border-radius: 28px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: var(--transition-fast);
+        }
+
+        .card-header {
+            padding: 1.75rem 2rem 0.75rem 2rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .card-header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .card-header .subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        /* stepper (visual only) */
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .step-number {
+            width: 28px;
+            height: 28px;
+            background: var(--bg-page);
+            border: 1px solid var(--border-light);
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .step.active .step-number {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: white;
+        }
+
+        .step.active {
+            color: var(--text-primary);
+        }
+
+        /* form groups */
+        .form-group {
+            margin-bottom: 1.75rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        select, input, textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1.5px solid var(--border-light);
+            border-radius: 18px;
+            font-size: 0.9rem;
+            font-family: var(--font-sans);
+            background: var(--card-white);
+            transition: var(--transition-fast);
+            color: var(--text-primary);
+        }
+
+        select:focus, input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+        }
+
+        /* doctor card style for select */
+        .doctor-option {
+            padding: 0.5rem;
+        }
+
+        .time-slots-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .time-slot {
+            background: var(--bg-page);
+            border: 1px solid var(--border-light);
+            border-radius: 40px;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            color: var(--text-primary);
+        }
+
+        .time-slot:hover {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+
+        .time-slot.selected {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+
+        .time-slot.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+            background: var(--bg-page);
+        }
+
+        /* row double */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        /* submit button */
+        .btn-submit {
+            width: 100%;
+            background: var(--accent-blue);
+            border: none;
+            padding: 0.9rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            background: var(--accent-blue-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-submit.loading {
+            background: #94a3b8;
+            pointer-events: none;
+        }
+
+        /* back button */
+        .back-action {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .btn-back {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* alerts */
+        .alert {
+            padding: 1rem 1rem;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background: var(--success-soft);
+            color: var(--success-text);
+            border-left-color: var(--success-text);
+        }
+        .alert-danger {
+            background: var(--danger-soft);
+            color: var(--danger-text);
+            border-left-color: var(--danger-text);
+        }
+
+        /* disabled select */
+        select:disabled, input:disabled {
+            background: var(--bg-page);
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 640px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .card-body {
+                padding: 1.5rem;
+            }
+            .step-indicator {
+                font-size: 0.7rem;
+            }
+        }
+
+        /* dark mode (optional, clean) */
+        body.dark {
+            --bg-page: #0a0c10;
+            --card-white: #111827;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-light: #1f2937;
+            --accent-blue: #3b82f6;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--card-white);
+            border: 1px solid var(--border-light);
+            border-radius: 40px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 200;
+            box-shadow: var(--shadow-sm);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">NeuroSecure Hospital</div>
+        <div class="nav-links">
+            <a href="{{ url_for('patient.dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="appointment-card">
+            <div class="card-header">
+                <h1>Book an appointment</h1>
+                <p class="subtitle">Patient: {{ patient.first_name }} {{ patient.last_name }}</p>
+            </div>
+            <div class="card-body">
+                <!-- Step visual (clean UX) -->
+                <div class="step-indicator">
+                    <div class="step active" id="step1Label"><span class="step-number">1</span> Doctor</div>
+                    <div class="step" id="step2Label"><span class="step-number">2</span> Date & Time</div>
+                    <div class="step" id="step3Label"><span class="step-number">3</span> Reason</div>
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form method="POST" id="appointmentForm">
+                    <!-- STEP 1: Doctor selection -->
+                    <div class="form-group" id="doctorGroup">
+                        <label>Select physician</label>
+                        <select name="doctor_id" id="doctor_id" required>
+                            <option value="">Choose a doctor</option>
+                            {% for doctor in doctors %}
+                                <option value="{{ doctor.doctor_id }}" data-specialty="{{ doctor.specialty }}" data-fee="{{ doctor.consultation_fee or 0 }}">
+                                    Dr. {{ doctor.first_name }} {{ doctor.last_name }} · {{ doctor.specialty }}
+                                    {% if doctor.consultation_fee %} · {{ doctor.consultation_fee }} EUR{% endif %}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- STEP 2: Date & Time (dynamic) -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Appointment date</label>
+                            <input type="date" name="appointment_date" id="appointment_date" required min="">
+                        </div>
+                        <div class="form-group">
+                            <label>Available time slots</label>
+                            <div id="timeSlotsContainer">
+                                <select name="appointment_time" id="appointment_time" required style="display: none;">
+                                    <option value="">Select a time</option>
+                                </select>
+                                <div id="timeButtonsGrid" class="time-slots-grid">
+                                    <div class="time-slot disabled">Select doctor and date first</div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="selected_time_hidden" name="appointment_time">
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: Reason -->
+                    <div class="form-group">
+                        <label>Reason for consultation</label>
+                        <textarea name="reason" placeholder="Briefly describe your symptoms or reason for the visit..." rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn">Confirm appointment</button>
+                </form>
+
+                <div class="back-action">
+                    <button class="btn-back" id="backDashboardBtn">← Back to dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="theme-toggle" id="darkModeToggle">🌙</div>
+
+    <script>
+        (function() {
+            // Dark mode toggle
+            const themeToggle = document.getElementById('darkModeToggle');
+            const body = document.body;
+            if (localStorage.getItem('appointmentTheme') === 'dark') {
+                body.classList.add('dark');
+                themeToggle.textContent = '☀️';
+            }
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark');
+                const isDark = body.classList.contains('dark');
+                localStorage.setItem('appointmentTheme', isDark ? 'dark' : 'light');
+                themeToggle.textContent = isDark ? '☀️' : '🌙';
+            });
+
+            // DOM elements
+            const doctorSelect = document.getElementById('doctor_id');
+            const dateInput = document.getElementById('appointment_date');
+            const timeButtonsGrid = document.getElementById('timeButtonsGrid');
+            const timeHidden = document.getElementById('selected_time_hidden');
+            const appointmentTimeSelect = document.getElementById('appointment_time');
+            const submitBtn = document.getElementById('submitBtn');
+            const backBtn = document.getElementById('backDashboardBtn');
+
+            // Set min date = today
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+
+            // Loading state for slots
+            let currentSelectedTime = null;
+
+            function updateStepVisuals() {
+                const step1 = document.getElementById('step1Label');
+                const step2 = document.getElementById('step2Label');
+                const step3 = document.getElementById('step3Label');
+                const hasDoctor = doctorSelect && doctorSelect.value;
+                const hasDate = dateInput && dateInput.value;
+                const hasTime = currentSelectedTime;
+                if (hasDoctor) step1.classList.add('active');
+                else step1.classList.remove('active');
+                if (hasDate && hasDoctor) step2.classList.add('active');
+                else step2.classList.remove('active');
+                if (hasTime) step3.classList.add('active');
+                else step3.classList.remove('active');
+            }
+
+            async function loadAvailableSlots() {
+                const doctorId = doctorSelect.value;
+                const date = dateInput.value;
+                if (!doctorId || !date) {
+                    timeButtonsGrid.innerHTML = '<div class="time-slot disabled">Select doctor and date first</div>';
+                    currentSelectedTime = null;
+                    timeHidden.value = '';
+                    updateStepVisuals();
+                    return;
+                }
+                // show loading
+                timeButtonsGrid.innerHTML = '<div class="time-slot disabled">Loading available slots...</div>';
+                try {
+                    const response = await fetch(`/patient/api/available-slots/${doctorId}?date=${date}`);
+                    const data = await response.json();
+                    if (data.available_slots && data.available_slots.length > 0) {
+                        timeButtonsGrid.innerHTML = '';
+                        data.available_slots.forEach(slot => {
+                            const slotBtn = document.createElement('div');
+                            slotBtn.classList.add('time-slot');
+                            slotBtn.textContent = slot;
+                            if (currentSelectedTime === slot) slotBtn.classList.add('selected');
+                            slotBtn.addEventListener('click', () => {
+                                document.querySelectorAll('.time-slot').forEach(btn => btn.classList.remove('selected'));
+                                slotBtn.classList.add('selected');
+                                currentSelectedTime = slot;
+                                timeHidden.value = slot;
+                                if (appointmentTimeSelect) {
+                                    appointmentTimeSelect.value = slot;
+                                }
+                                updateStepVisuals();
+                            });
+                            timeButtonsGrid.appendChild(slotBtn);
+                        });
+                    } else {
+                        timeButtonsGrid.innerHTML = '<div class="time-slot disabled">No slots available for this date</div>';
+                        currentSelectedTime = null;
+                        timeHidden.value = '';
+                    }
+                } catch (error) {
+                    console.error('Error loading slots:', error);
+                    timeButtonsGrid.innerHTML = '<div class="time-slot disabled">Error loading slots</div>';
+                }
+                updateStepVisuals();
+            }
+
+            doctorSelect.addEventListener('change', () => {
+                currentSelectedTime = null;
+                timeHidden.value = '';
+                loadAvailableSlots();
+            });
+            dateInput.addEventListener('change', () => {
+                currentSelectedTime = null;
+                timeHidden.value = '';
+                loadAvailableSlots();
+            });
+
+            // form submit loading state & validation
+            const form = document.getElementById('appointmentForm');
+            form.addEventListener('submit', function(e) {
+                const doctor = doctorSelect.value;
+                const date = dateInput.value;
+                const timeVal = timeHidden.value;
+                if (!doctor || !date || !timeVal) {
+                    e.preventDefault();
+                    let errorDiv = document.querySelector('.alert-danger');
+                    if (!errorDiv) {
+                        const alertBox = document.createElement('div');
+                        alertBox.className = 'alert alert-danger';
+                        alertBox.innerText = 'Please complete all steps: doctor, date, and time slot.';
+                        const cardBody = document.querySelector('.card-body');
+                        cardBody.insertBefore(alertBox, cardBody.firstChild);
+                        setTimeout(() => alertBox.remove(), 4000);
+                    }
+                    return false;
+                }
+                submitBtn.classList.add('loading');
+                submitBtn.innerHTML = 'Processing...';
+            });
+
+            // back button redirect
+            if (backBtn) {
+                backBtn.addEventListener('click', () => {
+                    window.location.href = "{{ url_for('patient.dashboard') }}";
+                });
+            }
+
+            // initial call if doctor pre-filled? (if doctor selected from backend)
+            if (doctorSelect.value && dateInput.value) loadAvailableSlots();
+            updateStepVisuals();
+
+            // additional: when time selected, update hidden + visual
+            if (appointmentTimeSelect) appointmentTimeSelect.style.display = 'none'; // use grid only
+        })();
+    </script>
+</body>
+</html>

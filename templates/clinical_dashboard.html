@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>NeuroSecure Clinical Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f9ff 0%, #eef3fc 100%);
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #2266f0, #7c3aed);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+        textarea {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #e2eaf5;
+            border-radius: 16px;
+            font-size: 1rem;
+            margin-bottom: 16px;
+        }
+        button {
+            background: linear-gradient(135deg, #2266f0, #7c3aed);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .back-btn {
+            display: inline-block;
+            margin: 20px;
+            color: #2266f0;
+            text-decoration: none;
+        }
+        .result-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .condition-item {
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧠 NeuroSecure Clinical Decision Support</h1>
+        <p>RAG-Powered Medical Analysis for Healthcare Professionals</p>
+    </div>
+    
+    <a href="{{ url_for('admin.dashboard') }}" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Retour au dashboard
+    </a>
+    
+    <div class="container">
+        <div class="card">
+            <h2>Clinical Symptom Analysis</h2>
+            <textarea id="symptoms" rows="4" placeholder="Describe patient symptoms, duration, age, medical history..."></textarea>
+            <button onclick="analyzeClinical()">🔍 Run Clinical Analysis (RAG)</button>
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        async function analyzeClinical() {
+            const symptoms = document.getElementById('symptoms').value;
+            const resultDiv = document.getElementById('result');
+            
+            if (!symptoms) {
+                alert('Please enter symptoms');
+                return;
+            }
+            
+            resultDiv.innerHTML = '<div class="result-card">🔄 Retrieving medical context and generating analysis...</div>';
+            
+            try {
+                const response = await fetch('/clinical/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ symptoms: symptoms })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayClinicalAnalysis(data.analysis);
+                } else {
+                    resultDiv.innerHTML = '<div class="result-card">❌ Error during analysis</div>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="result-card">❌ Connection error</div>';
+            }
+        }
+        
+        function displayClinicalAnalysis(analysis) {
+            let html = '<div class="result-card">';
+            html += '<h3>📋 Symptom Analysis</h3>';
+            html += `<p><strong>Key Observations:</strong> ${analysis.symptom_analysis?.key_observations || 'N/A'}</p>`;
+            html += '<h3>🩺 Differential Diagnosis</h3>';
+            
+            if (analysis.differential_diagnosis?.length) {
+                analysis.differential_diagnosis.forEach(d => {
+                    html += `<div class="condition-item">
+                        <strong>${d.condition}</strong> - Probability: ${d.probability}<br>
+                        <small>Confidence: ${(d.confidence_score * 100).toFixed(0)}%</small>
+                    </div>`;
+                });
+            }
+            
+            html += `<h3>⚠️ Risk Assessment</h3>`;
+            html += `<p><strong>Risk Level:</strong> ${analysis.risk_assessment?.risk_level || 'UNKNOWN'}</p>`;
+            html += `<p><strong>Urgency:</strong> ${analysis.urgency || 'UNKNOWN'}</p>`;
+            html += `<h3>💊 Recommendations</h3><ul>`;
+            (analysis.recommended_actions || []).forEach(a => { html += `<li>${a}</li>`; });
+            html += `</ul>`;
+            html += `<div style="margin-top: 16px; padding: 12px; background: #fee; border-radius: 12px; color: #c00;">
+                ⚠️ ${analysis.warning || 'This is not a medical diagnosis'}
+            </div>`;
+            html += `</div>`;
+            document.getElementById('result').innerHTML = html;
+        }
+    </script>
+</body>
+</html>

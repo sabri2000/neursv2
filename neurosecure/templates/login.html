@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>NeuroSecure · Connexion sécurisée</title>
+    <style>
+        /* ---------- RESET & GLOBAL ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-page: #f9fafb;
+            --card-white: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+            --border-light: #e5e7eb;
+            --border-focus: #2563eb;
+            --accent-blue: #2563eb;
+            --accent-blue-dark: #1d4ed8;
+            --error-bg: #fef2f2;
+            --error-text: #b91c1c;
+            --error-border: #fecaca;
+            --success-bg: #ecfdf5;
+            --success-text: #065f46;
+            --success-border: #a7f3d0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.03), 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        /* ---------- MAIN CARD (CENTERED) ---------- */
+        .login-container {
+            max-width: 440px;
+            width: 100%;
+            background: var(--card-white);
+            border-radius: 32px;
+            box-shadow: var(--shadow-lg);
+            padding: 2.5rem;
+            transition: var(--transition-fast);
+            border: 1px solid var(--border-light);
+        }
+
+        /* header branding */
+        .brand {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .brand h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .brand p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-top: 0.75rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+            background: #f3f4f6;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            color: var(--text-secondary);
+            letter-spacing: 0.01em;
+        }
+
+        /* flash messages */
+        .flash-messages {
+            margin-bottom: 1.75rem;
+        }
+
+        .alert {
+            padding: 0.875rem 1rem;
+            border-radius: 14px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            border-left: 3px solid;
+            background: var(--card-white);
+        }
+
+        .alert-success {
+            background-color: var(--success-bg);
+            border-left-color: var(--success-text);
+            color: var(--success-text);
+        }
+
+        .alert-danger {
+            background-color: var(--error-bg);
+            border-left-color: var(--error-text);
+            color: var(--error-text);
+        }
+
+        .alert-warning {
+            background-color: #fffbeb;
+            border-left-color: #d97706;
+            color: #92400e;
+        }
+
+        /* form elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 0.9375rem;
+            font-family: var(--font-sans);
+            border: 1.5px solid var(--border-light);
+            border-radius: 14px;
+            background-color: var(--card-white);
+            color: var(--text-primary);
+            transition: var(--transition-fast);
+            outline: none;
+        }
+
+        .input-field:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+        }
+
+        .input-field::placeholder {
+            color: #9ca3af;
+            font-weight: 400;
+        }
+
+        /* row remember + forgot */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.75rem;
+            font-size: 0.8125rem;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .checkbox-wrapper input {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            cursor: pointer;
+            accent-color: var(--accent-blue);
+        }
+
+        .forgot-link {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-fast);
+        }
+
+        .forgot-link:hover {
+            color: var(--accent-blue-dark);
+            text-decoration: underline;
+        }
+
+        /* button primary */
+        .btn-login {
+            width: 100%;
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 0.8125rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-login:hover {
+            background-color: var(--accent-blue-dark);
+            transform: translateY(-0.5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        /* loading state */
+        .btn-login.loading {
+            background-color: #94a3b8;
+            pointer-events: none;
+            cursor: default;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* register link */
+        .register-link {
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-light);
+            padding-top: 1.5rem;
+            margin-top: 0.25rem;
+        }
+
+        .register-link a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition-fast);
+        }
+
+        .register-link a:hover {
+            color: var(--accent-blue-dark);
+            text-decoration: underline;
+        }
+
+        /* dark mode toggle (subtle) */
+        .theme-toggle {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--card-white);
+            border: 1px solid var(--border-light);
+            border-radius: 40px;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition-fast);
+            box-shadow: var(--shadow-sm);
+            color: var(--text-secondary);
+            z-index: 1000;
+        }
+
+        .theme-toggle:hover {
+            box-shadow: var(--shadow-md);
+            transform: scale(1.02);
+        }
+
+        /* ----- DARK MODE STYLES (enterprise, low noise) ----- */
+        body.dark {
+            --bg-page: #0a0c10;
+            --card-white: #111827;
+            --text-primary: #f3f4f6;
+            --text-secondary: #d1d5db;
+            --text-muted: #9ca3af;
+            --border-light: #1f2937;
+            --border-focus: #3b82f6;
+            --accent-blue: #3b82f6;
+            --accent-blue-dark: #2563eb;
+            --error-bg: #2c1517;
+            --error-text: #f87171;
+            --success-bg: #0f2e22;
+            --success-text: #34d399;
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* responsive */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 1.75rem;
+            }
+            .brand h1 {
+                font-size: 1.5rem;
+            }
+            .form-options {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+        }
+
+        /* subtle focus visible accessibility */
+        .input-field:focus-visible,
+        .btn-login:focus-visible,
+        .forgot-link:focus-visible {
+            outline: 2px solid var(--accent-blue);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="brand">
+            <h1>NeuroSecure</h1>
+            <p>Hospital Intelligence & Cyber Defense</p>
+           
+        </div>
+
+        <!-- Flash messages (Jinja2 compatible) -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {% if category == 'success' %}✓ {% elif category == 'danger' %}⚠️ {% elif category == 'warning' %}⚠️ {% endif %}
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" id="loginForm">
+            <div class="form-group">
+                <label for="email">Adresse email professionnelle</label>
+                <input type="email" id="email" name="email" class="input-field" placeholder="prenom.nom@hopital.fr" required autocomplete="email" autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" class="input-field" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+
+            <div class="form-options">
+                <label class="checkbox-wrapper">
+                    <input type="checkbox" name="remember" id="remember">
+                    <span>Se souvenir de moi</span>
+                </label>
+                <a href="#" class="forgot-link" id="forgotPasswordLink">Mot de passe oublié ?</a>
+            </div>
+
+            <button type="submit" class="btn-login" id="loginButton">
+                <span>Se connecter</span>
+            </button>
+
+            <div class="register-link">
+                Pas encore de compte ? <a href="{{ url_for('auth.register') }}">Créer un compte</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- dark mode toggle (clean) -->
+    <div class="theme-toggle" id="themeToggle" aria-label="Dark mode">
+        🌙
+    </div>
+
+    <script>
+        (function() {
+            // ------------- DARK MODE (persistent) -------------
+            const themeToggle = document.getElementById('themeToggle');
+            const body = document.body;
+            const STORAGE_KEY = 'neurosecure_theme';
+            
+            function applyTheme(theme) {
+                if (theme === 'dark') {
+                    body.classList.add('dark');
+                    themeToggle.textContent = '☀️';
+                } else {
+                    body.classList.remove('dark');
+                    themeToggle.textContent = '🌙';
+                }
+                localStorage.setItem(STORAGE_KEY, theme);
+            }
+            
+            const savedTheme = localStorage.getItem(STORAGE_KEY);
+            if (savedTheme === 'dark') {
+                applyTheme('dark');
+            } else if (savedTheme === 'light') {
+                applyTheme('light');
+            } else {
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                applyTheme(prefersDark ? 'dark' : 'light');
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                const isDark = body.classList.contains('dark');
+                applyTheme(isDark ? 'light' : 'dark');
+            });
+            
+            // ------------- BUTTON LOADING STATE (subtle) -------------
+            const loginForm = document.getElementById('loginForm');
+            const loginBtn = document.getElementById('loginButton');
+            
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    // Basic client-side validation to avoid empty submits
+                    const email = document.getElementById('email')?.value.trim();
+                    const password = document.getElementById('password')?.value;
+                    
+                    if (!email || !password) {
+                        e.preventDefault();
+                        // show simple inline flash without backend
+                        const flashContainer = document.querySelector('.flash-messages');
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'alert alert-danger';
+                        errorDiv.innerHTML = '⚠️ Veuillez renseigner votre email et mot de passe.';
+                        if (flashContainer) {
+                            flashContainer.innerHTML = '';
+                            flashContainer.appendChild(errorDiv);
+                        } else {
+                            const brandDiv = document.querySelector('.brand');
+                            const newFlash = document.createElement('div');
+                            newFlash.className = 'flash-messages';
+                            newFlash.appendChild(errorDiv);
+                            brandDiv.insertAdjacentElement('afterend', newFlash);
+                        }
+                        // remove after 3 sec
+                        setTimeout(() => errorDiv.remove(), 3500);
+                        return false;
+                    }
+                    
+                    // show loading state on button
+                    if (loginBtn) {
+                        loginBtn.classList.add('loading');
+                        const originalContent = loginBtn.innerHTML;
+                        loginBtn.innerHTML = '<span class="spinner"></span> Connexion...';
+                        loginBtn.disabled = true;
+                        // we let the form submit naturally; if submission fails due to backend, loading will not reset
+                        // but the page will reload on success. Edge: if network error, we cannot reset without page reload
+                        // but fine for enterprise style.
+                    }
+                    return true;
+                });
+            }
+            
+            // ------------- FORGOT PASSWORD (clean demo alert) -------------
+            const forgotLink = document.getElementById('forgotPasswordLink');
+            if (forgotLink) {
+                forgotLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // professional message without emojis
+                    alert('Contactez votre administrateur sécurité pour réinitialiser votre accès. Une procédure certifiée sera déclenchée.');
+                });
+            }
+            
+            // ------------- INPUT FOCUS ANIMATION (already in CSS) -------------
+            // additional small effect: remove loading if user tries to refocus after failed?
+            // This ensures if form fails with server error (page reload), nothing extra needed.
+            
+            // optional: prefill from localStorage for remember-me? Usually backend handles cookie.
+            // but we can add a smooth floating label effect? not needed, clean enterprise.
+            
+            // small extra: prevent double submit with loading state already in place.
+            // also handle if there are flash messages auto-dismiss? Not needed for security.
+            
+            // For better accessibility: attach Enter key triggers login
+            const passwordInput = document.getElementById('password');
+            if (passwordInput) {
+                passwordInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const submitBtn = document.getElementById('loginButton');
+                        if (submitBtn && !submitBtn.disabled) {
+                            loginForm.dispatchEvent(new Event('submit'));
+                        }
+                    }
+                });
+            }
+            
+            // subtle border animation reset on inputs (matching design)
+            const inputs = document.querySelectorAll('.input-field');
+            inputs.forEach(input => {
+                input.addEventListener('focus', () => {
+                    input.parentElement?.classList.add('focused');
+                });
+                input.addEventListener('blur', () => {
+                    input.parentElement?.classList.remove('focused');
+                });
+            });
+            
+            // in case the page loads with existing flash message, make them smoother
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                setTimeout(() => {
+                    alert.style.transition = 'opacity 0.3s';
+                    // not auto-dismiss for critical messages, but fine.
+                }, 100);
+            });
+            
+            // ensure that the button loading state is not stuck after failed submission if server sends page reload (it will reload anyway)
+            // clean enterprise look.
+        })();
+    </script>
+</body>
+</html>

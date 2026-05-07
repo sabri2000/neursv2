@@ -1,0 +1,71 @@
+# =====================================================
+# ai_engine/medical_knowledge/diseases.json
+# =====================================================
+{
+  "diseases": [
+    {
+      "name": "Influenza (Seasonal Flu)",
+      "symptoms": ["fever", "headache", "fatigue", "muscle aches", "cough", "sore throat", "chills"],
+      "treatment": "Rest, hydration, antiviral if early, symptomatic relief",
+      "urgency": "medium",
+      "source": "WHO",
+      "risk_factors": ["elderly", "children", "pregnant", "immunocompromised"]
+    },
+    {
+      "name": "COVID-19",
+      "symptoms": ["fever", "cough", "fatigue", "loss of taste", "loss of smell", "headache", "breathing difficulty"],
+      "treatment": "Isolation, symptomatic care, antiviral if indicated",
+      "urgency": "high",
+      "source": "CDC",
+      "risk_factors": ["unvaccinated", "elderly", "obesity", "diabetes"]
+    },
+    {
+      "name": "Migraine",
+      "symptoms": ["headache", "nausea", "vomiting", "light sensitivity", "sound sensitivity"],
+      "treatment": "Rest in dark room, hydration, triptans, NSAIDs",
+      "urgency": "low",
+      "source": "International Headache Society",
+      "risk_factors": ["female", "family history", "hormonal changes"]
+    },
+    {
+      "name": "Tension Headache",
+      "symptoms": ["headache", "pressure", "tight band sensation", "neck pain"],
+      "treatment": "Stress management, NSAIDs, muscle relaxants",
+      "urgency": "low",
+      "source": "American Headache Society",
+      "risk_factors": ["stress", "anxiety", "poor posture"]
+    },
+    {
+      "name": "Acute Bronchitis",
+      "symptoms": ["cough", "sputum", "fatigue", "chest discomfort", "low-grade fever"],
+      "treatment": "Rest, hydration, inhalers if wheezing, cough suppressants",
+      "urgency": "medium",
+      "source": "American Lung Association",
+      "risk_factors": ["smoking", "asthma", "air pollution"]
+    },
+    {
+      "name": "Pneumonia",
+      "symptoms": ["fever", "cough with sputum", "chest pain", "difficulty breathing", "fatigue"],
+      "treatment": "Antibiotics, hospitalization if severe, oxygen therapy",
+      "urgency": "high",
+      "source": "WHO",
+      "risk_factors": ["elderly", "immunocompromised", "COPD", "smoking"]
+    },
+    {
+      "name": "Myocardial Infarction (Heart Attack)",
+      "symptoms": ["chest pain", "radiating arm pain", "shortness of breath", "nausea", "cold sweat"],
+      "treatment": "EMERGENCY: Immediate hospitalization, aspirin, oxygen",
+      "urgency": "critical",
+      "source": "American Heart Association",
+      "risk_factors": ["hypertension", "diabetes", "high cholesterol", "smoking"]
+    },
+    {
+      "name": "Gastroenteritis",
+      "symptoms": ["nausea", "vomiting", "diarrhea", "abdominal pain", "fever"],
+      "treatment": "Oral rehydration, rest, avoid dairy, gradual diet",
+      "urgency": "medium",
+      "source": "WHO",
+      "risk_factors": ["children", "elderly", "travel", "immunocompromised"]
+    }
+  ]
+}

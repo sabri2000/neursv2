@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dossier Patient · NeuroSecure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f8fe;
+            color: #1a2c3e;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #5a67d8, #7c3aed);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .card-header {
+            border-bottom: 2px solid #eef2fa;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .patient-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .info-item {
+            padding: 0.5rem;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            color: #8a9bb0;
+            text-transform: uppercase;
+        }
+
+        .info-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a2c3e;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #eef2f8;
+        }
+
+        th {
+            color: #8a9bb0;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .badge-scheduled { background: #eef4fa; color: #2d6f8f; }
+        .badge-completed { background: #eaf6f1; color: #2e7d64; }
+        .badge-cancelled { background: #fef2f2; color: #c23d4b; }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #5a67d8;
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo"><i class="fas fa-stethoscope"></i> NeuroSecure · Doctor</div>
+    <div class="nav-links">
+        <a href="{{ url_for('doctor.dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('doctor.appointments') }}">Rendez-vous</a>
+        <a href="{{ url_for('doctor.patients') }}">Patients</a>
+        <a href="{{ url_for('auth.logout') }}">Déconnexion</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-user-circle"></i> Dossier patient</h2>
+            <a href="{{ url_for('doctor.patients') }}" class="btn-back"><i class="fas fa-arrow-left"></i> Retour</a>
+        </div>
+
+        <div class="patient-info">
+            <div class="info-item">
+                <div class="info-label">Nom complet</div>
+                <div class="info-value">{{ patient.first_name }} {{ patient.last_name }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Email</div>
+                <div class="info-value">{{ patient.email }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Téléphone</div>
+                <div class="info-value">{{ patient.phone }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Date de naissance</div>
+                <div class="info-value">{{ patient.date_of_birth.strftime('%d/%m/%Y') if patient.date_of_birth else 'N/A' }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Groupe sanguin</div>
+                <div class="info-value">{{ patient.blood_type or 'N/A' }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-notes-medical"></i> Historique médical</h3>
+        </div>
+        {% if records %}
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Médecin</th>
+                        <th>Diagnostic</th>
+                        <th>Prescription</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ record.record_date.strftime('%d/%m/%Y') }}</td>
+                        <td>Dr. {{ record.doctor_first_name }} {{ record.doctor_last_name }}</td>
+                        <td>{{ record.diagnosis[:50] }}{% if record.diagnosis|length > 50 %}...{% endif %}</td>
+                        <td>{{ record.prescription[:50] if record.prescription else 'N/A' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>Aucun dossier médical.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-calendar"></i> Historique des rendez-vous</h3>
+        </div>
+        {% if appointments %}
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Statut</th>
+                        <th>Motif</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for apt in appointments %}
+                    <tr>
+                        <td>{{ apt.appointment_date.strftime('%d/%m/%Y à %H:%M') }}</td>
+                        <td>
+                            <span class="badge 
+                                {% if apt.status == 'scheduled' %}badge-scheduled
+                                {% elif apt.status == 'completed' %}badge-completed
+                                {% else %}badge-cancelled{% endif %}">
+                                {{ apt.status }}
+                            </span>
+                        </td>
+                        <td>{{ apt.reason or 'Non spécifié' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>Aucun rendez-vous.</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

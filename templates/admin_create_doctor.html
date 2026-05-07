@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>NeuroSecure · Create Doctor Account</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-deep: #0a0e1a;
+            --bg-surface: #0f1322;
+            --bg-elevated: #161b2e;
+            --border-subtle: #1e2544;
+            --border-glow: #2a3366;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-cyan: #00d4ff;
+            --accent-cyan-dark: #00b4d9;
+            --accent-cyan-glow: rgba(0,212,255,0.15);
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.25);
+            --shadow-glow: 0 0 0 1px var(--accent-cyan-glow), 0 8px 24px rgba(0,212,255,0.08);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== GLASS NAVIGATION ========== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 14, 26, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            background: linear-gradient(135deg, #ffffff, var(--accent-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo i {
+            background: none;
+            -webkit-background-clip: unset;
+            color: var(--accent-cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--accent-cyan-glow);
+            color: var(--accent-cyan);
+        }
+
+        /* ========== MAIN CONTAINER ========== */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ========== PREMIUM CARD ========== */
+        .glass-card {
+            background: rgba(16, 20, 34, 0.75);
+            backdrop-filter: blur(4px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .glass-card:hover {
+            border-color: var(--border-glow);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .card-header {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-left: 3px solid var(--accent-cyan);
+            padding-left: 1rem;
+        }
+
+        .card-header h1 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .card-header p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* ========== MODERN FORM 2 COLUMNS ========== */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .input-group label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 0.85rem 1rem 0.85rem 2.6rem;
+            background: rgba(10, 14, 26, 0.7);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px var(--accent-cyan-glow);
+        }
+
+        /* password strength */
+        .strength-meter {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .strength-bar {
+            flex: 1;
+            height: 3px;
+            background: var(--border-subtle);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .strength-bar.weak { background: var(--error); }
+        .strength-bar.medium { background: var(--warning); }
+        .strength-bar.strong { background: var(--success); }
+
+        /* alert messages (modern) */
+        .alert {
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 3px solid;
+            animation: slideDown 0.25s ease;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-left-color: var(--success);
+        }
+
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+            border-left-color: var(--error);
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* premium button */
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(105deg, var(--accent-cyan), var(--accent-cyan-dark));
+            border: none;
+            padding: 0.9rem;
+            border-radius: 48px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #0a0e1a;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(0,212,255,0.25);
+            filter: brightness(1.02);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* loading state */
+        .btn-primary.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .btn-primary.loading::after {
+            content: "⏳";
+            margin-left: 8px;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 1.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* responsive */
+        @media (max-width: 720px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+            .glass-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <i class="fas fa-shield-virus"></i> NeuroSecure Admin
+    </div>
+    <div class="nav-links">
+        <a href="{{ url_for('admin.dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="{{ url_for('admin.users') }}"><i class="fas fa-users"></i> Utilisateurs</a>
+        <a href="{{ url_for('admin.create_doctor') }}" class="active"><i class="fas fa-user-md"></i> Créer Médecin</a>
+        <a href="{{ url_for('auth.logout') }}"><i class="fas fa-arrow-right-from-bracket"></i> Déconnexion</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="glass-card">
+        <div class="card-header">
+            <div>
+                <h1><i class="fas fa-stethoscope"></i> Ajouter un médecin</h1>
+                <p>Créer un nouveau profil médical sécurisé</p>
+            </div>
+        </div>
+
+        <!-- flash messages premium -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        <i class="fas {% if category == 'success' %}fa-check-circle{% else %}fa-exclamation-triangle{% endif %}"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" id="createDoctorForm">
+            <div class="form-grid">
+                <!-- Email -->
+                <div class="input-group">
+                    <label><i class="fas fa-envelope"></i> Email professionnel</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" name="email" placeholder="medecin@neurosecure.com" required>
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="input-group">
+                    <label><i class="fas fa-lock"></i> Mot de passe</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-key"></i>
+                        <input type="password" name="password" id="password" required>
+                    </div>
+                    <div class="strength-meter" id="strengthMeter">
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                    </div>
+                    <small style="font-size: 0.65rem; color: var(--text-muted);">8+ caractères, 1 majuscule, 1 minuscule, 1 chiffre</small>
+                </div>
+
+                <!-- First name -->
+                <div class="input-group">
+                    <label><i class="fas fa-user"></i> Prénom</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" name="first_name" placeholder="Ahmed" required>
+                    </div>
+                </div>
+
+                <!-- Last name -->
+                <div class="input-group">
+                    <label><i class="fas fa-user"></i> Nom</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user-tag"></i>
+                        <input type="text" name="last_name" placeholder="Benali" required>
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="input-group">
+                    <label><i class="fas fa-phone-alt"></i> Téléphone</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-phone-alt"></i>
+                        <input type="tel" name="phone" placeholder="+212 6 12 34 56 78" required>
+                    </div>
+                </div>
+
+                <!-- Specialty -->
+                <div class="input-group">
+                    <label><i class="fas fa-stethoscope"></i> Spécialité</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-stethoscope"></i>
+                        <input type="text" name="specialty" placeholder="Cardiologie, Neurologie..." required>
+                    </div>
+                </div>
+
+                <!-- License number -->
+                <div class="input-group">
+                    <label><i class="fas fa-id-card"></i> Licence médicale</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-id-card"></i>
+                        <input type="text" name="license_number" placeholder="MED-XXXX-XXXX" required>
+                    </div>
+                </div>
+
+                <!-- Consultation fee -->
+                <div class="input-group">
+                    <label><i class="fas fa-euro-sign"></i> Honoraires (€)</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-euro-sign"></i>
+                        <input type="number" name="consultation_fee" step="10" value="60">
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="submitBtn">
+                <i class="fas fa-plus-circle"></i> Créer le médecin
+            </button>
+        </form>
+
+        <a href="{{ url_for('admin.users') }}" class="back-link">
+            <i class="fas fa-arrow-left"></i> Retour à la liste des utilisateurs
+        </a>
+    </div>
+</div>
+
+<script>
+    // Password strength indicator
+    const passwordField = document.getElementById('password');
+    const strengthBars = document.querySelectorAll('.strength-bar');
+    const submitBtn = document.getElementById('submitBtn');
+    const form = document.getElementById('createDoctorForm');
+
+    function updateStrengthIndicator(pwd) {
+        let score = 0;
+        if (pwd.length >= 8) score++;
+        if (/[A-Z]/.test(pwd)) score++;
+        if (/[a-z]/.test(pwd)) score++;
+        if (/[0-9]/.test(pwd)) score++;
+        score = Math.min(score, 3);
+
+        strengthBars.forEach((bar, idx) => {
+            bar.classList.remove('weak', 'medium', 'strong');
+            if (idx < score) {
+                if (score === 1) bar.classList.add('weak');
+                else if (score === 2) bar.classList.add('medium');
+                else if (score === 3) bar.classList.add('strong');
+            }
+        });
+    }
+
+    if (passwordField) {
+        passwordField.addEventListener('input', (e) => updateStrengthIndicator(e.target.value));
+    }
+
+    // loading state on submit
+    form.addEventListener('submit', function() {
+        submitBtn.classList.add('loading');
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Création en cours...';
+    });
+</script>
+</body>
+</html>

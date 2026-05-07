@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mes Rendez-vous · NeuroSecure Doctor Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-app: #f6f8fc;
+            --surface-white: #ffffff;
+            --surface-gray-light: #f9fafc;
+            --border-light: #eef2f6;
+            --border-focus: #dce3ec;
+            --text-primary: #1a2c3e;
+            --text-secondary: #5b6e8c;
+            --text-muted: #8a99b4;
+            --accent-blue: #2d7a9b;
+            --accent-blue-soft: #eef5fa;
+            --accent-green: #2e7d64;
+            --accent-green-soft: #eaf6f1;
+            --accent-red: #c23d4b;
+            --accent-red-soft: #fef2f2;
+            --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0, 0, 0, 0.02);
+            --radius-card: 24px;
+            --radius-pill: 40px;
+            --radius-element: 14px;
+            --transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: var(--bg-app);
+            color: var(--text-primary);
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* modern navbar (clean, minimal) */
+        .navbar {
+            background: var(--surface-white);
+            border-bottom: 1px solid var(--border-light);
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 1.25rem;
+            letter-spacing: -0.3px;
+            color: var(--accent-blue);
+        }
+
+        .logo i {
+            margin-right: 6px;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* main container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* header section */
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.4px;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .page-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* filter bar (modern ui, no backend required) */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 1.5rem 0 2rem 0;
+        }
+
+        .search-group {
+            flex: 2;
+            min-width: 240px;
+            position: relative;
+        }
+
+        .search-group i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .search-group input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.6rem;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-pill);
+            background: var(--surface-white);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-group input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(45, 122, 155, 0.08);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            background: var(--surface-white);
+            border: 1px solid var(--border-light);
+            padding: 0.55rem 1.2rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-chip.active {
+            background: var(--accent-blue-soft);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .filter-chip:hover {
+            background: var(--surface-gray-light);
+            border-color: var(--border-focus);
+        }
+
+        /* appointment list (card-table modern) */
+        .appointment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .appointment-row {
+            background: var(--surface-white);
+            border-radius: var(--radius-element);
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+        }
+
+        .appointment-row:hover {
+            background: var(--surface-gray-light);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+            border-color: #e2edf2;
+        }
+
+        /* row info columns */
+        .appointment-info {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+            flex: 3;
+        }
+
+        .patient-cell {
+            min-width: 180px;
+        }
+
+        .patient-name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .patient-meta {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .datetime-cell {
+            min-width: 130px;
+        }
+
+        .date {
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .time {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .reason-cell {
+            flex: 1;
+            min-width: 160px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* modern pill badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            background: var(--surface-white);
+            width: fit-content;
+        }
+
+        .status-badge i {
+            font-size: 0.65rem;
+        }
+
+        .badge-scheduled {
+            background: var(--accent-blue-soft);
+            color: #1c6f8c;
+        }
+
+        .badge-completed {
+            background: var(--accent-green-soft);
+            color: var(--accent-green);
+        }
+
+        .badge-cancelled {
+            background: var(--accent-red-soft);
+            color: var(--accent-red);
+        }
+
+        /* action button modern */
+        .action-cell {
+            display: flex;
+            justify-content: flex-end;
+            min-width: 110px;
+        }
+
+        .btn-complete {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            padding: 0.5rem 1rem;
+            border-radius: 34px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--accent-green);
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface-white);
+        }
+
+        .btn-complete i {
+            font-size: 0.7rem;
+        }
+
+        .btn-complete:hover {
+            background: var(--accent-green-soft);
+            border-color: var(--accent-green);
+            transform: scale(0.98);
+            box-shadow: 0 2px 6px rgba(46, 125, 100, 0.1);
+        }
+
+        /* empty state modern UI */
+        .empty-state {
+            text-align: center;
+            padding: 3.5rem 2rem;
+            background: var(--surface-white);
+            border-radius: var(--radius-card);
+            border: 1px solid var(--border-light);
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            opacity: 0.6;
+        }
+
+        .empty-state h3 {
+            font-weight: 500;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.4rem;
+        }
+
+        .empty-state p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* back link refined */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .back-link i {
+            font-size: 0.7rem;
+        }
+
+        .back-link:hover {
+            color: var(--accent-blue);
+        }
+
+        /* flash messages */
+        .alert {
+            padding: 0.9rem 1.2rem;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            font-size: 0.8rem;
+            border-left: 3px solid;
+        }
+
+        .alert-success {
+            background: var(--accent-green-soft);
+            color: #1c5a48;
+            border-left-color: var(--accent-green);
+        }
+
+        .alert-danger {
+            background: var(--accent-red-soft);
+            color: #b13e4a;
+            border-left-color: var(--accent-red);
+        }
+
+        /* responsiveness */
+        @media (max-width: 900px) {
+            .container {
+                padding: 0 1rem;
+            }
+            .appointment-info {
+                gap: 1rem;
+                flex-direction: column;
+                align-items: flex-start;
+                width: 100%;
+            }
+            .appointment-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .action-cell {
+                justify-content: flex-start;
+                margin-top: 0.5rem;
+            }
+            .reason-cell {
+                white-space: normal;
+            }
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 0.8rem 1rem;
+            }
+            .page-title {
+                font-size: 1.4rem;
+            }
+            .appointment-row {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <i class="fas fa-stethoscope"></i> NeuroSecure · Doctor Portal
+    </div>
+    <div class="nav-links">
+        <a href="{{ url_for('doctor.dashboard') }}"><i class="fas fa-chalkboard-user"></i> Dashboard</a>
+        <a href="{{ url_for('doctor.patients') }}"><i class="fas fa-users"></i> My patients</a>
+        <a href="{{ url_for('doctor.appointments') }}"><i class="fas fa-calendar-check"></i> Appointments</a>
+        <a href="{{ url_for('auth.logout') }}"><i class="fas fa-arrow-right-from-bracket"></i> Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">Appointment overview</h1>
+        <div class="page-subtitle">Manage and track all your patient consultations</div>
+    </div>
+
+    <!-- modern filter bar (UI only, keeps backend intact) -->
+    <div class="filter-bar">
+        <div class="search-group">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchPatient" placeholder="Search patient name...">
+        </div>
+        <div class="filter-group">
+            <span class="filter-chip active" data-filter="all">All</span>
+            <span class="filter-chip" data-filter="scheduled">Scheduled</span>
+            <span class="filter-chip" data-filter="completed">Completed</span>
+            <span class="filter-chip" data-filter="cancelled">Cancelled</span>
+        </div>
+    </div>
+
+    <!-- flash messages (preserved) -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- modern appointments container -->
+    <div class="appointment-list" id="appointmentList">
+        {% if appointments %}
+            {% for apt in appointments %}
+            <div class="appointment-row" data-status="{{ apt.status }}" data-patient-name="{{ apt.patient_first_name }} {{ apt.patient_last_name }}">
+                <div class="appointment-info">
+                    <div class="patient-cell">
+                        <div class="patient-name">{{ apt.patient_first_name }} {{ apt.patient_last_name }}</div>
+                        <div class="patient-meta"><i class="far fa-id-card"></i> ID {{ apt.patient_id }}</div>
+                    </div>
+                    <div class="datetime-cell">
+                        <div class="date"><i class="far fa-calendar-alt"></i> {{ apt.appointment_date.strftime('%d/%m/%Y') }}</div>
+                        <div class="time"><i class="far fa-clock"></i> {{ apt.appointment_date.strftime('%H:%M') }}</div>
+                    </div>
+                    <div class="reason-cell">
+                        <i class="fas fa-notes-medical"></i> {{ apt.reason or 'No reason specified' }}
+                    </div>
+                </div>
+                <div class="status-badge 
+                    {% if apt.status == 'scheduled' %}badge-scheduled
+                    {% elif apt.status == 'completed' %}badge-completed
+                    {% elif apt.status == 'cancelled' %}badge-cancelled
+                    {% endif %}">
+                    <i class="fas 
+                        {% if apt.status == 'scheduled' %}fa-hourglass-half
+                        {% elif apt.status == 'completed' %}fa-check-circle
+                        {% elif apt.status == 'cancelled' %}fa-ban
+                        {% endif %}"></i>
+                    {% if apt.status == 'scheduled' %}Scheduled
+                    {% elif apt.status == 'completed' %}Completed
+                    {% elif apt.status == 'cancelled' %}Cancelled
+                    {% endif %}
+                </div>
+                <div class="action-cell">
+                    {% if apt.status == 'scheduled' %}
+                        <form action="{{ url_for('doctor.complete_appointment', appointment_id=apt.appointment_id) }}" method="POST" onsubmit="return confirm('Mark this appointment as completed?');">
+                            <button type="submit" class="btn-complete"><i class="fas fa-check-circle"></i> Complete</button>
+                        </form>
+                    {% else %}
+                        <span style="font-size: 0.7rem; color: var(--text-muted);">—</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <!-- modern empty state ui -->
+            <div class="empty-state">
+                <div class="empty-icon"><i class="fas fa-calendar-times"></i></div>
+                <h3>No appointments found</h3>
+                <p>All patient visits will appear here.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <a href="{{ url_for('doctor.dashboard') }}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back to dashboard
+    </a>
+</div>
+
+<!-- frontend filter logic (only UI, does NOT interfere with backend) -->
+<script>
+    (function() {
+        const searchInput = document.getElementById('searchPatient');
+        const filterChips = document.querySelectorAll('.filter-chip');
+        const appointmentRows = document.querySelectorAll('.appointment-row');
+        
+        function filterAppointments() {
+            const searchTerm = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            const activeFilter = document.querySelector('.filter-chip.active')?.getAttribute('data-filter') || 'all';
+            
+            appointmentRows.forEach(row => {
+                const patientName = row.getAttribute('data-patient-name')?.toLowerCase() || '';
+                const rowStatus = row.getAttribute('data-status');
+                
+                let matchesSearch = patientName.includes(searchTerm);
+                let matchesStatus = (activeFilter === 'all') || (rowStatus === activeFilter);
+                
+                if (matchesSearch && matchesStatus) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            // optional: show/hide empty message if no visible rows (but we don't overwrite jinja)
+            const visibleRows = Array.from(appointmentRows).filter(row => row.style.display !== 'none');
+            const emptyState = document.querySelector('.empty-state');
+            if (emptyState && appointmentRows.length > 0) {
+                if (visibleRows.length === 0 && !emptyState.parentElement.querySelector('.empty-state-custom')) {
+                    let customEmpty = document.createElement('div');
+                    customEmpty.className = 'empty-state empty-state-custom';
+                    customEmpty.innerHTML = `<div class="empty-icon"><i class="fas fa-filter"></i></div>
+                                            <h3>No matching appointments</h3>
+                                            <p>Try adjusting your search or filters</p>`;
+                    if (!document.querySelector('.empty-state-custom')) {
+                        document.querySelector('.appointment-list')?.appendChild(customEmpty);
+                    }
+                } else if (visibleRows.length > 0) {
+                    const tempEmpty = document.querySelector('.empty-state-custom');
+                    if(tempEmpty) tempEmpty.remove();
+                }
+            }
+        }
+        
+        // attach event listeners
+        if(searchInput) searchInput.addEventListener('input', filterAppointments);
+        
+        filterChips.forEach(chip => {
+            chip.addEventListener('click', function() {
+                filterChips.forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                filterAppointments();
+            });
+        });
+        
+        // initial call (preserve first load)
+        filterAppointments();
+    })();
+</script>
+
+</body>
+</html>

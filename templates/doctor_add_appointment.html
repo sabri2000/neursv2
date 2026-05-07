@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Ajouter Rendez-vous - NeuroSecure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-page: #f0f4f8;
+            --surface-white: #ffffff;
+            --accent-teal: #11998e;
+            --accent-teal-dark: #0e7a6e;
+            --accent-teal-light: #e0f2ef;
+            --accent-blue: #3478a5;
+            --accent-orange: #e67e22;
+            --text-primary: #1a2c3e;
+            --text-secondary: #5b6e8c;
+            --text-muted: #8a9bb0;
+            --border-light: #e2e8f0;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius-card: 24px;
+            --radius-element: 16px;
+            --transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #11998e 0%, #0e7a6e 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 1.4rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            max-width: 650px;
+            margin: 1rem auto 0 auto;
+            padding: 0 2rem;
+        }
+
+        .breadcrumb ul {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+            font-size: 0.8rem;
+        }
+
+        .breadcrumb li a {
+            color: var(--accent-teal);
+            text-decoration: none;
+        }
+
+        .breadcrumb li:not(:last-child)::after {
+            content: "›";
+            margin-left: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        /* Container */
+        .container {
+            max-width: 650px;
+            margin: 1rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Card */
+        .card {
+            background: var(--surface-white);
+            border-radius: var(--radius-card);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Header */
+        .card-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .card-header h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .card-header p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Form sections */
+        .form-section {
+            margin-bottom: 1.8rem;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-teal);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            font-size: 0.9rem;
+        }
+
+        /* Form groups */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        label i {
+            margin-right: 0.4rem;
+            color: var(--accent-teal);
+            width: 18px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-element);
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-teal);
+            box-shadow: 0 0 0 3px rgba(17, 153, 142, 0.1);
+        }
+
+        input:invalid, select:invalid {
+            border-color: var(--border-light);
+        }
+
+        /* Empty state */
+        .empty-patients {
+            text-align: center;
+            padding: 2rem;
+            background: var(--accent-teal-light);
+            border-radius: var(--radius-element);
+            margin-bottom: 1rem;
+        }
+
+        .empty-patients i {
+            font-size: 2rem;
+            color: var(--accent-teal);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Button */
+        .btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-teal-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(17, 153, 142, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.2rem;
+            color: var(--accent-teal);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            gap: 0.8rem;
+            color: var(--accent-teal-dark);
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-element);
+            margin-bottom: 1.2rem;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 3px solid #dc3545;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 3px solid #28a745;
+        }
+
+        /* Responsive */
+        @media (max-width: 550px) {
+            .container, .breadcrumb {
+                padding: 0 1rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+            .navbar {
+                padding: 0.8rem 1rem;
+            }
+            .card-header h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <i class="fas fa-stethoscope"></i>
+        <span>NeuroSecure · Cabinet Médical</span>
+    </div>
+    <div class="nav-links">
+        <a href="{{ url_for('doctor.dashboard') }}"><i class="fas fa-chalkboard-user"></i> Dashboard</a>
+        <a href="{{ url_for('doctor.appointments') }}"><i class="fas fa-calendar-check"></i> Rendez-vous</a>
+        <a href="{{ url_for('auth.logout') }}"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+    </div>
+</nav>
+
+<div class="breadcrumb">
+    <ul>
+        <li><a href="{{ url_for('doctor.dashboard') }}">Dashboard</a></li>
+        <li><a href="{{ url_for('doctor.appointments') }}">Rendez-vous</a></li>
+        <li>Nouveau rendez-vous</li>
+    </ul>
+</div>
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h1>
+                <i class="fas fa-calendar-plus"></i>
+                Nouveau rendez-vous
+            </h1>
+            <p>Planifiez une consultation avec un patient</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        <i class="fas {% if category == 'success' %}fa-check-circle{% else %}fa-exclamation-triangle{% endif %}"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" id="appointmentForm">
+            <!-- Section : Informations principales -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-info-circle"></i>
+                    Informations principales
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-user-injured"></i> Patient *</label>
+                    <select name="patient_id" id="patient_id" required>
+                        <option value="">-- Sélectionner un patient --</option>
+                        {% for p in patients %}
+                            <option value="{{ p.patient_id }}">{{ p.first_name }} {{ p.last_name }} - {{ p.phone or p.email }}</option>
+                        {% endfor %}
+                    </select>
+                    {% if not patients %}
+                    <div class="empty-patients">
+                        <i class="fas fa-user-slash"></i>
+                        <p>Aucun patient disponible</p>
+                        <small>Veuillez d'abord créer un patient</small>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-calendar-alt"></i> Date *</label>
+                    <input type="date" name="appointment_date" id="appointment_date" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-clock"></i> Heure *</label>
+                    <input type="time" name="appointment_time" id="appointment_time" required>
+                </div>
+            </div>
+
+            <!-- Section : Détails médicaux -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-notes-medical"></i>
+                    Détails médicaux
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-file-alt"></i> Motif</label>
+                    <textarea name="reason" id="reason" rows="3" placeholder="Décrivez le motif de la consultation..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> Statut</label>
+                    <select name="status" id="status">
+                        <option value="scheduled">📅 Programmé</option>
+                        <option value="confirmed">✅ Confirmé</option>
+                        <option value="cancelled">❌ Annulé</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn" id="submitBtn">
+                <i class="fas fa-save"></i> Créer le rendez-vous
+            </button>
+        </form>
+
+        <a href="{{ url_for('doctor.appointments') }}" class="back-link">
+            <i class="fas fa-arrow-left"></i> Retour à la liste des rendez-vous
+        </a>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const form = document.getElementById('appointmentForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const dateInput = document.getElementById('appointment_date');
+        const timeInput = document.getElementById('appointment_time');
+        const patientSelect = document.getElementById('patient_id');
+
+        // Date minimale : aujourd'hui
+        const today = new Date().toISOString().split('T')[0];
+        if (dateInput) {
+            dateInput.min = today;
+        }
+
+        // Validation avant soumission
+        function validateForm() {
+            let isValid = true;
+            let errorMessage = '';
+
+            // Vérifier patient sélectionné
+            if (!patientSelect || !patientSelect.value) {
+                isValid = false;
+                errorMessage = 'Veuillez sélectionner un patient';
+            }
+            // Vérifier date
+            else if (dateInput && dateInput.value && dateInput.value < today) {
+                isValid = false;
+                errorMessage = 'La date ne peut pas être dans le passé';
+            }
+            // Vérifier heure
+            else if (timeInput && !timeInput.value) {
+                isValid = false;
+                errorMessage = 'Veuillez sélectionner une heure';
+            }
+
+            return { isValid, errorMessage };
+        }
+
+        // Afficher erreur si nécessaire avant submit
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const { isValid, errorMessage } = validateForm();
+
+                if (!isValid) {
+                    e.preventDefault();
+                    let existingAlert = document.querySelector('.alert-danger');
+                    if (existingAlert) existingAlert.remove();
+
+                    const alertDiv = document.createElement('div');
+                    alertDiv.className = 'alert alert-danger';
+                    alertDiv.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${errorMessage}`;
+                    const cardHeader = document.querySelector('.card-header');
+                    cardHeader.insertAdjacentElement('afterend', alertDiv);
+
+                    setTimeout(() => alertDiv.remove(), 4000);
+                    return false;
+                }
+
+                // Désactiver bouton pendant submit
+                submitBtn.disabled = true;
+                submitBtn.classList.add('btn-loading');
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Création en cours...';
+            });
+        }
+
+        // Réactiver bouton si erreur réseau (optionnel)
+        if (submitBtn) {
+            window.addEventListener('pageshow', function() {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('btn-loading');
+                submitBtn.innerHTML = '<i class="fas fa-save"></i> Créer le rendez-vous';
+            });
+        }
+    })();
+</script>
+
+</body>
+</html>

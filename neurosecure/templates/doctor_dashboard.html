@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Doctor Dashboard · NeuroSecure Hospital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-page: #f4f7fc;
+            --surface-white: #ffffff;
+            --surface-soft: #fafcff;
+            --border-light: #eef2f8;
+            --border-card: #e9edf2;
+            --text-primary: #1f2b3e;
+            --text-secondary: #5c6f87;
+            --text-muted: #8a9bb0;
+            --accent-teal: #2d7f6e;
+            --accent-teal-light: #e1f0ed;
+            --accent-teal-soft: #ecf6f3;
+            --accent-blue: #3478a5;
+            --accent-blue-soft: #eef4fa;
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 12px 24px -8px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02);
+            --radius-card: 24px;
+            --radius-element: 18px;
+            --radius-pill: 40px;
+            --transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* sleek modern navbar */
+        .navbar {
+            background: var(--surface-white);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.94);
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 1.25rem;
+            letter-spacing: -0.3px;
+            color: var(--accent-teal);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            font-size: 1.2rem;
+            color: var(--accent-teal);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.4rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+        }
+
+        .nav-links a i {
+            font-size: 0.85rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-teal);
+            background: var(--accent-teal-soft);
+        }
+
+        /* main container */
+        .container {
+            max-width: 1280px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* welcome hero section */
+        .welcome-hero {
+            background: var(--surface-white);
+            border-radius: var(--radius-card);
+            padding: 1.8rem 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-card);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .doctor-greeting {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .doctor-title h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.4px;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .doctor-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent-teal-soft);
+            padding: 0.3rem 1rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--accent-teal);
+        }
+
+        .doctor-meta {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .meta-chip {
+            background: var(--surface-soft);
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            border: 1px solid var(--border-light);
+            font-size: 0.75rem;
+        }
+
+        /* modern KPI cards grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .kpi-card {
+            background: var(--surface-white);
+            border-radius: var(--radius-element);
+            padding: 1.4rem 1.2rem;
+            border: 1px solid var(--border-card);
+            transition: var(--transition);
+            box-shadow: var(--shadow-xs);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: #e1e9f0;
+        }
+
+        .kpi-info h3 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-number {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .kpi-icon {
+            background: var(--accent-teal-soft);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            color: var(--accent-teal);
+            font-size: 1.3rem;
+        }
+
+        /* appointment timeline section */
+        .section-card {
+            background: var(--surface-white);
+            border-radius: var(--radius-card);
+            border: 1px solid var(--border-card);
+            padding: 1.6rem 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 1.4rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+            color: var(--text-primary);
+        }
+
+        .badge-today {
+            background: var(--accent-blue-soft);
+            color: var(--accent-blue);
+            font-size: 0.7rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-weight: 500;
+        }
+
+        .timeline-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .appointment-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: var(--surface-soft);
+            border-radius: 20px;
+            padding: 1rem 1.4rem;
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+        }
+
+        .appointment-card:hover {
+            background: var(--surface-white);
+            border-color: #dee5ed;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .appointment-time {
+            background: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--accent-teal);
+            border: 1px solid var(--border-light);
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .patient-details {
+            flex: 2;
+        }
+
+        .patient-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .patient-reason {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        .status-pill {
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            background: var(--accent-teal-soft);
+            color: var(--accent-teal);
+        }
+
+        .empty-appointments {
+            text-align: center;
+            padding: 2rem;
+            background: var(--surface-soft);
+            border-radius: 28px;
+            color: var(--text-muted);
+        }
+
+        .empty-icon {
+            font-size: 2.2rem;
+            opacity: 0.6;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 780px) {
+            .container { padding: 0 1rem; }
+            .stats-grid { gap: 1rem; }
+            .kpi-card { padding: 1rem; }
+            .appointment-card { flex-direction: column; align-items: flex-start; }
+            .doctor-greeting { flex-direction: column; align-items: flex-start; }
+            .nav-links { gap: 0.5rem; justify-content: center; }
+            .nav-links a { font-size: 0.75rem; padding: 0.3rem 0.6rem; }
+        }
+
+        @media (max-width: 550px) {
+            .navbar { padding: 0.8rem 1rem; }
+            .welcome-hero { padding: 1.2rem; }
+            .doctor-title h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <i class="fas fa-brain"></i> NeuroSecure · Doctor
+    </div>
+    <div class="nav-links">
+        <a href="{{ url_for('doctor.dashboard') }}"><i class="fas fa-chalkboard-user"></i> Overview</a>
+        <a href="{{ url_for('doctor.patients') }}"><i class="fas fa-users"></i> Patients</a>
+        <a href="{{ url_for('doctor.appointments') }}"><i class="fas fa-calendar-check"></i> Schedule</a>
+        <a href="{{ url_for('auth.profile') }}"><i class="fas fa-user-circle"></i> Profile</a>
+        <a href="{{ url_for('auth.logout') }}"><i class="fas fa-arrow-right-from-bracket"></i> Exit</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- modern hero welcome section -->
+    <div class="welcome-hero">
+        <div class="doctor-greeting">
+            <div class="doctor-title">
+                <h1>Good morning, Dr. {{ doctor.first_name }} {{ doctor.last_name }}</h1>
+                <div class="doctor-meta">
+                    <span class="meta-chip"><i class="fas fa-stethoscope"></i> {{ doctor.specialty }}</span>
+                    <span class="meta-chip"><i class="fas fa-envelope"></i> {{ current_user.email }}</span>
+                </div>
+            </div>
+            <div class="doctor-badge">
+                <i class="fas fa-user-md"></i> Active · Today
+            </div>
+        </div>
+    </div>
+
+    <!-- KPI stats redesigned -->
+    <div class="stats-grid">
+        <div class="kpi-card">
+            <div class="kpi-info">
+                <h3>Total patients</h3>
+                <div class="kpi-number">{{ total_patients }}</div>
+            </div>
+            <div class="kpi-icon"><i class="fas fa-users"></i></div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-info">
+                <h3>Consultations</h3>
+                <div class="kpi-number">{{ total_appointments }}</div>
+            </div>
+            <div class="kpi-icon"><i class="fas fa-notes-medical"></i></div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-info">
+                <h3>Today’s visits</h3>
+                <div class="kpi-number">{{ today_appointments|length }}</div>
+            </div>
+            <div class="kpi-icon"><i class="fas fa-calendar-day"></i></div>
+        </div>
+    </div>
+
+    <!-- today's appointments modern timeline -->
+    <div class="section-card">
+        <div class="section-header">
+            <h2><i class="fas fa-clock" style="margin-right: 8px; color: var(--accent-teal);"></i> Today's schedule</h2>
+            <div class="badge-today"><i class="far fa-calendar-alt"></i> {{ today_appointments|length }} upcoming</div>
+        </div>
+
+        {% if today_appointments %}
+            <div class="timeline-list">
+                {% for apt in today_appointments %}
+                <div class="appointment-card">
+                    <div class="appointment-time">
+                        {{ apt.appointment_date.strftime('%H:%M') }}
+                    </div>
+                    <div class="patient-details">
+                        <div class="patient-name">
+                            {{ apt.patient_first_name }} {{ apt.patient_last_name }}
+                        </div>
+                        {% if apt.reason %}
+                        <div class="patient-reason">
+                            <i class="fas fa-file-medical"></i> {{ apt.reason }}
+                        </div>
+                        {% else %}
+                        <div class="patient-reason">
+                            <i class="fas fa-stethoscope"></i> General consultation
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="status-pill">
+                        <i class="fas fa-hourglass-half"></i> scheduled
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-appointments">
+                <div class="empty-icon"><i class="far fa-calendar-check"></i></div>
+                <p>No appointments scheduled for today.</p>
+                <small style="color: var(--text-muted);">Your agenda is up to date.</small>
+            </div>
+        {% endif %}
+    </div>
+
+    <div style="height: 0.5rem;"></div>
+</div>
+
+</body>
+</html>

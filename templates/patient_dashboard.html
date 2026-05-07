@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>NeuroSecure AI | Patient Intelligence Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* =====================================================
+           DASHBOARD PATIENT ULTRA PREMIUM - NeuroSecure AI
+           Design System · Medical AI SaaS · Enterprise Grade
+        ===================================================== */
+        
+        /* ---------- RESET & GLOBAL ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Core Colors */
+            --primary: #2266f0;
+            --primary-dark: #1550cc;
+            --primary-light: #eef4ff;
+            --primary-glow: rgba(34, 102, 240, 0.15);
+            --secondary: #7c3aed;
+            --secondary-light: #ede9fe;
+            --success: #0eb87a;
+            --success-light: #e6f9f0;
+            --warning: #f5a623;
+            --warning-light: #fff4e6;
+            --danger: #e3575b;
+            --danger-light: #fef0f0;
+            --info: #3b82f6;
+            
+            /* Neutral Colors */
+            --dark: #0a1c2f;
+            --gray-900: #1a2c3e;
+            --gray-800: #2c3e50;
+            --gray-700: #49607c;
+            --gray-600: #5e7a99;
+            --gray-500: #7c90aa;
+            --gray-400: #9aaecc;
+            --gray-300: #cbddeb;
+            --gray-200: #e2eaf5;
+            --gray-100: #eef3fc;
+            --gray-50: #f5f9ff;
+            --white: #ffffff;
+            
+            /* Surface Colors */
+            --bg-primary: #f5f9ff;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #fafcff;
+            --bg-glass: rgba(255, 255, 255, 0.7);
+            
+            /* Shadows */
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 20px -6px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.02);
+            --shadow-lg: 0 20px 28px -12px rgba(0, 0, 0, 0.08), 0 4px 12px -6px rgba(0, 0, 0, 0.02);
+            --shadow-xl: 0 32px 48px -16px rgba(0, 0, 0, 0.12);
+            --shadow-2xl: 0 40px 64px -24px rgba(0, 0, 0, 0.16);
+            
+            /* Borders & Radius */
+            --radius-xs: 6px;
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 18px;
+            --radius-xl: 24px;
+            --radius-2xl: 32px;
+            --radius-pill: 100px;
+            
+            /* Transitions */
+            --transition-fast: all 0.15s cubic-bezier(0.2, 0, 0, 1);
+            --transition-base: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+            --transition-slow: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
+            
+            /* Spacing */
+            --spacing-1: 4px;
+            --spacing-2: 8px;
+            --spacing-3: 12px;
+            --spacing-4: 16px;
+            --spacing-5: 20px;
+            --spacing-6: 24px;
+            --spacing-8: 32px;
+            --spacing-10: 40px;
+            --spacing-12: 48px;
+            
+            /* Z-index layers */
+            --z-sidebar: 40;
+            --z-header: 30;
+            --z-modal: 100;
+            --z-tooltip: 50;
+            --z-widget: 200;
+            
+            /* Animation durations */
+            --duration-instant: 0.1s;
+            --duration-fast: 0.2s;
+            --duration-normal: 0.3s;
+            --duration-slow: 0.5s;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--gray-900);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* ---------- SIDEBAR PREMIUM ---------- */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--bg-secondary);
+            backdrop-filter: blur(0px);
+            border-right: 1px solid var(--gray-200);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-base);
+            z-index: var(--z-sidebar);
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+        
+        .sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .sidebar::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: var(--radius-pill);
+        }
+        
+        /* Logo Section */
+        .sidebar-logo {
+            padding: var(--spacing-6) var(--spacing-5);
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-3);
+        }
+        
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--gray-900);
+        }
+        
+        .logo-badge {
+            font-size: 0.6rem;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 3px 8px;
+            border-radius: var(--radius-pill);
+            margin-left: 8px;
+            font-weight: 600;
+        }
+        
+        /* Navigation Menu */
+        .nav-menu {
+            flex: 1;
+            padding: var(--spacing-5);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-1);
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-3);
+            padding: var(--spacing-3) var(--spacing-4);
+            border-radius: var(--radius-md);
+            color: var(--gray-700);
+            transition: var(--transition-fast);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+        
+        .nav-item i {
+            width: 22px;
+            font-size: 1rem;
+            text-align: center;
+        }
+        
+        .nav-item:hover {
+            background: var(--gray-100);
+            color: var(--primary);
+            transform: translateX(4px);
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary-light));
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .nav-badge {
+            margin-left: auto;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: var(--radius-pill);
+        }
+        
+        /* User Profile Card */
+        .user-profile-card {
+            margin: var(--spacing-5);
+            padding: var(--spacing-4);
+            background: linear-gradient(135deg, var(--gray-50), var(--white));
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+        }
+        
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-pill);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-3);
+        }
+        
+        .user-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: var(--spacing-1);
+        }
+        
+        .user-email {
+            font-size: 0.7rem;
+            color: var(--gray-500);
+        }
+        
+        /* ---------- MAIN CONTENT ---------- */
+        .main-content {
+            margin-left: 280px;
+            padding: var(--spacing-6) var(--spacing-8);
+            min-height: 100vh;
+        }
+        
+        /* Topbar Premium */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-8);
+            flex-wrap: wrap;
+            gap: var(--spacing-4);
+        }
+        
+        .greeting h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--gray-900), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: var(--spacing-1);
+        }
+        
+        .greeting p {
+            color: var(--gray-500);
+            font-size: 0.85rem;
+        }
+        
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-3);
+        }
+        
+        .search-bar {
+            background: var(--bg-secondary);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-pill);
+            padding: var(--spacing-2) var(--spacing-4);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-2);
+            transition: var(--transition-fast);
+        }
+        
+        .search-bar:hover,
+        .search-bar:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+        
+        .search-bar i {
+            color: var(--gray-400);
+            font-size: 0.85rem;
+        }
+        
+        .search-bar input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 0.85rem;
+            width: 200px;
+        }
+        
+        .notification-btn {
+            width: 42px;
+            height: 42px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-pill);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            position: relative;
+        }
+        
+        .notification-btn:hover {
+            background: var(--gray-100);
+            transform: scale(1.02);
+        }
+        
+        .notification-dot {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 8px;
+            height: 8px;
+            background: var(--danger);
+            border-radius: 50%;
+            border: 2px solid var(--white);
+        }
+        
+        /* Stats Grid Premium */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-5);
+            margin-bottom: var(--spacing-8);
+        }
+        
+        .stat-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-5);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: var(--transition-base);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-3);
+        }
+        
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            letter-spacing: -0.02em;
+            margin-bottom: var(--spacing-1);
+        }
+        
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+        
+        /* AI Hero Card Premium */
+        .ai-hero-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: var(--radius-2xl);
+            padding: var(--spacing-8);
+            margin-bottom: var(--spacing-8);
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+        
+        .ai-hero-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-20px, -20px); }
+        }
+        
+        .ai-hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-5);
+        }
+        
+        .ai-hero-text h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-2);
+        }
+        
+        .ai-hero-text p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+            max-width: 500px;
+        }
+        
+        .ai-pulse {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        
+        .ai-pulse i {
+            font-size: 2rem;
+        }
+        
+        .btn-ai {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: var(--spacing-3) var(--spacing-6);
+            border-radius: var(--radius-pill);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-base);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-ai:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.02);
+        }
+        
+        /* Section Cards */
+        .section-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-6);
+            margin-bottom: var(--spacing-8);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition-base);
+        }
+        
+        .section-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-5);
+            flex-wrap: wrap;
+            gap: var(--spacing-3);
+        }
+        
+        .section-header h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-2);
+        }
+        
+        .appointment-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-4) 0;
+            border-bottom: 1px solid var(--gray-200);
+            transition: var(--transition-fast);
+        }
+        
+        .appointment-item:hover {
+            background: var(--gray-50);
+            padding-left: var(--spacing-2);
+            margin-left: calc(-1 * var(--spacing-2));
+        }
+        
+        .appointment-info strong {
+            color: var(--gray-900);
+        }
+        
+        .appointment-info small {
+            color: var(--gray-500);
+            font-size: 0.75rem;
+        }
+        
+        .badge-scheduled {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: var(--spacing-1) var(--spacing-3);
+            border-radius: var(--radius-pill);
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .btn-outline-sm {
+            background: transparent;
+            border: 1px solid var(--gray-300);
+            padding: var(--spacing-1) var(--spacing-3);
+            border-radius: var(--radius-pill);
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            color: var(--gray-700);
+        }
+        
+        .btn-outline-sm:hover {
+            background: var(--danger-light);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        
+        /* Medical Records Cards */
+        .record-card {
+            background: var(--gray-50);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-4);
+            margin-bottom: var(--spacing-3);
+            transition: var(--transition-base);
+        }
+        
+        .record-card:hover {
+            background: var(--bg-secondary);
+            box-shadow: var(--shadow-sm);
+            transform: translateX(4px);
+        }
+        
+        .record-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-2);
+        }
+        
+        .record-title {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .record-date {
+            font-size: 0.7rem;
+            color: var(--gray-400);
+        }
+        
+        .record-diagnosis {
+            font-size: 0.85rem;
+            color: var(--gray-700);
+            line-height: 1.4;
+        }
+        
+        /* Floating AI Widget */
+        .floating-ai-widget {
+            position: fixed;
+            bottom: var(--spacing-6);
+            right: var(--spacing-6);
+            z-index: var(--z-widget);
+        }
+        
+        .widget-button {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-pill);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-xl);
+            transition: var(--transition-bounce);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .widget-button:hover {
+            transform: scale(1.1);
+        }
+        
+        .widget-button i {
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--spacing-4);
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: var(--spacing-4);
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .ai-hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .greeting h1 {
+                font-size: 1.4rem;
+            }
+            
+            .topbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-bar {
+                width: 100%;
+            }
+            
+            .search-bar input {
+                width: 100%;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stat-card, .section-card, .ai-hero-card {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        .stat-card:nth-child(1) { animation-delay: 0.05s; }
+        .stat-card:nth-child(2) { animation-delay: 0.1s; }
+        .stat-card:nth-child(3) { animation-delay: 0.15s; }
+        .stat-card:nth-child(4) { animation-delay: 0.2s; }
+        
+        /* Loading Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, var(--gray-200) 25%, var(--gray-100) 50%, var(--gray-200) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Custom Scrollbar for body */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: var(--radius-pill);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sidebar Premium -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-brain"></i>
+            </div>
+            <div class="logo-text">
+                NeuroSecure <span class="logo-badge">AI</span>
+            </div>
+        </div>
+    </div>
+    
+    <nav class="nav-menu">
+        <a href="{{ url_for('patient.dashboard') }}" class="nav-item active">
+            <i class="fas fa-chart-pie"></i>
+            <span>Tableau de bord</span>
+        </a>
+        <a href="{{ url_for('patient.book_appointment') }}" class="nav-item">
+            <i class="fas fa-calendar-plus"></i>
+            <span>Prendre RDV</span>
+        </a>
+        <a href="{{ url_for('patient.my_appointments') }}" class="nav-item">
+            <i class="fas fa-calendar-check"></i>
+            <span>Mes rendez-vous</span>
+            {% if upcoming_appointments|length > 0 %}
+            <span class="nav-badge">{{ upcoming_appointments|length }}</span>
+            {% endif %}
+        </a>
+        <a href="{{ url_for('patient.medical_records') }}" class="nav-item">
+            <i class="fas fa-folder-medical"></i>
+            <span>Dossiers médicaux</span>
+        </a>
+        <a href="/ai/chatbot" class="nav-item">
+            <i class="fas fa-robot"></i>
+            <span>Assistant IA médical</span>
+        </a>
+        <!-- Nouveau lien pour Clinical Dashboard -->
+        <a href="/clinical/dashboard" class="nav-item">
+            <i class="fas fa-stethoscope"></i>
+            <span>Clinical RAG</span>
+        </a>
+        <a href="{{ url_for('auth.profile') }}" class="nav-item">
+            <i class="fas fa-user-circle"></i>
+            <span>Mon profil</span>
+        </a>
+        <a href="{{ url_for('auth.logout') }}" class="nav-item">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Déconnexion</span>
+        </a>
+    </nav>
+    
+    <div class="user-profile-card">
+        <div class="user-avatar">
+            {{ patient.first_name[0] }}{{ patient.last_name[0] }}
+        </div>
+        <div class="user-name">{{ patient.first_name }} {{ patient.last_name }}</div>
+        <div class="user-email">{{ current_user.email }}</div>
+        <div style="margin-top: var(--spacing-3); font-size: 0.7rem; color: var(--gray-400);">
+            <i class="fas fa-shield-alt"></i> Sécurisé HIPAA
+        </div>
+    </div>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+    <!-- Topbar -->
+    <div class="topbar">
+        <div class="greeting">
+            <h1>Bonjour, <span style="background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent;">{{ patient.first_name }}</span> 👋</h1>
+            <p><i class="fas fa-microchip"></i> Votre espace santé intelligent · IA médicale active</p>
+        </div>
+        <div class="topbar-actions">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Rechercher un médecin, un document...">
+            </div>
+            <div class="notification-btn" id="notificationBtn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-dot"></span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+            </div>
+            <div class="stat-number" id="totalAppointments">{{ total_appointments }}</div>
+            <div class="stat-label">Total rendez-vous</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+            </div>
+            <div class="stat-number">{{ completed_appointments }}</div>
+            <div class="stat-label">Consultations effectuées</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
+            </div>
+            <div class="stat-number">{{ upcoming_appointments|length }}</div>
+            <div class="stat-label">Rendez-vous à venir</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon"><i class="fas fa-folder-open"></i></div>
+            </div>
+            <div class="stat-number">{{ recent_records|length }}</div>
+            <div class="stat-label">Dossiers médicaux</div>
+        </div>
+    </div>
+    
+    <!-- AI Hero Card -->
+    <div class="ai-hero-card">
+        <div class="ai-hero-content">
+            <div class="ai-hero-text">
+                <h2><i class="fas fa-robot"></i> Assistant Médical IA</h2>
+                <p>Analyse intelligente de vos symptômes · Realtime contextual RAG · Recommandations médicales préliminaires</p>
+            </div>
+            <div class="ai-pulse">
+                <i class="fas fa-microphone-alt"></i>
+            </div>
+        </div>
+        <div style="margin-top: var(--spacing-5);">
+            <button class="btn-ai" onclick="window.location.href='/ai/chatbot'">
+                <i class="fas fa-comment-dots"></i> Consulter l'IA médicale
+            </button>
+        </div>
+    </div>
+    
+    <!-- Prochains Rendez-vous -->
+    <div class="section-card">
+        <div class="section-header">
+            <h3><i class="fas fa-calendar-week" style="color: var(--primary);"></i> Prochains rendez-vous</h3>
+            <a href="{{ url_for('patient.book_appointment') }}" class="btn-outline-sm" style="background: var(--primary-light); color: var(--primary); text-decoration: none;">
+                <i class="fas fa-plus-circle"></i> Nouveau RDV
+            </a>
+        </div>
+        
+        {% if upcoming_appointments %}
+            {% for apt in upcoming_appointments %}
+            <div class="appointment-item">
+                <div class="appointment-info">
+                    <strong>Dr. {{ apt.doctor_first_name }} {{ apt.doctor_last_name }}</strong>
+                    <small> · {{ apt.specialty }}</small><br>
+                    <small><i class="fas fa-calendar-alt"></i> {{ apt.appointment_date.strftime('%d/%m/%Y à %H:%M') }}</small><br>
+                    <small><i class="fas fa-notes-medical"></i> {{ apt.reason or 'Consultation générale' }}</small>
+                </div>
+                <div>
+                    <span class="badge-scheduled"><i class="fas fa-clock"></i> Programmée</span>
+                    <form action="{{ url_for('patient.cancel_appointment', appointment_id=apt.appointment_id) }}" method="POST" style="display: inline; margin-left: var(--spacing-2);">
+                        <button type="submit" class="btn-outline-sm" onclick="return confirm('Confirmer l\'annulation ?')" style="background: var(--danger-light); border-color: var(--danger); color: var(--danger);">
+                            <i class="fas fa-times-circle"></i> Annuler
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div style="text-align: center; padding: var(--spacing-8); color: var(--gray-500);">
+                <i class="fas fa-calendar-times" style="font-size: 2rem; margin-bottom: var(--spacing-3); opacity: 0.5;"></i>
+                <p>Aucun rendez-vous à venir.</p>
+                <a href="{{ url_for('patient.book_appointment') }}" style="display: inline-block; margin-top: var(--spacing-3); color: var(--primary); text-decoration: none;">Prendre un rendez-vous →</a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Derniers Dossiers Médicaux -->
+    <div class="section-card">
+        <div class="section-header">
+            <h3><i class="fas fa-folder-medical" style="color: var(--primary);"></i> Derniers dossiers médicaux</h3>
+            <a href="{{ url_for('patient.medical_records') }}" class="btn-outline-sm" style="text-decoration: none;">
+                Voir tout <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        
+        {% if recent_records %}
+            {% for record in recent_records %}
+            <div class="record-card">
+                <div class="record-header">
+                    <span class="record-title"><i class="fas fa-user-md"></i> Dr. {{ record.doctor_first_name }} {{ record.doctor_last_name }}</span>
+                    <span class="record-date">{{ record.record_date.strftime('%d/%m/%Y') }}</span>
+                </div>
+                <div class="record-diagnosis">
+                    {{ record.diagnosis[:150] }}{% if record.diagnosis|length > 150 %}...{% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div style="text-align: center; padding: var(--spacing-8); color: var(--gray-500);">
+                <i class="fas fa-folder-open" style="font-size: 2rem; margin-bottom: var(--spacing-3); opacity: 0.5;"></i>
+                <p>Aucun dossier médical disponible</p>
+            </div>
+        {% endif %}
+    </div>
+</main>
+
+<!-- Floating AI Widget -->
+<div class="floating-ai-widget">
+    <div class="widget-button" onclick="window.location.href='/ai/chatbot'">
+        <i class="fas fa-comment-medical"></i>
+    </div>
+</div>
+
+<script>
+    // Animation des compteurs
+    document.addEventListener('DOMContentLoaded', function() {
+        const numbers = document.querySelectorAll('.stat-number');
+        
+        numbers.forEach(el => {
+            const final = parseInt(el.innerText) || 0;
+            let current = 0;
+            const duration = 1000;
+            const stepTime = 20;
+            const steps = duration / stepTime;
+            const increment = final / steps;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= final) {
+                    el.innerText = final;
+                    clearInterval(timer);
+                } else {
+                    el.innerText = Math.floor(current);
+                }
+            }, stepTime);
+        });
+        
+        // Sidebar toggle on mobile
+        const checkMobile = () => {
+            if (window.innerWidth <= 1024) {
+                document.body.style.overflow = 'auto';
+            }
+        };
+        
+        window.addEventListener('resize', checkMobile);
+        checkMobile();
+        
+        // Notification bell click
+        const notifBtn = document.getElementById('notificationBtn');
+        if (notifBtn) {
+            notifBtn.addEventListener('click', () => {
+                alert('🔔 Nouvelles notifications:\n- IA a analysé vos symptômes\n- Rendez-vous à venir');
+            });
+        }
+        
+        // Add ripple effect to buttons
+        const buttons = document.querySelectorAll('button, .nav-item, .widget-button');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                let ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 500);
+            });
+        });
+        
+        // CSS for ripple
+        const style = document.createElement('style');
+        style.textContent = `
+            .ripple {
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255,255,255,0.5);
+                transform: scale(0);
+                animation: ripple-animation 0.5s linear;
+                pointer-events: none;
+            }
+            
+            @keyframes ripple-animation {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+            
+            button, .nav-item, .widget-button {
+                position: relative;
+                overflow: hidden;
+            }
+        `;
+        document.head.appendChild(style);
+    });
+</script>
+
+</body>
+</html>

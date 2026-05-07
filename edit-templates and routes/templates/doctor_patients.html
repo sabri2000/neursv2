@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mes Patients · NeuroSecure Doctor Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-page: #f5f8fc;
+            --surface-white: #ffffff;
+            --surface-soft: #fafcff;
+            --border-light: #edf2f7;
+            --border-card: #e6edf4;
+            --text-primary: #1a2c3e;
+            --text-secondary: #5b6e8c;
+            --text-muted: #8a9bb0;
+            --accent-teal: #2d7f6e;
+            --accent-teal-soft: #eef6f4;
+            --accent-teal-hover: #236b5c;
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 12px 24px -8px rgba(0, 0, 0, 0.06);
+            --radius-card: 24px;
+            --radius-element: 18px;
+            --radius-pill: 40px;
+            --transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* modern navbar (clean medical SaaS) */
+        .navbar {
+            background: var(--surface-white);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 0.85rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 1.25rem;
+            letter-spacing: -0.3px;
+            color: var(--accent-teal);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.4rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-teal);
+        }
+
+        /* main container */
+        .container {
+            max-width: 1280px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* header section */
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.4px;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .page-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* search / filter bar (UI only) */
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-group {
+            flex: 2;
+            min-width: 240px;
+            position: relative;
+        }
+
+        .search-group i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .search-group input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.6rem;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-pill);
+            background: var(--surface-white);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .search-group input:focus {
+            outline: none;
+            border-color: var(--accent-teal);
+            box-shadow: 0 0 0 3px rgba(45, 127, 110, 0.08);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .filter-chip {
+            background: var(--surface-white);
+            border: 1px solid var(--border-light);
+            padding: 0.45rem 1.2rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-chip.active {
+            background: var(--accent-teal-soft);
+            border-color: var(--accent-teal);
+            color: var(--accent-teal);
+        }
+
+        .filter-chip:hover {
+            background: var(--surface-soft);
+            border-color: #cddae9;
+        }
+
+        /* patient list container (modern card-based rows) */
+        .patient-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .patient-row {
+            background: var(--surface-white);
+            border-radius: var(--radius-element);
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--border-card);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .patient-row:hover {
+            background: var(--surface-soft);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+            border-color: #dee5ef;
+        }
+
+        /* patient info block */
+        .patient-info {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+            flex: 3;
+        }
+
+        .name-section {
+            min-width: 160px;
+        }
+
+        .patient-name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .patient-contact {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .contact-detail {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .last-visit {
+            background: var(--accent-teal-soft);
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--accent-teal);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* action button modern */
+        .action-cell {
+            display: flex;
+            justify-content: flex-end;
+            min-width: 130px;
+        }
+
+        .btn-view {
+            background: transparent;
+            border: 1px solid var(--border-card);
+            padding: 0.5rem 1.2rem;
+            border-radius: 34px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--accent-teal);
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background: var(--surface-white);
+        }
+
+        .btn-view i {
+            font-size: 0.7rem;
+        }
+
+        .btn-view:hover {
+            background: var(--accent-teal-soft);
+            border-color: var(--accent-teal);
+            transform: scale(0.98);
+            box-shadow: 0 2px 8px rgba(45, 127, 110, 0.1);
+        }
+
+        /* empty state modern */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--surface-white);
+            border-radius: var(--radius-card);
+            border: 1px solid var(--border-light);
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            opacity: 0.6;
+        }
+
+        .empty-state h3 {
+            font-weight: 500;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* back link refined */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .back-link i {
+            font-size: 0.7rem;
+        }
+
+        .back-link:hover {
+            color: var(--accent-teal);
+        }
+
+        /* responsive */
+        @media (max-width: 780px) {
+            .container {
+                padding: 0 1rem;
+            }
+            .patient-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            .patient-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .action-cell {
+                justify-content: flex-start;
+                margin-top: 0.3rem;
+            }
+            .action-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 0.7rem 1rem;
+            }
+            .page-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <i class="fas fa-stethoscope"></i> NeuroSecure · Doctor
+    </div>
+    <div class="nav-links">
+        <a href="{{ url_for('doctor.dashboard') }}"><i class="fas fa-chalkboard-user"></i> Overview</a>
+        <a href="{{ url_for('doctor.patients') }}"><i class="fas fa-users"></i> My patients</a>
+        <a href="{{ url_for('doctor.appointments') }}"><i class="fas fa-calendar-check"></i> Appointments</a>
+        <a href="{{ url_for('auth.logout') }}"><i class="fas fa-arrow-right-from-bracket"></i> Exit</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">Patient registry</h1>
+        <div class="page-subtitle">Manage and monitor your assigned patients</div>
+    </div>
+
+    <!-- UI only: search + filter (no backend required) -->
+    <div class="action-bar">
+        <div class="search-group">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchPatientInput" placeholder="Search by patient name...">
+        </div>
+        <div class="filter-group">
+            <span class="filter-chip active" data-filter="all">All patients</span>
+            <span class="filter-chip" data-filter="recent">Recent visit</span>
+        </div>
+    </div>
+
+    <!-- dynamic patient list (card-based) -->
+    <div class="patient-list" id="patientList">
+        {% if patients %}
+            {% for p in patients %}
+            <div class="patient-row" data-patient-name="{{ p.first_name }} {{ p.last_name }}" data-last-visit="{{ p.last_visit.strftime('%d/%m/%Y') if p.last_visit else '1900-01-01' }}">
+                <div class="patient-info">
+                    <div class="name-section">
+                        <div class="patient-name">{{ p.first_name }} {{ p.last_name }}</div>
+                        <div class="patient-contact">
+                            <span class="contact-detail"><i class="fas fa-envelope"></i> {{ p.email if p.email else '—' }}</span>
+                            <span class="contact-detail"><i class="fas fa-phone-alt"></i> {{ p.phone }}</span>
+                        </div>
+                    </div>
+                    <div class="last-visit">
+                        <i class="fas fa-clock"></i> Last visit: {{ p.last_visit.strftime('%d/%m/%Y') if p.last_visit else 'Never' }}
+                    </div>
+                </div>
+                <div class="action-cell">
+                    <a href="{{ url_for('doctor.view_patient', patient_id=p.patient_id) }}" class="btn-view">
+                        <i class="fas fa-folder-medical"></i> View record
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon"><i class="fas fa-user-injured"></i></div>
+                <h3>No patients assigned yet</h3>
+                <p>Patient list will appear after their first appointment.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <a href="{{ url_for('doctor.dashboard') }}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back to dashboard
+    </a>
+</div>
+
+<!-- frontend filter logic (ui only – does not break backend) -->
+<script>
+    (function() {
+        const searchInput = document.getElementById('searchPatientInput');
+        const filterChips = document.querySelectorAll('.filter-chip');
+        const patientRows = document.querySelectorAll('.patient-row');
+
+        function filterPatients() {
+            const searchTerm = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            const activeFilter = document.querySelector('.filter-chip.active')?.getAttribute('data-filter') || 'all';
+
+            patientRows.forEach(row => {
+                const patientName = row.getAttribute('data-patient-name')?.toLowerCase() || '';
+                const lastVisitRaw = row.getAttribute('data-last-visit') || '';
+
+                let matchesSearch = patientName.includes(searchTerm);
+                let matchesFilter = true;
+
+                if (activeFilter === 'recent') {
+                    // UI filter: "recent" = last visit within last 30 days (soft rule)
+                    if (lastVisitRaw && lastVisitRaw !== 'Never' && lastVisitRaw !== '1900-01-01') {
+                        const parts = lastVisitRaw.split('/');
+                        if (parts.length === 3) {
+                            const visitDate = new Date(parts[2], parts[1]-1, parts[0]);
+                            const thirtyDaysAgo = new Date();
+                            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+                            matchesFilter = visitDate >= thirtyDaysAgo;
+                        } else {
+                            matchesFilter = false;
+                        }
+                    } else {
+                        matchesFilter = false;
+                    }
+                }
+
+                if (matchesSearch && matchesFilter) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            // optional: show/hide empty state message if no visible rows (but keep original)
+            const visible = Array.from(patientRows).filter(row => row.style.display !== 'none');
+            const emptyOriginal = document.querySelector('.empty-state');
+            if (emptyOriginal && patientRows.length > 0) {
+                if (visible.length === 0 && !document.querySelector('.temp-empty')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'empty-state temp-empty';
+                    tempDiv.innerHTML = `<div class="empty-icon"><i class="fas fa-filter"></i></div>
+                                        <h3>No matching patients</h3>
+                                        <p>Try adjusting your search or filters</p>`;
+                    document.querySelector('.patient-list')?.appendChild(tempDiv);
+                } else if (visible.length > 0) {
+                    const tempEmpty = document.querySelector('.temp-empty');
+                    if(tempEmpty) tempEmpty.remove();
+                }
+            }
+        }
+
+        if(searchInput) searchInput.addEventListener('input', filterPatients);
+        filterChips.forEach(chip => {
+            chip.addEventListener('click', function() {
+                filterChips.forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                filterPatients();
+            });
+        });
+        filterPatients();
+    })();
+</script>
+
+</body>
+</html>

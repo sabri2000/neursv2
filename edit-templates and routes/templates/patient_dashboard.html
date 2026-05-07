@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Patient Dashboard | NeuroSecure Hospital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-page: #f4f8fe;
+            --surface-white: #ffffff;
+            --surface-soft: #fafcff;
+            --border-light: #eef2f8;
+            --border-card: #e9edf2;
+            --text-primary: #1a2c3e;
+            --text-secondary: #5b6e8c;
+            --text-muted: #8a9bb0; 
+            --gradient-start: #5a67d8;
+            --gradient-end: #7c3aed;
+            --accent-blue: #2d6f8f;
+            --accent-green: #2e7d64;
+            --accent-red: #c23d4b;
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 12px 24px -8px rgba(0, 0, 0, 0.06);
+            --radius-card: 24px;
+            --radius-element: 18px;
+            --radius-pill: 40px;
+            --transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* modern navbar with gradient */
+        .navbar {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            backdrop-filter: blur(10px);
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: -0.3px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 1.4rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* container */
+        .container {
+            max-width: 1280px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* welcome card premium */
+        .welcome-card {
+            background: var(--surface-white);
+            border-radius: var(--radius-card);
+            padding: 1.8rem 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-card);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .welcome-card h1 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .patient-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 0.8rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .patient-meta i {
+            width: 20px;
+            color: var(--gradient-start);
+        }
+
+        /* stats grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--surface-white);
+            border-radius: var(--radius-element);
+            padding: 1.2rem 1rem;
+            border: 1px solid var(--border-card);
+            transition: var(--transition);
+            box-shadow: var(--shadow-xs);
+            text-align: center;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: #dee5ed;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* section */
+        .section-card {
+            background: var(--surface-white);
+            border-radius: var(--radius-card);
+            padding: 1.6rem 1.8rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-card);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #eef2fa;
+            padding-bottom: 0.8rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* appointment / record cards */
+        .appointment-card, .record-card {
+            background: var(--surface-soft);
+            border-radius: 20px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+        }
+
+        .appointment-card:hover, .record-card:hover {
+            background: var(--surface-white);
+            border-color: #e0e8f0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .appointment-info strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .badge-scheduled {
+            background: #e6f7ec;
+            color: var(--accent-green);
+        }
+
+        .badge-completed {
+            background: #eef4fa;
+            color: var(--accent-blue);
+        }
+
+        .badge-cancelled {
+            background: #feeceb;
+            color: var(--accent-red);
+        }
+
+        /* buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.6rem 1.2rem;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            text-decoration: none;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-card);
+            color: var(--gradient-start);
+        }
+
+        .btn-outline:hover {
+            background: #f0f2ff;
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: transparent;
+            border: 1px solid #fed7d7;
+            color: var(--accent-red);
+            padding: 0.3rem 1rem;
+            font-size: 0.7rem;
+        }
+
+        .btn-danger:hover {
+            background: var(--accent-red);
+            color: white;
+            border-color: var(--accent-red);
+        }
+
+        /* empty state */
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            background: var(--surface-soft);
+            border-radius: 24px;
+            color: var(--text-muted);
+        }
+
+        .empty-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.5;
+        }
+
+        /* responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .flex-between {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <i class="fas fa-brain"></i> NeuroSecure Hospital
+    </div>
+    <div class="nav-links">
+        <a href="{{ url_for('patient.dashboard') }}"><i class="fas fa-chalkboard-user"></i> Dashboard</a>
+        <a href="{{ url_for('patient.book_appointment') }}"><i class="fas fa-calendar-plus"></i> Prendre RDV</a>
+        <a href="{{ url_for('patient.my_appointments') }}"><i class="fas fa-calendar-check"></i> Mes RDV</a>
+        <a href="{{ url_for('patient.medical_records') }}"><i class="fas fa-folder-medical"></i> Dossiers</a>
+        <a href="{{ url_for('auth.profile') }}"><i class="fas fa-user-circle"></i> Profile</a>
+        <a href="{{ url_for('auth.logout') }}"><i class="fas fa-arrow-right-from-bracket"></i> Déconnexion</a>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- welcome section -->
+    <div class="welcome-card">
+        <h1>Bonjour, {{ patient.first_name }} {{ patient.last_name }} 👋</h1>
+        <div class="patient-meta">
+            <span><i class="fas fa-envelope"></i> {{ current_user.email }}</span>
+            <span><i class="fas fa-phone-alt"></i> {{ patient.phone }}</span>
+        </div>
+    </div>
+
+    <!-- stats grid -->
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-number">{{ total_appointments }}</div><div class="stat-label">Total RDV</div></div>
+        <div class="stat-card"><div class="stat-number">{{ completed_appointments }}</div><div class="stat-label">RDV effectués</div></div>
+        <div class="stat-card"><div class="stat-number">{{ upcoming_appointments|length }}</div><div class="stat-label">RDV à venir</div></div>
+        <div class="stat-card"><div class="stat-number">{{ recent_records|length }}</div><div class="stat-label">Dossiers récents</div></div>
+    </div>
+
+    <!-- upcoming appointments -->
+    <div class="section-card">
+        <div class="section-header">
+            <h2><i class="fas fa-calendar-week"></i> Prochains rendez-vous</h2>
+            <a href="{{ url_for('patient.book_appointment') }}" class="btn"><i class="fas fa-plus-circle"></i> Prendre RDV</a>
+        </div>
+
+        {% if upcoming_appointments %}
+            {% for apt in upcoming_appointments %}
+            <div class="appointment-card">
+                <div class="flex-between">
+                    <div class="appointment-info">
+                        <strong>Dr. {{ apt.doctor_first_name }} {{ apt.doctor_last_name }}</strong>
+                        <span style="font-size:0.8rem; color:var(--text-muted);"> · {{ apt.specialty }}</span><br>
+                        <span style="font-size:0.85rem;"><i class="far fa-calendar-alt"></i> {{ apt.appointment_date.strftime('%d/%m/%Y à %H:%M') }}</span><br>
+                        <span style="font-size:0.8rem;"><i class="fas fa-notes-medical"></i> {{ apt.reason or 'Non spécifié' }}</span>
+                    </div>
+                    <div>
+                        <span class="status-badge badge-scheduled"><i class="fas fa-hourglass-half"></i> Programmé</span>
+                        <form action="{{ url_for('patient.cancel_appointment', appointment_id=apt.appointment_id) }}" method="POST" style="margin-top: 10px;">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Annuler ce rendez-vous ?')"><i class="fas fa-times-circle"></i> Annuler</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon"><i class="fas fa-calendar-times"></i></div>
+                <p>Aucun rendez-vous à venir.</p>
+                <a href="{{ url_for('patient.book_appointment') }}" class="btn btn-outline" style="margin-top: 0.8rem;">Prendre un rendez-vous</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- medical records -->
+    <div class="section-card">
+        <div class="section-header">
+            <h2><i class="fas fa-folder-open"></i> Derniers dossiers médicaux</h2>
+        </div>
+
+        {% if recent_records %}
+            {% for record in recent_records %}
+            <div class="record-card">
+                <div class="flex-between">
+                    <div>
+                        <strong>Dr. {{ record.doctor_first_name }} {{ record.doctor_last_name }}</strong><br>
+                        <span style="font-size:0.75rem; color:var(--text-muted);"><i class="far fa-calendar"></i> {{ record.record_date.strftime('%d/%m/%Y') }}</span>
+                        <p style="margin-top: 8px; font-size:0.85rem;">{{ record.diagnosis[:100] }}{% if record.diagnosis|length > 100 %}...{% endif %}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            <div style="margin-top: 1.2rem; text-align: center;">
+                <a href="{{ url_for('patient.medical_records') }}" class="btn btn-outline"><i class="fas fa-arrow-right"></i> Voir tous les dossiers</a>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon"><i class="fas fa-folder-medical"></i></div>
+                <p>Aucun dossier médical disponible.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

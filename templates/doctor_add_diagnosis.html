@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Ajouter Diagnostic - NeuroSecure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-page: #f0f4f8;
+            --surface-white: #ffffff;
+            --accent-teal: #11998e;
+            --accent-teal-dark: #0e7a6e;
+            --accent-teal-light: #e0f2ef;
+            --accent-blue: #3478a5;
+            --text-primary: #1a2c3e;
+            --text-secondary: #5b6e8c;
+            --text-muted: #8a9bb0;
+            --border-light: #e2e8f0;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius-card: 24px;
+            --radius-element: 16px;
+            --transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #11998e 0%, #0e7a6e 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 1.4rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Card */
+        .card {
+            background: var(--surface-white);
+            border-radius: var(--radius-card);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Patient Header */
+        .patient-header {
+            background: linear-gradient(135deg, var(--accent-teal-light) 0%, #f0faf7 100%);
+            border-radius: var(--radius-element);
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .patient-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .patient-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .patient-details h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .patient-details p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .patient-badge {
+            background: var(--accent-teal);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* Section styling */
+        .form-section {
+            margin-bottom: 1.8rem;
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-teal);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-left: 3px solid var(--accent-teal);
+            padding-left: 0.8rem;
+        }
+
+        .section-title i {
+            font-size: 0.9rem;
+        }
+
+        /* Form groups */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        label i {
+            margin-right: 0.4rem;
+            color: var(--accent-teal);
+            width: 20px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-element);
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            background: white;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-teal);
+            box-shadow: 0 0 0 3px rgba(17, 153, 142, 0.1);
+        }
+
+        /* Diagnostic section accent */
+        .diagnostic-group {
+            background: var(--accent-teal-light);
+            border-radius: var(--radius-element);
+            padding: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .diagnostic-group textarea {
+            background: white;
+        }
+
+        /* Character counter */
+        .char-counter {
+            text-align: right;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+
+        /* Button */
+        .btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-teal-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(17, 153, 142, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.2rem;
+            color: var(--accent-teal);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            gap: 0.8rem;
+            color: var(--accent-teal-dark);
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-element);
+            margin-bottom: 1.2rem;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 3px solid #dc3545;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 3px solid #28a745;
+        }
+
+        /* Responsive */
+        @media (max-width: 650px) {
+            .container {
+                padding: 0 1rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+            .navbar {
+                padding: 0.8rem 1rem;
+            }
+            .patient-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .patient-info {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <i class="fas fa-stethoscope"></i>
+        <span>NeuroSecure · Espace Médecin</span>
+    </div>
+    <div class="nav-links">
+        <a href="{{ url_for('doctor.dashboard') }}"><i class="fas fa-chalkboard-user"></i> Dashboard</a>
+        <a href="{{ url_for('doctor.patients') }}"><i class="fas fa-users"></i> Mes patients</a>
+        <a href="{{ url_for('auth.logout') }}"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <!-- Patient Header -->
+        <div class="patient-header">
+            <div class="patient-info">
+                <div class="patient-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="patient-details">
+                    <h2>{{ patient.first_name }} {{ patient.last_name }}</h2>
+                    <p><i class="fas fa-id-card"></i> Patient ID - Consultation en cours</p>
+                </div>
+            </div>
+            <div class="patient-badge">
+                <i class="fas fa-check-circle"></i> Actif
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        <i class="fas {% if category == 'success' %}fa-check-circle{% else %}fa-exclamation-triangle{% endif %}"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" id="diagnosisForm">
+            <!-- Section Diagnostic (accentuée) -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-stethoscope"></i>
+                    Diagnostic médical
+                </div>
+                <div class="diagnostic-group">
+                    <div class="form-group">
+                        <textarea name="diagnosis" id="diagnosis" rows="4" required placeholder="Description précise du diagnostic..."></textarea>
+                        <div class="char-counter">
+                            <span id="diagnosisCount">0</span> caractères
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Prescription -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-prescription-bottle"></i>
+                    Prescription
+                </div>
+                <div class="form-group">
+                    <textarea name="prescription" id="prescription" rows="3" placeholder="Médicaments, posologie, durée du traitement..."></textarea>
+                    <div class="char-counter">
+                        <span id="prescriptionCount">0</span> caractères
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Notes -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-file-alt"></i>
+                    Notes complémentaires
+                </div>
+                <div class="form-group">
+                    <textarea name="notes" id="notes" rows="2" placeholder="Recommandations, examens à prescrire, suivi..."></textarea>
+                </div>
+            </div>
+
+            <!-- Section Date -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-calendar-alt"></i>
+                    Date du diagnostic
+                </div>
+                <div class="form-group">
+                    <input type="date" name="record_date" id="record_date" value="{{ now.strftime('%Y-%m-%d') if now else '' }}">
+                </div>
+            </div>
+
+            <button type="submit" class="btn" id="submitBtn">
+                <i class="fas fa-save"></i> Enregistrer le diagnostic
+            </button>
+        </form>
+
+        <a href="{{ url_for('doctor.view_patient', patient_id=patient_id) }}" class="back-link">
+            <i class="fas fa-arrow-left"></i> Retour au dossier patient
+        </a>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const diagnosisField = document.getElementById('diagnosis');
+        const prescriptionField = document.getElementById('prescription');
+        const diagnosisCount = document.getElementById('diagnosisCount');
+        const prescriptionCount = document.getElementById('prescriptionCount');
+        const form = document.getElementById('diagnosisForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Compteur de caractères pour diagnostic
+        if (diagnosisField && diagnosisCount) {
+            function updateDiagnosisCount() {
+                diagnosisCount.textContent = diagnosisField.value.length;
+            }
+            diagnosisField.addEventListener('input', updateDiagnosisCount);
+            updateDiagnosisCount();
+        }
+
+        // Compteur de caractères pour prescription
+        if (prescriptionField && prescriptionCount) {
+            function updatePrescriptionCount() {
+                prescriptionCount.textContent = prescriptionField.value.length;
+            }
+            prescriptionField.addEventListener('input', updatePrescriptionCount);
+            updatePrescriptionCount();
+        }
+
+        // Auto-focus sur le champ diagnostic
+        if (diagnosisField) {
+            diagnosisField.focus();
+        }
+
+        // Validation avant soumission
+        if (form && submitBtn) {
+            form.addEventListener('submit', function(e) {
+                const diagnosis = diagnosisField ? diagnosisField.value.trim() : '';
+                
+                if (!diagnosis) {
+                    e.preventDefault();
+                    let existingAlert = document.querySelector('.alert-danger');
+                    if (existingAlert && existingAlert.innerText.includes('diagnostic')) {
+                        // Ne pas dupliquer
+                    } else {
+                        const alertDiv = document.createElement('div');
+                        alertDiv.className = 'alert alert-danger';
+                        alertDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Le diagnostic est obligatoire';
+                        const card = document.querySelector('.card');
+                        const patientHeader = document.querySelector('.patient-header');
+                        patientHeader.insertAdjacentElement('afterend', alertDiv);
+                        setTimeout(() => alertDiv.remove(), 4000);
+                    }
+                    return false;
+                }
+
+                // Désactiver bouton pendant submit
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enregistrement en cours...';
+            });
+        }
+
+        // Réactiver bouton en cas d'erreur (pageshow)
+        window.addEventListener('pageshow', function() {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-save"></i> Enregistrer le diagnostic';
+            }
+        });
+    })();
+</script>
+
+</body>
+</html>

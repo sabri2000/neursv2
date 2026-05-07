@@ -1,0 +1,285 @@
+<!-- templates/admin_firewall.html - Dashboard Firewall Intelligence -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firewall Intelligence - NeuroSecure</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e27;
+            color: #e0e0e0;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #0f1535 0%, #1a1f3a 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2a2f4e;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #00d4ff, #7b2cbf); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .nav-links a { color: #a0a8c0; text-decoration: none; margin-left: 2rem; transition: 0.3s; }
+        .nav-links a:hover { color: #00d4ff; }
+        .container { max-width: 1400px; margin: 2rem auto; padding: 0 2rem; }
+        
+        /* Cards */
+        .card {
+            background: #11162e;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #1e2544;
+        }
+        .card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            border-left: 3px solid #00d4ff;
+            padding-left: 1rem;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-card {
+            background: #0d1228;
+            border-radius: 16px;
+            padding: 1.2rem;
+            text-align: center;
+            border: 1px solid #1e2544;
+            transition: 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-3px); border-color: #00d4ff; }
+        .stat-value { font-size: 2.5rem; font-weight: 700; color: #00d4ff; }
+        .stat-label { font-size: 0.8rem; color: #8a92b0; margin-top: 0.5rem; }
+        
+        /* Table */
+        .ip-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .ip-table th, .ip-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #1e2544;
+        }
+        .ip-table th { color: #00d4ff; font-weight: 600; }
+        
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .badge-critical { background: #dc3545; color: white; }
+        .badge-high { background: #fd7e14; color: white; }
+        .badge-medium { background: #ffc107; color: #1a1a2e; }
+        .badge-low { background: #28a745; color: white; }
+        
+        /* Buttons */
+        .btn {
+            background: #00d4ff;
+            color: #0a0e27;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #00b8e6; transform: scale(0.98); }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-danger:hover { background: #c82333; }
+        
+        .flex-between { display: flex; justify-content: space-between; align-items: center; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        
+        @media (max-width: 768px) {
+            .container { padding: 0 1rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-shield-alt"></i> NeuroSecure Firewall</div>
+        <div class="nav-links">
+            <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('admin.security_logs') }}">Logs</a>
+            <a href="{{ url_for('firewall.firewall_dashboard') }}" style="color:#00d4ff;">Firewall</a>
+            <a href="{{ url_for('auth.logout') }}">Déconnexion</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 style="margin-bottom: 1.5rem;">🛡️ Intelligent Firewall System</h1>
+        
+        <!-- Status Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">{{ status.blocked_ips_count }}</div>
+                <div class="stat-label">IPs Bloquées</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ status.attacks_24h }}</div>
+                <div class="stat-label">Attaques (24h)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ 'ACTIF' if status.waf_active else 'INACTIF' }}</div>
+                <div class="stat-label">WAF Status</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ 'ACTIF' if status.ids_active else 'INACTIF' }}</div>
+                <div class="stat-label">IDS Status</div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="grid-2">
+            <div class="card">
+                <h2>📊 Attaques par type</h2>
+                <canvas id="attackTypeChart" height="200"></canvas>
+            </div>
+            <div class="card">
+                <h2>📈 Évolution des attaques (7j)</h2>
+                <canvas id="attackTrendChart" height="200"></canvas>
+            </div>
+        </div>
+
+        <!-- Top Attackers -->
+        <div class="card">
+            <h2>🔝 Top attaquants</h2>
+            <table class="ip-table">
+                <thead>
+                    <tr><th>IP Address</th><th>Attaques</th><th>Dernière activité</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                    {% for attacker in stats.top_attackers %}
+                    <tr>
+                        <td><code>{{ attacker.ip_address }}</code></td>
+                        <td><span class="badge badge-critical">{{ attacker.attack_count }}</span></td>
+                        <td>{{ attacker.last_attack.strftime('%d/%m/%Y %H:%M') if attacker.last_attack else '-' }}</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm" onclick="blockIP('{{ attacker.ip_address }}')">Bloquer</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Blocked IPs -->
+        <div class="card">
+            <h2>🚫 IPs bloquées</h2>
+            {% if blocked_ips %}
+            <table class="ip-table">
+                <thead>
+                    <tr><th>IP Address</th><th>Raison</th><th>Bloqué le</th><th>Expire le</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                    {% for ip in blocked_ips %}
+                    <tr>
+                        <td><code>{{ ip.ip_address }}</code></td>
+                        <td>{{ ip.reason or 'Non spécifiée' }}</td>
+                        <td>{{ ip.blocked_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                        <td>{{ ip.expires_at.strftime('%d/%m/%Y %H:%M') if ip.expires_at else 'Permanent' }}</td>
+                        <td>
+                            <button class="btn" onclick="unblockIP('{{ ip.ip_address }}')">Débloquer</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p style="text-align: center; padding: 2rem;">✅ Aucune IP bloquée</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        // Graphique par type d'attaque
+        const attackTypeData = {{ stats.attacks_by_type|tojson }};
+        const typeLabels = attackTypeData.map(a => a.attack_type || 'Unknown');
+        const typeCounts = attackTypeData.map(a => a.count);
+        
+        new Chart(document.getElementById('attackTypeChart'), {
+            type: 'bar',
+            data: {
+                labels: typeLabels,
+                datasets: [{
+                    label: 'Nombre d\'attaques',
+                    data: typeCounts,
+                    backgroundColor: '#00d4ff',
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: { legend: { labels: { color: '#a0a8c0' } } },
+                scales: { y: { ticks: { color: '#a0a8c0' }, grid: { color: '#1e2544' } },
+                          x: { ticks: { color: '#a0a8c0' }, grid: { color: '#1e2544' } } }
+            }
+        });
+
+        // Graphique tendance
+        const attackTrendData = {{ stats.attacks_by_day|tojson }};
+        const trendLabels = attackTrendData.map(a => a.date);
+        const trendCounts = attackTrendData.map(a => a.count);
+        
+        new Chart(document.getElementById('attackTrendChart'), {
+            type: 'line',
+            data: {
+                labels: trendLabels,
+                datasets: [{
+                    label: 'Attaques par jour',
+                    data: trendCounts,
+                    borderColor: '#00d4ff',
+                    backgroundColor: 'rgba(0,212,255,0.1)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: { legend: { labels: { color: '#a0a8c0' } } },
+                scales: { y: { ticks: { color: '#a0a8c0' }, grid: { color: '#1e2544' } },
+                          x: { ticks: { color: '#a0a8c0' }, grid: { color: '#1e2544' } } }
+            }
+        });
+
+        function blockIP(ip) {
+            fetch('/firewall/admin/firewall/block', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ip_address: ip, reason: 'Blocage manuel', duration: 60 })
+            }).then(res => res.json()).then(data => {
+                if (data.success) location.reload();
+                else alert('Erreur: ' + data.error);
+            });
+        }
+
+        function unblockIP(ip) {
+            fetch('/firewall/admin/firewall/unblock', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ip_address: ip })
+            }).then(res => res.json()).then(data => {
+                if (data.success) location.reload();
+                else alert('Erreur: ' + data.error);
+            });
+        }
+    </script>
+</body>
+</html>

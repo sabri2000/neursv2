@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>NeuroSecure Firewall | SOC Command Center</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-dark: #0a0c1a;
+            --bg-card: rgba(16, 20, 35, 0.8);
+            --border-glow: rgba(0, 212, 255, 0.2);
+            --primary-cyan: #00d4ff;
+            --primary-purple: #7b2cbf;
+            --danger: #ff3b5c;
+            --warning: #ffb74d;
+            --success: #00e88f;
+            --text-dim: #8a93b0;
+            --text-light: #e2e8f0;
+            --glass-blur: blur(12px);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(ellipse at 20% 30%, #0f1228, #070912);
+            color: var(--text-light);
+            min-height: 100vh;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Animated cyber background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0,212,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,212,255,0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Main Layout */
+        .app-wrapper {
+            display: flex;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Sidebar Premium */
+        .sidebar {
+            width: 280px;
+            background: rgba(8, 10, 25, 0.85);
+            backdrop-filter: var(--glass-blur);
+            border-right: 1px solid rgba(0,212,255,0.15);
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s;
+        }
+
+        .sidebar-header {
+            padding: 1.8rem 1.5rem;
+            border-bottom: 1px solid rgba(0,212,255,0.15);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #fff, var(--primary-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 0.9rem 1.5rem;
+            margin: 0.2rem 1rem;
+            border-radius: 14px;
+            color: var(--text-dim);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-item i { width: 24px; font-size: 1.1rem; }
+        .nav-item:hover, .nav-item.active {
+            background: rgba(0,212,255,0.12);
+            color: var(--primary-cyan);
+            box-shadow: 0 0 8px rgba(0,212,255,0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 1.5rem 2rem;
+            overflow-y: auto;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: rgba(8, 10, 25, 0.6);
+            backdrop-filter: var(--glass-blur);
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            border: 1px solid rgba(0,212,255,0.15);
+        }
+
+        .security-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-led {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 8px var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
+
+        .status-text { font-weight: 600; letter-spacing: 1px; }
+
+        /* Premium Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            backdrop-filter: var(--glass-blur);
+            border-radius: 24px;
+            padding: 1.4rem;
+            border: 1px solid var(--border-glow);
+            transition: all 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-cyan);
+            box-shadow: 0 8px 28px rgba(0,212,255,0.12);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(0,212,255,0.12);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--primary-cyan);
+        }
+
+        .stat-value { font-size: 2.8rem; font-weight: 800; letter-spacing: -1px; }
+        .stat-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-dim); margin-top: 4px; }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: var(--glass-blur);
+            border-radius: 28px;
+            padding: 1.2rem 1.8rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid rgba(0,212,255,0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 0.6rem;
+        }
+
+        /* Tables styling */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th, .data-table td {
+            padding: 1rem 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .data-table th { color: var(--primary-cyan); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .badge-critical { background: rgba(255,59,92,0.2); color: var(--danger); border-left: 2px solid var(--danger); }
+        .badge-warning { background: rgba(255,183,77,0.2); color: var(--warning); }
+        .badge-success { background: rgba(0,232,143,0.2); color: var(--success); }
+        .badge-cyan { background: rgba(0,212,255,0.2); color: var(--primary-cyan); }
+
+        .btn {
+            background: rgba(0,212,255,0.12);
+            border: 1px solid rgba(0,212,255,0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            color: var(--primary-cyan);
+            font-weight: 600;
+            font-size: 0.7rem;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--primary-cyan);
+            color: #0a0c1a;
+            box-shadow: 0 0 12px var(--primary-cyan);
+        }
+
+        .btn-danger {
+            background: rgba(255,59,92,0.2);
+            border-color: rgba(255,59,92,0.5);
+            color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 980px) {
+            .sidebar { transform: translateX(-100%); position: fixed; z-index: 1000; }
+            .main-content { margin-left: 0; width: 100%; }
+            .top-bar { flex-direction: column; gap: 1rem; align-items: stretch; }
+        }
+
+        /* Chart container */
+        .chart-container { height: 280px; position: relative; }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <!-- Sidebar SOC style -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-shield-haltered"></i></div>
+                <div class="logo-text">NeuroSecure<br><span style="font-size:0.65rem;">SOC Command</span></div>
+            </div>
+        </div>
+        <div style="flex:1; margin-top: 2rem;">
+            <div class="nav-item active"><i class="fas fa-tachometer-alt"></i> Firewall Intelligence</div>
+            <div class="nav-item"><i class="fas fa-chart-line"></i> Attack Analytics</div>
+            <div class="nav-item"><i class="fas fa-ban"></i> IP Blocklist</div>
+            <div class="nav-item"><i class="fas fa-shield-virus"></i> IDS Rules</div>
+            <div class="nav-item"><i class="fas fa-history"></i> Audit Logs</div>
+        </div>
+        <div style="padding: 1rem;">
+            <div class="nav-item"><i class="fas fa-user-shield"></i> Admin</div>
+            <div class="nav-item"><i class="fas fa-sign-out-alt"></i> Exit</div>
+        </div>
+    </aside>
+
+    <!-- Dashboard Main -->
+    <main class="main-content">
+        <div class="top-bar">
+            <div class="security-status">
+                <div class="status-led"></div>
+                <span class="status-text">SYSTEM SECURE • ACTIVE DEFENSE</span>
+                <i class="fas fa-shield-alt" style="color:var(--primary-cyan);"></i>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <i class="fas fa-bell" style="color:var(--text-dim);"></i>
+                <i class="fas fa-user-astronaut" style="color:var(--primary-cyan);"></i>
+                <span>{{ current_user.email }}</span>
+            </div>
+        </div>
+
+        <!-- KPI Cards with cyber glow -->
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-header"><span class="stat-label">BLOCKED IPS</span><div class="stat-icon"><i class="fas fa-ban"></i></div></div><div class="stat-value">{{ status.blocked_ips_count }}</div><div class="stat-label">Active blocks</div></div>
+            <div class="stat-card"><div class="stat-header"><span class="stat-label">ATTACKS (24H)</span><div class="stat-icon"><i class="fas fa-bug"></i></div></div><div class="stat-value">{{ status.attacks_24h }}</div><div class="stat-label">Last 24 hours</div></div>
+            <div class="stat-card"><div class="stat-header"><span class="stat-label">WAF STATUS</span><div class="stat-icon"><i class="fas fa-firewall"></i></div></div><div class="stat-value">{{ 'ON' if status.waf_active else 'OFF' }}</div><div class="stat-label">Web App Firewall</div></div>
+            <div class="stat-card"><div class="stat-header"><span class="stat-label">IDS ENGAGED</span><div class="stat-icon"><i class="fas fa-eye"></i></div></div><div class="stat-value">{{ 'ACTIVE' if status.ids_active else 'PASSIVE' }}</div><div class="stat-label">Real‑time detection</div></div>
+        </div>
+
+        <!-- Cyber Charts Row -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; margin-bottom: 1.8rem;">
+            <div class="glass-card">
+                <div class="card-header"><h2><i class="fas fa-chart-simple"></i> Attack vectors</h2><span class="badge badge-cyan">Live ⚡</span></div>
+                <div class="chart-container"><canvas id="attackTypeChart"></canvas></div>
+            </div>
+            <div class="glass-card">
+                <div class="card-header"><h2><i class="fas fa-waveform"></i> 7‑day threat trend</h2><span class="badge badge-cyan">+12% 🔺</span></div>
+                <div class="chart-container"><canvas id="attackTrendChart"></canvas></div>
+            </div>
+        </div>
+
+        <!-- Top Attackers Table with severity-->
+        <div class="glass-card">
+            <div class="card-header"><h2><i class="fas fa-skull-crosswalk"></i> Top Attackers (Behavioral ranking)</h2><a href="#" class="btn">View full list →</a></div>
+            <table class="data-table">
+                <thead><tr><th>IP Address</th><th>Attack count</th><th>Severity</th><th>Last seen</th><th>Action</th></tr></thead>
+                <tbody>
+                    {% for attacker in stats.top_attackers %}
+                    <tr>
+                        <td><span style="font-family: monospace;">{{ attacker.ip_address }}</span></td>
+                        <td><span class="badge badge-critical">{{ attacker.attack_count }}</span></td>
+                        <td><span class="badge badge-warning">High</span></td>
+                        <td>{{ attacker.last_attack.strftime('%H:%M:%S') if attacker.last_attack else '-' }}</td>
+                        <td><button class="btn btn-danger" onclick="blockIP('{{ attacker.ip_address }}')"><i class="fas fa-ban"></i> Block</button></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Blocked IPs Database -->
+        <div class="glass-card">
+            <div class="card-header"><h2><i class="fas fa-database"></i> Quarantine Zone — Blocked IPs</h2><button class="btn" onclick="refreshPage()"><i class="fas fa-sync-alt"></i> Refresh</button></div>
+            {% if blocked_ips %}
+            <table class="data-table">
+                <thead><tr><th>IP address</th><th>Reason</th><th>Blocked at</th><th>Expires</th><th>Action</th></tr></thead>
+                <tbody>
+                    {% for ip in blocked_ips %}
+                    <tr>
+                        <td><span style="font-family: monospace;"><i class="fas fa-ethernet"></i> {{ ip.ip_address }}</span></td>
+                        <td>{{ ip.reason or 'Auto-block: attack signature' }}</td>
+                        <td>{{ ip.blocked_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ ip.expires_at.strftime('%Y-%m-%d %H:%M') if ip.expires_at else 'Permanent' }}</td>
+                        <td><button class="btn" onclick="unblockIP('{{ ip.ip_address }}')"><i class="fas fa-unlock-alt"></i> Release</button></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div style="text-align: center; padding: 2rem;"><i class="fas fa-check-circle" style="font-size: 2rem; color: var(--success);"></i><p>No threats in quarantine.</p></div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+
+<script>
+    // Attack type chart
+    const attackTypeData = {{ stats.attacks_by_type|tojson }};
+    const typeLabels = attackTypeData.map(a => a.attack_type || 'Unknown');
+    const typeCounts = attackTypeData.map(a => a.count);
+    new Chart(document.getElementById('attackTypeChart'), {
+        type: 'doughnut',
+        data: { labels: typeLabels, datasets: [{ data: typeCounts, backgroundColor: ['#00d4ff', '#7b2cbf', '#ff3b5c', '#ffb74d', '#00e88f'], borderWidth: 0, hoverOffset: 6 }] },
+        options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } } }
+    });
+
+    // Attack trend chart (gradient fill)
+    const trendData = {{ stats.attacks_by_day|tojson }};
+    const trendLabels = trendData.map(a => a.date);
+    const trendCounts = trendData.map(a => a.count);
+    new Chart(document.getElementById('attackTrendChart'), {
+        type: 'line',
+        data: { labels: trendLabels, datasets: [{ label: 'Attacks / day', data: trendCounts, borderColor: '#00d4ff', backgroundColor: 'rgba(0,212,255,0.12)', borderWidth: 2, pointBorderColor: '#00d4ff', pointBackgroundColor: '#0a0c1a', tension: 0.3, fill: true }] },
+        options: { responsive: true, maintainAspectRatio: true, plugins: { tooltip: { mode: 'index' }, legend: { labels: { color: '#94a3b8' } } }, scales: { y: { grid: { color: '#1e293b' }, ticks: { color: '#94a3b8' } }, x: { ticks: { color: '#94a3b8' } } } }
+    });
+
+    function blockIP(ip) {
+        if (!confirm(`⚠️ BLOCK IP ${ip} permanently? This action will be logged.`)) return;
+        fetch('/firewall/admin/firewall/block', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ip_address: ip, reason: 'Manual block from SOC', duration: 1440 })
+        }).then(res => res.json()).then(data => { if (data.success) { showToast(`✅ IP ${ip} blocked`, 'success'); setTimeout(() => location.reload(), 1200); } else alert('Error'); });
+    }
+    function unblockIP(ip) {
+        if (!confirm(`Release IP ${ip} from blocklist?`)) return;
+        fetch('/firewall/admin/firewall/unblock', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ip_address: ip }) })
+        .then(res => res.json()).then(data => { if (data.success) { showToast(`🔓 IP ${ip} unblocked`, 'success'); location.reload(); } else alert('Error'); });
+    }
+    function refreshPage() { location.reload(); }
+    function showToast(msg, type) {
+        const toast = document.createElement('div');
+        toast.className = 'glass-card';
+        toast.style.position = 'fixed'; toast.style.bottom = '20px'; toast.style.right = '20px'; toast.style.zIndex = '9999';
+        toast.style.padding = '1rem 1.5rem'; toast.style.borderLeft = `4px solid ${type === 'success' ? '#00e88f' : '#ff3b5c'}`;
+        toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'}"></i> ${msg}`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3500);
+    }
+</script>
+</body>
+</html>

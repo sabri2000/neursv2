@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>NeuroSecure · Security Logs</title>
+    <style>
+        /* ---------- RESET & VARIABLES (SIEM / SOC Style 2026) ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-page: #f9fafb;
+            --sidebar-bg: #0f172a;
+            --sidebar-hover: #1e293b;
+            --sidebar-active: #2563eb;
+            --card-white: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+            --text-sidebar: #e2e8f0;
+            --border-light: #e5e7eb;
+            --border-sidebar: #1e293b;
+            --accent-blue: #2563eb;
+            --accent-blue-dark: #1d4ed8;
+            --danger-soft: #fef2f2;
+            --danger-text: #b91c1c;
+            --danger-border: #fecaca;
+            --warning-soft: #fffbeb;
+            --warning-text: #b45309;
+            --success-soft: #ecfdf5;
+            --success-text: #065f46;
+            --info-soft: #eff6ff;
+            --info-text: #1e40af;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --transition-fast: all 0.2s ease;
+            --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-page);
+            color: var(--text-primary);
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* ---------- SIDEBAR (Enterprise Fixed) ---------- */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 260px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border-sidebar);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-fast);
+            z-index: 100;
+        }
+
+        .sidebar.collapsed {
+            width: 80px;
+        }
+
+        .sidebar.collapsed .logo-text,
+        .sidebar.collapsed .nav-label {
+            display: none;
+        }
+
+        .sidebar-header {
+            padding: 1.75rem 1.5rem;
+            border-bottom: 1px solid var(--border-sidebar);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: white;
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        .logo-icon {
+            background: var(--accent-blue);
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            color: var(--text-sidebar);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: var(--transition-fast);
+        }
+
+        .nav-item:hover {
+            background: var(--sidebar-hover);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: var(--sidebar-active);
+            color: white;
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding: 1.5rem 1rem;
+            border-top: 1px solid var(--border-sidebar);
+        }
+
+        .collapse-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-sidebar);
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+        }
+
+        /* ---------- MAIN CONTENT ---------- */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            transition: var(--transition-fast);
+            min-height: 100vh;
+        }
+
+        .sidebar.collapsed ~ .main-content {
+            margin-left: 80px;
+        }
+
+        /* top header */
+        .top-header {
+            background: var(--card-white);
+            border-bottom: 1px solid var(--border-light);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .page-title h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .page-title p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* filters bar */
+        .filters-container {
+            background: var(--card-white);
+            border-radius: 20px;
+            margin: 1.5rem 2rem 0 2rem;
+            padding: 1.25rem 1.5rem;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filters-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .filter-group input, .filter-group select {
+            width: 100%;
+            padding: 0.6rem 0.75rem;
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            background: var(--card-white);
+            font-size: 0.85rem;
+            transition: var(--transition-fast);
+        }
+
+        .filter-group input:focus, .filter-group select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 2px rgba(37,99,235,0.1);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .btn-filter {
+            background: var(--accent-blue);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .btn-filter:hover {
+            background: var(--accent-blue-dark);
+        }
+
+        .btn-reset {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        /* table wrapper */
+        .table-wrapper {
+            margin: 1.5rem 2rem;
+            background: var(--card-white);
+            border-radius: 24px;
+            border: 1px solid var(--border-light);
+            overflow-x: auto;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logs-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .logs-table th {
+            text-align: left;
+            padding: 1rem 1rem;
+            background: var(--bg-page);
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            background-color: var(--card-white);
+        }
+
+        .logs-table td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-primary);
+        }
+
+        .logs-table tbody tr:hover {
+            background: var(--bg-page);
+            transition: var(--transition-fast);
+        }
+
+        /* badges */
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .badge-critical {
+            background: var(--danger-soft);
+            color: var(--danger-text);
+        }
+        .badge-warning {
+            background: var(--warning-soft);
+            color: var(--warning-text);
+        }
+        .badge-success {
+            background: var(--success-soft);
+            color: var(--success-text);
+        }
+        .badge-info {
+            background: var(--info-soft);
+            color: var(--info-text);
+        }
+
+        /* empty state */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+
+        /* pagination */
+        .pagination-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 2rem 2rem 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .pagination-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .page-btn {
+            background: var(--card-white);
+            border: 1px solid var(--border-light);
+            padding: 0.4rem 0.9rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-size: 0.8rem;
+        }
+
+        .page-btn.active {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+
+        /* back button */
+        .back-action {
+            margin: 0 2rem 2rem 2rem;
+        }
+        .btn-back {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        /* dark mode */
+        body.dark {
+            --bg-page: #0a0c10;
+            --card-white: #111827;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-light: #1f2937;
+            --accent-blue: #3b82f6;
+            --danger-soft: #2c1517;
+            --warning-soft: #2d2312;
+            --success-soft: #0f2e22;
+            --info-soft: #172554;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--card-white);
+            border: 1px solid var(--border-light);
+            border-radius: 40px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 200;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .main-content { margin-left: 0 !important; }
+            .filters-grid { flex-direction: column; }
+            .filter-group { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">NS</div>
+                <span class="logo-text">NeuroSecure</span>
+            </div>
+        </div>
+        <div class="nav-menu">
+            <a href="{{ url_for('admin.dashboard') }}" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span class="nav-label">Dashboard</span>
+            </a>
+            <a href="{{ url_for('admin.users') }}" class="nav-item">
+                <span class="nav-icon">◎</span>
+                <span class="nav-label">Users</span>
+            </a>
+            <a href="{{ url_for('admin.security_logs') }}" class="nav-item active">
+                <span class="nav-icon">⚙</span>
+                <span class="nav-label">Security Logs</span>
+            </a>
+            <a href="{{ url_for('admin.monitoring') }}" class="nav-item">
+                <span class="nav-icon">◷</span>
+                <span class="nav-label">Monitoring</span>
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <button class="collapse-btn" id="collapseSidebarBtn">
+                <span class="nav-icon">◀</span>
+                <span class="nav-label">Collapse</span>
+            </button>
+            <a href="{{ url_for('auth.logout') }}" class="nav-item" style="margin-top: 0.5rem;">
+                <span class="nav-icon">⤿</span>
+                <span class="nav-label">Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="main-content">
+        <div class="top-header">
+            <div class="page-title">
+                <h1>Security Logs</h1>
+                <p>Audit trail & system security events</p>
+            </div>
+            <div class="action-group"></div>
+        </div>
+
+        <!-- FILTERS SECTION -->
+        <div class="filters-container">
+            <form method="GET" id="filterForm" class="filters-grid">
+                <div class="filter-group">
+                    <label>Action type</label>
+                    <select name="action" id="actionSelect">
+                        <option value="">All actions</option>
+                        {% for action in actions %}
+                        <option value="{{ action.action }}" {% if action_filter == action.action %}selected{% endif %}>
+                            {{ action.action }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Date from</label>
+                    <input type="date" name="date" id="dateFilter" value="{{ date_filter }}">
+                </div>
+                <div class="filter-group">
+                    <label>IP address</label>
+                    <input type="text" name="ip" id="ipFilter" value="{{ ip_filter }}" placeholder="192.168.x.x">
+                </div>
+                <div class="filter-group">
+                    <label>User email</label>
+                    <input type="text" name="user" id="userFilter" value="{{ user_filter|default('') }}" placeholder="user@domain.com">
+                </div>
+                <div class="filter-actions">
+                    <button type="submit" class="btn-filter">Apply filters</button>
+                    <a href="{{ url_for('admin.security_logs') }}" class="btn-reset" style="text-decoration:none; text-align:center; line-height:1;">Reset</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- TABLE SECTION -->
+        <div class="table-wrapper">
+            <table class="logs-table" id="logsTable">
+                <thead>
+                    <tr>
+                        <th>Date / Time</th>
+                        <th>Action</th>
+                        <th>User</th>
+                        <th>IP Address</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody id="logsTableBody">
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                        <td>
+                            {% set action_lower = log.action|lower %}
+                            {% if 'failed' in action_lower or 'block' in action_lower or 'critical' in action_lower %}
+                                <span class="badge badge-critical">{{ log.action }}</span>
+                            {% elif 'success' in action_lower or 'login_success' in action_lower %}
+                                <span class="badge badge-success">{{ log.action }}</span>
+                            {% elif 'warning' in action_lower %}
+                                <span class="badge badge-warning">{{ log.action }}</span>
+                            {% else %}
+                                <span class="badge badge-info">{{ log.action }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ log.user_email or 'system' }}</td>
+                        <td><code>{{ log.ip_address }}</code></td>
+                        <td>{{ log.details or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% if not logs %}
+            <div class="empty-state">
+                No security logs found with current filters.
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- PAGINATION (client-side simulation) -->
+        <div class="pagination-bar" id="paginationControls" style="display: {% if logs and logs|length > 0 %}flex{% else %}none{% endif %};">
+            <div class="pagination-info">
+                Showing <span id="pageStart">1</span> - <span id="pageEnd">10</span> of <span id="totalItems">{{ logs|length }}</span> entries
+            </div>
+            <div class="pagination-buttons" id="paginationButtons">
+                <button class="page-btn" id="prevPageBtn" disabled>Previous</button>
+                <span id="dynamicPages"></span>
+                <button class="page-btn" id="nextPageBtn">Next</button>
+            </div>
+        </div>
+
+        <!-- BACK BUTTON (clean) -->
+        <div class="back-action">
+            <button class="btn-back" id="backDashboardBtn">
+                ← Back to Dashboard
+            </button>
+        </div>
+    </div>
+
+    <div class="theme-toggle" id="darkModeToggle">🌙</div>
+
+    <script>
+        (function() {
+            // Sidebar collapse
+            const sidebar = document.getElementById('sidebar');
+            const collapseBtn = document.getElementById('collapseSidebarBtn');
+            if (collapseBtn) {
+                collapseBtn.addEventListener('click', () => {
+                    sidebar.classList.toggle('collapsed');
+                    localStorage.setItem('securitySidebarCollapsed', sidebar.classList.contains('collapsed'));
+                });
+                if (localStorage.getItem('securitySidebarCollapsed') === 'true') sidebar.classList.add('collapsed');
+            }
+
+            // Dark mode
+            const themeToggle = document.getElementById('darkModeToggle');
+            const body = document.body;
+            if (localStorage.getItem('securityTheme') === 'dark') {
+                body.classList.add('dark');
+                themeToggle.textContent = '☀️';
+            }
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark');
+                const isDark = body.classList.contains('dark');
+                localStorage.setItem('securityTheme', isDark ? 'dark' : 'light');
+                themeToggle.textContent = isDark ? '☀️' : '🌙';
+            });
+
+            // Back button redirect
+            const backBtn = document.getElementById('backDashboardBtn');
+            if (backBtn) {
+                backBtn.addEventListener('click', () => {
+                    window.location.href = "{{ url_for('admin.dashboard') }}";
+                });
+            }
+
+            // ---------- CLIENT-SIDE PAGINATION (robust, preserves backend data) ----------
+            const tableBody = document.getElementById('logsTableBody');
+            if (tableBody) {
+                const rows = Array.from(tableBody.querySelectorAll('tr'));
+                const totalRows = rows.length;
+                const rowsPerPage = 15;
+                let currentPage = 1;
+                const totalPages = Math.ceil(totalRows / rowsPerPage);
+
+                function updatePagination() {
+                    const start = (currentPage - 1) * rowsPerPage;
+                    const end = start + rowsPerPage;
+                    rows.forEach((row, idx) => {
+                        row.style.display = (idx >= start && idx < end) ? '' : 'none';
+                    });
+                    const pageStartSpan = document.getElementById('pageStart');
+                    const pageEndSpan = document.getElementById('pageEnd');
+                    const totalSpan = document.getElementById('totalItems');
+                    if (pageStartSpan) pageStartSpan.innerText = totalRows === 0 ? 0 : start + 1;
+                    if (pageEndSpan) pageEndSpan.innerText = Math.min(end, totalRows);
+                    if (totalSpan) totalSpan.innerText = totalRows;
+
+                    const prevBtn = document.getElementById('prevPageBtn');
+                    const nextBtn = document.getElementById('nextPageBtn');
+                    if (prevBtn) prevBtn.disabled = currentPage === 1;
+                    if (nextBtn) nextBtn.disabled = currentPage === totalPages || totalRows === 0;
+
+                    const pagesContainer = document.getElementById('dynamicPages');
+                    if (pagesContainer) {
+                        pagesContainer.innerHTML = '';
+                        for (let i = 1; i <= totalPages; i++) {
+                            const btn = document.createElement('button');
+                            btn.innerText = i;
+                            btn.classList.add('page-btn');
+                            if (i === currentPage) btn.classList.add('active');
+                            btn.addEventListener('click', (function(page) { return function() { currentPage = page; updatePagination(); }; })(i));
+                            pagesContainer.appendChild(btn);
+                        }
+                    }
+                    const paginationDiv = document.getElementById('paginationControls');
+                    if (paginationDiv) paginationDiv.style.display = totalRows > 0 ? 'flex' : 'none';
+                }
+
+                const prevBtnEl = document.getElementById('prevPageBtn');
+                const nextBtnEl = document.getElementById('nextPageBtn');
+                if (prevBtnEl) prevBtnEl.addEventListener('click', () => { if (currentPage > 1) { currentPage--; updatePagination(); } });
+                if (nextBtnEl) nextBtnEl.addEventListener('click', () => { if (currentPage < totalPages) { currentPage++; updatePagination(); } });
+
+                updatePagination();
+            }
+
+            // Live client search (additional bonus filter on table content)
+            const ipFilterInput = document.getElementById('ipFilter');
+            const userFilterInput = document.getElementById('userFilter');
+            const actionSelect = document.getElementById('actionSelect');
+            const dateFilterInput = document.getElementById('dateFilter');
+            const filterForm = document.getElementById('filterForm');
+
+            // optional: if user wants instant live filtering (but we keep server-side via submit, but we add highlight)
+            // just ensure reset works.
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Modifier Rendez-vous - NeuroSecure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-page: #f0f4f8;
+            --surface-white: #ffffff;
+            --accent-teal: #11998e;
+            --accent-teal-dark: #0e7a6e;
+            --accent-teal-light: #e0f2ef;
+            --accent-orange: #e67e22;
+            --accent-red: #e74c3c;
+            --text-primary: #1a2c3e;
+            --text-secondary: #5b6e8c;
+            --text-muted: #8a9bb0;
+            --border-light: #e2e8f0;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius-card: 24px;
+            --radius-element: 16px;
+            --transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+          background: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #11998e 0%, #0e7a6e 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 1.4rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            max-width: 650px;
+            margin: 1rem auto 0 auto;
+            padding: 0 2rem;
+        }
+
+        .breadcrumb ul {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+            font-size: 0.8rem;
+        }
+
+        .breadcrumb li a {
+            color: var(--accent-teal);
+            text-decoration: none;
+        }
+
+        .breadcrumb li:not(:last-child)::after {
+            content: "›";
+            margin-left: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        /* Container */
+        .container {
+            max-width: 650px;
+            margin: 1rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Card */
+        .card {
+            background: var(--surface-white);
+            border-radius: var(--radius-card);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        .card-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .card-header h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .card-header p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Form sections */
+        .form-section {
+            margin-bottom: 1.8rem;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 0.8rem;
+        }
+
+        .section-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-teal);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            font-size: 0.9rem;
+        }
+
+        /* Form groups */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        label i {
+            margin-right: 0.4rem;
+            color: var(--accent-teal);
+            width: 20px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-element);
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-teal);
+            box-shadow: 0 0 0 3px rgba(17, 153, 142, 0.1);
+        }
+
+        /* Button */
+        .btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-teal-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(17, 153, 142, 0.3);
+        }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.2rem;
+            color: var(--accent-teal);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            gap: 0.8rem;
+            color: var(--accent-teal-dark);
+        }
+
+        /* Status badge preview */
+        .status-preview {
+            background: var(--accent-teal-light);
+            border-radius: var(--radius-element);
+            padding: 0.8rem 1rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        .status-preview i {
+            font-size: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 650px) {
+            .container, .breadcrumb {
+                padding: 0 1rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+            .navbar {
+                padding: 0.8rem 1rem;
+            }
+            .card-header h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <i class="fas fa-stethoscope"></i>
+        <span>NeuroSecure · Cabinet Médical</span>
+    </div>
+    <div class="nav-links">
+        <a href="{{ url_for('doctor.dashboard') }}"><i class="fas fa-chalkboard-user"></i> Dashboard</a>
+        <a href="{{ url_for('doctor.appointments') }}"><i class="fas fa-calendar-check"></i> Rendez-vous</a>
+        <a href="{{ url_for('auth.logout') }}"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+    </div>
+</nav>
+
+<div class="breadcrumb">
+    <ul>
+        <li><a href="{{ url_for('doctor.dashboard') }}">Dashboard</a></li>
+        <li><a href="{{ url_for('doctor.appointments') }}">Rendez-vous</a></li>
+        <li>Modifier rendez-vous</li>
+    </ul>
+</div>
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h1>
+                <i class="fas fa-edit"></i>
+                Modifier rendez-vous
+            </h1>
+            <p>Modifiez les informations de la consultation</p>
+        </div>
+
+        <div class="status-preview">
+            <i class="fas fa-info-circle"></i>
+            <span>Statut actuel : 
+                <strong>
+                    {% if appointment.status == 'scheduled' %}📅 Programmé
+                    {% elif appointment.status == 'confirmed' %}✅ Confirmé
+                    {% elif appointment.status == 'cancelled' %}❌ Annulé
+                    {% else %}{{ appointment.status }}{% endif %}
+                </strong>
+            </span>
+        </div>
+
+        <form method="POST" id="appointmentForm">
+            <!-- Section Informations principales -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-info-circle"></i>
+                    Informations principales
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-user-injured"></i> Patient *</label>
+                    <select name="patient_id" required>
+                        {% for p in patients %}
+                            <option value="{{ p.patient_id }}" {% if p.patient_id == appointment.patient_id %}selected{% endif %}>
+                                {{ p.first_name }} {{ p.last_name }} - {{ p.phone or p.email }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-calendar-alt"></i> Date *</label>
+                    <input type="date" name="appointment_date" value="{{ appointment.appointment_date.strftime('%Y-%m-%d') if appointment.appointment_date else '' }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-clock"></i> Heure *</label>
+                    <input type="time" name="appointment_time" value="{{ appointment.appointment_date.strftime('%H:%M') if appointment.appointment_date else '' }}" required>
+                </div>
+            </div>
+
+            <!-- Section Détails médicaux -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-notes-medical"></i>
+                    Détails médicaux
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-file-alt"></i> Motif</label>
+                    <textarea name="reason" rows="3" placeholder="Motif de la consultation...">{{ appointment.reason or '' }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> Statut</label>
+                    <select name="status">
+                        <option value="scheduled" {% if appointment.status == 'scheduled' %}selected{% endif %}>📅 Programmé</option>
+                        <option value="confirmed" {% if appointment.status == 'confirmed' %}selected{% endif %}>✅ Confirmé</option>
+                        <option value="cancelled" {% if appointment.status == 'cancelled' %}selected{% endif %}>❌ Annulé</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn" id="submitBtn">
+                <i class="fas fa-save"></i> Enregistrer les modifications
+            </button>
+        </form>
+
+        <a href="{{ url_for('doctor.appointments') }}" class="back-link">
+            <i class="fas fa-arrow-left"></i> Retour à la liste des rendez-vous
+        </a>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const form = document.getElementById('appointmentForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const dateInput = document.querySelector('input[name="appointment_date"]');
+        const timeInput = document.querySelector('input[name="appointment_time"]');
+
+        // Date minimale : aujourd'hui
+        const today = new Date().toISOString().split('T')[0];
+        if (dateInput) {
+            dateInput.min = today;
+        }
+
+        // Validation avant soumission
+        if (form && submitBtn) {
+            form.addEventListener('submit', function(e) {
+                let isValid = true;
+                let errorMessage = '';
+
+                if (dateInput && dateInput.value && dateInput.value < today) {
+                    isValid = false;
+                    errorMessage = 'La date ne peut pas être dans le passé';
+                } else if (timeInput && !timeInput.value) {
+                    isValid = false;
+                    errorMessage = 'Veuillez sélectionner une heure';
+                }
+
+                if (!isValid) {
+                    e.preventDefault();
+                    let existingAlert = document.querySelector('.alert-danger');
+                    if (existingAlert) existingAlert.remove();
+
+                    const alertDiv = document.createElement('div');
+                    alertDiv.className = 'alert alert-danger';
+                    alertDiv.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${errorMessage}`;
+                    const cardHeader = document.querySelector('.card-header');
+                    cardHeader.insertAdjacentElement('afterend', alertDiv);
+                    setTimeout(() => alertDiv.remove(), 4000);
+                    return false;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enregistrement en cours...';
+            });
+        }
+
+        // Réactiver bouton
+        window.addEventListener('pageshow', function() {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-save"></i> Enregistrer les modifications';
+            }
+        });
+    })();
+</script>
+
+</body>
+</html>

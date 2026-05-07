@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prendre Rendez-vous · NeuroSecure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-page: #f4f8fe;
+            --surface-white: #ffffff;
+            --border-light: #eef2f8;
+            --text-primary: #1a2c3e;
+            --text-secondary: #5b6e8c;
+            --gradient-start: #5a67d8;
+            --gradient-end: #7c3aed;
+            --accent-green: #2e7d64;
+            --accent-red: #c23d4b;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 12px 24px -8px rgba(0, 0, 0, 0.06);
+            --radius-card: 24px;
+            --radius-element: 18px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .form-card {
+            background: var(--surface-white);
+            border-radius: var(--radius-card);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
+        }
+
+        .form-header {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #eef2fa;
+        }
+
+        .form-header h1 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .form-header p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        label i {
+            margin-right: 8px;
+            color: var(--gradient-start);
+        }
+
+        select, input, textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-element);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            background: var(--surface-white);
+        }
+
+        select:focus, input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--gradient-start);
+            box-shadow: 0 0 0 3px rgba(90, 103, 216, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: var(--radius-element);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(90, 103, 216, 0.3);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .btn-secondary:hover {
+            color: var(--gradient-start);
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        .alert-danger {
+            background: #fef2f2;
+            color: var(--accent-red);
+            border-left: 4px solid var(--accent-red);
+        }
+
+        .alert-success {
+            background: #eaf6f1;
+            color: var(--accent-green);
+            border-left: 4px solid var(--accent-green);
+        }
+
+        .doctor-info-card {
+            background: #f8f9fc;
+            border-radius: 16px;
+            padding: 1rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .doctor-info-card.show {
+            display: block;
+        }
+
+        .doctor-specialty {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 1rem;
+            }
+            .form-card {
+                padding: 1.5rem;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <i class="fas fa-brain"></i> NeuroSecure Hospital
+    </div>
+    <div class="nav-links">
+        <a href="{{ url_for('patient.dashboard') }}"><i class="fas fa-chalkboard-user"></i> Dashboard</a>
+        <a href="{{ url_for('patient.book_appointment') }}"><i class="fas fa-calendar-plus"></i> Prendre RDV</a>
+        <a href="{{ url_for('patient.my_appointments') }}"><i class="fas fa-calendar-check"></i> Mes RDV</a>
+        <a href="{{ url_for('auth.logout') }}"><i class="fas fa-arrow-right-from-bracket"></i> Déconnexion</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="form-card">
+        <div class="form-header">
+            <h1><i class="fas fa-calendar-plus"></i> Prendre un rendez-vous</h1>
+            <p>Choisissez un médecin et une date pour votre consultation</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('patient.book_appointment') }}">
+            <div class="form-group">
+                <label><i class="fas fa-user-md"></i> Médecin</label>
+                <select name="doctor_id" id="doctorSelect" required>
+                    <option value="">-- Sélectionnez un médecin --</option>
+                    {% for doctor in doctors %}
+                        <option value="{{ doctor.doctor_id }}" data-specialty="{{ doctor.specialty }}">
+                            Dr. {{ doctor.first_name }} {{ doctor.last_name }} - {{ doctor.specialty }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <div id="doctorInfo" class="doctor-info-card">
+                    <i class="fas fa-stethoscope"></i> Spécialité: <span id="doctorSpecialty"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-calendar-day"></i> Date</label>
+                    <input type="date" name="appointment_date" id="appointmentDate" required min="{{ min_date }}">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-clock"></i> Heure</label>
+                    <select name="appointment_time" required>
+                        <option value="">-- Sélectionnez une heure --</option>
+                        <option value="09:00">09:00</option>
+                        <option value="09:30">09:30</option>
+                        <option value="10:00">10:00</option>
+                        <option value="10:30">10:30</option>
+                        <option value="11:00">11:00</option>
+                        <option value="11:30">11:30</option>
+                        <option value="14:00">14:00</option>
+                        <option value="14:30">14:30</option>
+                        <option value="15:00">15:00</option>
+                        <option value="15:30">15:30</option>
+                        <option value="16:00">16:00</option>
+                        <option value="16:30">16:30</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-notes-medical"></i> Motif de la consultation (optionnel)</label>
+                <textarea name="reason" rows="3" placeholder="Décrivez brièvement le motif de votre consultation..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                <i class="fas fa-check-circle"></i> Confirmer le rendez-vous
+            </button>
+        </form>
+
+        <a href="{{ url_for('patient.dashboard') }}" class="btn-secondary">
+            <i class="fas fa-arrow-left"></i> Retour au tableau de bord
+        </a>
+    </div>
+</div>
+
+<script>
+    const doctorSelect = document.getElementById('doctorSelect');
+    const doctorInfo = document.getElementById('doctorInfo');
+    const doctorSpecialty = document.getElementById('doctorSpecialty');
+    const dateInput = document.getElementById('appointmentDate');
+
+    // Afficher les informations du médecin sélectionné
+    doctorSelect.addEventListener('change', function() {
+        const selectedOption = this.options[this.selectedIndex];
+        const specialty = selectedOption.getAttribute('data-specialty');
+        
+        if (specialty) {
+            doctorSpecialty.textContent = specialty;
+            doctorInfo.classList.add('show');
+        } else {
+            doctorInfo.classList.remove('show');
+        }
+    });
+
+    // Définir la date minimale (aujourd'hui)
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+</script>
+
+</body>
+</html>

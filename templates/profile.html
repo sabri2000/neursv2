@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mon Profil - NeuroSecure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d47a1;
+            --primary-light: #e8f0fe;
+            --success: #2e7d32;
+            --warning: #f9a825;
+            --danger: #d32f2f;
+            --gray-50: #f8f9fa;
+            --gray-100: #f1f3f4;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-600: #5f6368;
+            --gray-700: #3c4043;
+            --gray-800: #202124;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.03);
+            --shadow-md: 0 4px 8px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 12px 24px -8px rgba(0,0,0,0.08);
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #e8f0fe 0%, #d4e2f5 100%);
+            min-height: 100vh;
+            color: var(--gray-800);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--white);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: -0.3px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 1.4rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--gray-600);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Profile Layout */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 2rem;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+            position: sticky;
+            top: 100px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 3rem;
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .profile-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+
+        .role-patient { background: #e8f0fe; color: var(--primary); }
+        .role-doctor { background: #e6f7ec; color: var(--success); }
+        .role-admin { background: #fee9e6; color: var(--danger); }
+
+        .profile-stats {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            font-size: 0.85rem;
+        }
+
+        /* Info Sections */
+        .info-section {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray-600);
+            margin-bottom: 0.3rem;
+        }
+
+        .info-value {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--gray-800);
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--gray-600);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            background: var(--white);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26,115,232,0.1);
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--gray-300);
+            color: var(--gray-700);
+        }
+
+        .btn-outline:hover {
+            background: var(--gray-100);
+        }
+
+        .alert {
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .alert-success {
+            background: #e8f5e9;
+            color: var(--success);
+            border-left: 3px solid var(--success);
+        }
+
+        .alert-danger {
+            background: #ffebee;
+            color: var(--danger);
+            border-left: 3px solid var(--danger);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+            .profile-card {
+                position: static;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-brain"></i> NeuroSecure
+        </div>
+        <div class="nav-links">
+            {% if current_user.role == 'patient' %}
+                <a href="{{ url_for('patient.dashboard') }}"><i class="fas fa-chalkboard-user"></i> Dashboard</a>
+                <a href="{{ url_for('patient.book_appointment') }}"><i class="fas fa-calendar-plus"></i> Prendre RDV</a>
+                <a href="{{ url_for('patient.my_appointments') }}"><i class="fas fa-calendar-check"></i> Mes RDV</a>
+                <a href="{{ url_for('patient.medical_records') }}"><i class="fas fa-folder-medical"></i> Dossiers</a>
+            {% elif current_user.role == 'doctor' %}
+                <a href="{{ url_for('doctor.dashboard') }}"><i class="fas fa-chalkboard-user"></i> Dashboard</a>
+                <a href="{{ url_for('doctor.patients') }}"><i class="fas fa-users"></i> Mes patients</a>
+                <a href="{{ url_for('doctor.appointments') }}"><i class="fas fa-calendar-check"></i> Mes RDV</a>
+            {% elif current_user.role == 'admin' %}
+                <a href="{{ url_for('admin.dashboard') }}"><i class="fas fa-chalkboard-user"></i> Dashboard</a>
+                <a href="{{ url_for('admin.users') }}"><i class="fas fa-users"></i> Utilisateurs</a>
+                <a href="{{ url_for('admin.security_logs') }}"><i class="fas fa-shield-alt"></i> Logs</a>
+                <a href="{{ url_for('admin.monitoring') }}"><i class="fas fa-chart-line"></i> Monitoring</a>
+            {% endif %}
+            <a href="{{ url_for('auth.profile') }}" class="active"><i class="fas fa-user-circle"></i> Profil</a>
+            <a href="{{ url_for('auth.logout') }}"><i class="fas fa-arrow-right-from-bracket"></i> Déconnexion</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        <i class="fas {% if category == 'success' %}fa-check-circle{% else %}fa-exclamation-triangle{% endif %}"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="profile-grid">
+            <!-- Left Column - Profile Card -->
+            <div class="profile-card">
+                <div class="avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <h3>{{ user.email }}</h3>
+                <span class="role-badge role-{{ user.role }}">
+                    {% if user.role == 'patient' %}👤 Patient
+                    {% elif user.role == 'doctor' %}👨‍⚕️ Médecin
+                    {% elif user.role == 'admin' %}👑 Administrateur
+                    {% endif %}
+                </span>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span>Compte créé le</span>
+                        <strong>{{ user.created_at.strftime('%d/%m/%Y') if user.created_at else '-' }}</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>Dernière connexion</span>
+                        <strong>{{ user.last_login.strftime('%d/%m/%Y %H:%M') if user.last_login else 'Première connexion' }}</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>Statut</span>
+                        <strong style="color: var(--success);">
+                            {% if user.is_active %}✅ Actif{% else %}❌ Inactif{% endif %}
+                        </strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Information Sections -->
+            <div>
+                <!-- Informations personnelles -->
+                <div class="info-section">
+                    <div class="section-title">
+                        <i class="fas fa-user-circle"></i> Informations personnelles
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Nom complet</span>
+                            <span class="info-value">{{ user.first_name }} {{ user.last_name }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Email</span>
+                            <span class="info-value">{{ user.email }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Téléphone</span>
+                            <span class="info-value">{{ user.phone or 'Non renseigné' }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Date de naissance</span>
+                            <span class="info-value">{{ user.date_of_birth.strftime('%d/%m/%Y') if user.date_of_birth else 'Non renseignée' }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informations professionnelles (Médecins uniquement) -->
+                {% if user.role == 'doctor' and doctor %}
+                <div class="info-section">
+                    <div class="section-title">
+                        <i class="fas fa-stethoscope"></i> Informations professionnelles
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Spécialité</span>
+                            <span class="info-value">{{ doctor.specialty or 'Non renseignée' }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Numéro de licence</span>
+                            <span class="info-value">{{ doctor.license_number or 'Non renseigné' }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Honoraires</span>
+                            <span class="info-value">{{ doctor.consultation_fee or '0' }} €</span>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Modification du mot de passe -->
+                <div class="info-section">
+                    <div class="section-title">
+                        <i class="fas fa-lock"></i> Sécurité
+                    </div>
+                    <form method="POST" action="{{ url_for('auth.change_password') }}">
+                        <div class="form-group">
+                            <label>Mot de passe actuel</label>
+                            <input type="password" name="current_password" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nouveau mot de passe</label>
+                            <input type="password" name="new_password" required>
+                            <div style="font-size: 0.65rem; color: var(--gray-600); margin-top: 5px;">
+                                8+ caractères, 1 majuscule, 1 minuscule, 1 chiffre
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirmer le nouveau mot de passe</label>
+                            <input type="password" name="confirm_new_password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Changer le mot de passe</button>
+                    </form>
+                </div>
+
+                <!-- Activité récente -->
+                <div class="info-section">
+                    <div class="section-title">
+                        <i class="fas fa-history"></i> Activité récente
+                    </div>
+                    {% if recent_activity %}
+                        {% for activity in recent_activity %}
+                        <div style="padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200); display: flex; justify-content: space-between;">
+                            <span>{{ activity.action }}</span>
+                            <span style="font-size: 0.7rem; color: var(--gray-600);">{{ activity.timestamp.strftime('%d/%m/%Y %H:%M') }}</span>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p style="color: var(--gray-600); text-align: center; padding: 1rem;">Aucune activité récente</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

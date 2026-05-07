@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Medical Records · NeuroSecure Patient Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-page: #f7f9fc;
+            --surface-white: #ffffff;
+            --surface-soft: #fafcff;
+            --border-light: #eef2f8;
+            --border-card: #e9edf2;
+            --text-primary: #1f2b3e;
+            --text-secondary: #5c6f87;
+            --text-muted: #8a9bb0;
+            --accent-blue: #2d6f8f;
+            --accent-blue-soft: #eef4fa;
+            --accent-teal: #2d7f6e;
+            --accent-teal-soft: #ecf6f3;
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 12px 24px -8px rgba(0, 0, 0, 0.05);
+            --radius-card: 24px;
+            --radius-element: 20px;
+            --radius-pill: 40px;
+            --transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* modern navbar */
+        .navbar {
+            background: var(--surface-white);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 0.85rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 1.25rem;
+            letter-spacing: -0.3px;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.4rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* main container */
+        .container {
+            max-width: 960px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* header */
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.4px;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .page-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* medical timeline container */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        /* modern medical record card */
+        .record-card {
+            background: var(--surface-white);
+            border-radius: var(--radius-element);
+            border: 1px solid var(--border-card);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .record-card:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+            border-color: #e1e9f0;
+        }
+
+        /* card header with date + doctor */
+        .record-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            background: var(--surface-soft);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .date-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-blue-soft);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+        }
+
+        .doctor-info {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface-white);
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            border: 1px solid var(--border-light);
+        }
+
+        /* record body (structured) */
+        .record-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .medical-section {
+            background: var(--bg-page);
+            border-radius: 18px;
+            padding: 1rem 1.2rem;
+            transition: var(--transition);
+        }
+
+        .section-title {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .diagnosis-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .prescription-text, .notes-text {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* subtle divider between sections inside card */
+        .medical-section + .medical-section {
+            margin-top: 0.25rem;
+        }
+
+        /* empty state modern */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--surface-white);
+            border-radius: var(--radius-card);
+            border: 1px solid var(--border-light);
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-weight: 500;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* back link refined */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .back-link i {
+            font-size: 0.7rem;
+        }
+
+        .back-link:hover {
+            color: var(--accent-blue);
+        }
+
+        /* responsive */
+        @media (max-width: 680px) {
+            .container {
+                padding: 0 1rem;
+            }
+            .record-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .record-body {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <i class="fas fa-notes-medical"></i> NeuroSecure · Patient
+    </div>
+    <div class="nav-links">
+        <a href="{{ url_for('patient.dashboard') }}"><i class="fas fa-chalkboard-user"></i> Dashboard</a>
+        <a href="{{ url_for('patient.book_appointment') }}"><i class="fas fa-calendar-plus"></i> Book</a>
+        <a href="{{ url_for('patient.my_appointments') }}"><i class="fas fa-calendar-check"></i> My visits</a>
+        <a href="{{ url_for('auth.logout') }}"><i class="fas fa-arrow-right-from-bracket"></i> Exit</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">Medical records</h1>
+        <div class="page-subtitle">Your complete digital medical history · securely stored</div>
+    </div>
+
+    {% if medical_records %}
+        <div class="timeline">
+            {% for record in medical_records %}
+            <div class="record-card">
+                <div class="record-header">
+                    <div class="date-badge">
+                        <i class="fas fa-calendar-alt"></i> {{ record.record_date.strftime('%d/%m/%Y') }}
+                    </div>
+                    <div class="doctor-info">
+                        <i class="fas fa-user-md"></i> Dr. {{ record.doctor_first_name }} {{ record.doctor_last_name }} · {{ record.specialty }}
+                    </div>
+                </div>
+                <div class="record-body">
+                    <!-- diagnosis block -->
+                    <div class="medical-section">
+                        <div class="section-title">
+                            <i class="fas fa-stethoscope"></i> Clinical diagnosis
+                        </div>
+                        <div class="diagnosis-text">{{ record.diagnosis }}</div>
+                    </div>
+
+                    <!-- prescription block (optional) -->
+                    {% if record.prescription %}
+                    <div class="medical-section">
+                        <div class="section-title">
+                            <i class="fas fa-prescription-bottle"></i> Prescription
+                        </div>
+                        <div class="prescription-text">{{ record.prescription }}</div>
+                    </div>
+                    {% endif %}
+
+                    <!-- clinical notes (optional) -->
+                    {% if record.notes %}
+                    <div class="medical-section">
+                        <div class="section-title">
+                            <i class="fas fa-file-alt"></i> Medical notes
+                        </div>
+                        <div class="notes-text">{{ record.notes }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <!-- modern empty state -->
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="fas fa-folder-open"></i>
+            </div>
+            <h3>No medical records available</h3>
+            <p>Your clinical history will appear here after your first consultation.</p>
+        </div>
+    {% endif %}
+
+    <a href="{{ url_for('patient.dashboard') }}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back to dashboard
+    </a>
+</div>
+
+</body>
+</html>
